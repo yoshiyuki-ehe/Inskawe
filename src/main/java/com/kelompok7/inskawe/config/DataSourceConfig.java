@@ -13,10 +13,10 @@ public class DataSourceConfig {
     @Value ("${spring.datasource.url}")
     private String url;
 
-    @Value ("${spring.datasource.data-username}")
+    @Value ("${spring.datasource.username}")
     private String username;
 
-    @Value ("${spring.datasource.data-password}")
+    @Value ("${spring.datasource.password}")
     private String password;
 
     @Bean 
