@@ -1,0 +1,27 @@
+package com.kelompok7.inskawe.repositories;
+
+import java.util.List;
+import java.util.Optional;
+
+import com.kelompok7.inskawe.models.Tag;
+import com.kelompok7.inskawe.models.TagStatistic;
+
+/**
+ * TagRepository Interface
+ */
+public interface TagRepository {
+    // GET METHOD
+    List<Tag> findAllTags();
+    Optional<Tag> findTagById(long idTag);
+    Optional<Tag> findTagByName(String tagName);
+    List<Tag> findTagByWord(String word);
+    List<TagStatistic> findTheMostUsedTags();
+    List<TagStatistic> findTheMostLikedTags();
+
+    // POST METHOD
+    
+    // PUT METHOD
+
+    // DELETE METHOD
+    
+}

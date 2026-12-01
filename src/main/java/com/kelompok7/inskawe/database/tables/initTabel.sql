@@ -1,6 +1,7 @@
+-- Entity
 CREATE TABLE account (
-    id BIGINT GENERATED ALWAYS AS IDENTITY NOT NULL UNIQUE,
-    username VARCHAR(50) PRIMARY KEY,
+    id BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    username VARCHAR(50) NOT NULL UNIQUE,
     role VARCHAR(20) NOT NULL DEFAULT 'USER',
     email VARCHAR(255) NOT NULL UNIQUE,
     full_name VARCHAR(100) NOT NULL,
@@ -11,27 +12,32 @@ CREATE TABLE account (
     CONSTRAINT chk_account_full_name_not_blank CHECK (length(trim(full_name)) > 0)
 );
 
+-- Master Table Entity
 CREATE TABLE tag (
     id_tag BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
-    nama_tag VARCHAR(50) NOT NULL,
+    name_tag VARCHAR(50) NOT NULL,
 
-    CONSTRAINT uq_tag_nama_tag UNIQUE (nama_tag),
-    CONSTRAINT chk_nama_tag_not_blank CHECK (length(trim(nama_tag)) > 0)
+    CONSTRAINT uq_tag_name_tag UNIQUE (name_tag),
+    CONSTRAINT chk_name_tag_not_blank CHECK (length(trim(name_tag)) > 0)
 );
 
+-- Entity
 CREATE TABLE image (
     id_img BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
-    username VARCHAR(50) NOT NULL,
+    id_user BIGINT NOT NULL,
     image BYTEA NOT NULL,
-    deskripsi VARCHAR(120) NOT NULL,
-    like_img BIGINT,
+    description VARCHAR(120) NOT NULL,
+    likes BIGINT NOT NULL DEFAULT 0,
+	created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
 
-    CONSTRAINT fk_image_account_username FOREIGN KEY (username)
-        REFERENCES account (username)
+    CONSTRAINT fk_image_id_user FOREIGN KEY (id_user)
+        REFERENCES account (id)
         ON DELETE CASCADE,
-    CONSTRAINT chk_deskripsi_not_blank CHECK (length(trim(deskripsi)) > 0)
+    CONSTRAINT chk_description_not_blank CHECK (length(trim(description)) > 0),
+	CONSTRAINT chk_image_likes_non_negative CHECK (likes >= 0)
 );
 
+-- Entity
 CREATE TABLE image_tag (
     id_img BIGINT NOT NULL,
     id_tag BIGINT NOT NULL,
@@ -45,18 +51,19 @@ CREATE TABLE image_tag (
         ON DELETE CASCADE
 );
 
+-- Entity
 CREATE TABLE comment (
     id_comment BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
     id_img BIGINT NOT NULL,
-    username VARCHAR(50) NOT NULL,
-    isi_comment VARCHAR(255) NOT NULL,
+    id_user BIGINT NOT NULL,
+    content VARCHAR(255) NOT NULL,
     created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
 
     CONSTRAINT fk_comment_image FOREIGN KEY (id_img)
         REFERENCES image (id_img)
         ON DELETE CASCADE,
-    CONSTRAINT fk_comment_account_username FOREIGN KEY (username)
-        REFERENCES account (username)
+    CONSTRAINT fk_comment_id_user FOREIGN KEY (id_user)
+        REFERENCES account (id)
         ON DELETE CASCADE,
-    CONSTRAINT chk_isi_comment_not_blank CHECK (length(trim(isi_comment)) > 0)
+    CONSTRAINT chk_content_not_blank CHECK (length(trim(content)) > 0)
 );
