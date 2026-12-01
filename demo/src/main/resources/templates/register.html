@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="id" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="utf-8">
+    <title>Daftar Akun Baru - Inskawe</title>
+    <link th:href="@{/css/style.css}" type="text/css" rel="stylesheet" />
+    <script th:src="@{/js/script.js}" defer></script>
+</head>
+<body>
+
+<div th:replace="~{fragments/layout :: demoBar}"></div>
+<header th:replace="~{fragments/layout :: navbar}"></header>
+
+<main class="container">
+    <section class="auth-wrapper">
+        <div class="form-card">
+            <h1>Buat Akun Baru</h1>
+            <p class="form-subtitle">Bergabung dengan komunitas Inskawe dan mulai bagikan foto terbaikmu.</p>
+
+            <div id="registerErrorBox" class="alert-box alert-error hidden"></div>
+
+            <form id="registerForm" action="#" method="post">
+                <fieldset class="clean-fieldset">
+                    <legend>Data Pengguna Baru</legend>
+
+                    <div class="form-group">
+                        <label for="regFullName">Nama Lengkap</label>
+                        <input type="text" id="regFullName" name="fullName" class="form-control"
+                               placeholder="Contoh: Cavell Gunawan" maxlength="60" />
+                    </div>
+
+                    <div class="form-group">
+                        <label for="regUsername">Username Unik</label>
+                        <input type="text" id="regUsername" name="username" class="form-control"
+                               placeholder="Contoh: cavell_g" maxlength="30" />
+                    </div>
+
+                    <div class="form-group">
+                        <label for="regPassword">Password</label>
+                        <input type="password" id="regPassword" name="password" class="form-control"
+                               placeholder="Minimal 6 karakter" />
+                    </div>
+
+                    <div class="form-group">
+                        <label for="regConfirmPassword">Konfirmasi Password</label>
+                        <input type="password" id="regConfirmPassword" name="confirmPassword" class="form-control"
+                               placeholder="Ketik ulang password" />
+                    </div>
+                </fieldset>
+
+                <button type="submit" class="btn btn-primary" style="width: 100%;">Daftar Akun</button>
+            </form>
+
+            <p style="text-align: center; margin-top: 18px; font-size: 0.92rem;">
+                Sudah memiliki akun?
+                <a th:href="@{/login}" style="color: var(--primary-color); font-weight: 600;">Masuk ke akun</a>
+            </p>
+        </div>
+    </section>
+</main>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+
+</body>
+</html>

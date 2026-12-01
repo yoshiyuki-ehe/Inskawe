@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="id" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="utf-8">
+    <title>Masuk Akun - Inskawe</title>
+    <link th:href="@{/css/style.css}" type="text/css" rel="stylesheet" />
+    <script th:src="@{/js/script.js}" defer></script>
+</head>
+<body>
+
+<div th:replace="~{fragments/layout :: demoBar}"></div>
+<header th:replace="~{fragments/layout :: navbar}"></header>
+
+<main class="container">
+    <section class="auth-wrapper">
+        <div class="form-card">
+            <h1>Masuk ke Inskawe</h1>
+            <p class="form-subtitle">Silakan masuk untuk mengunggah gambar atau mengelola sistem.</p>
+
+            <div id="loginErrorBox" class="alert-box alert-error hidden"></div>
+
+            <form id="loginForm" th:action="@{/login}" method="post">
+                <fieldset class="clean-fieldset">
+                    <legend>Kredensial Akun</legend>
+
+                    <div class="form-group">
+                        <label for="loginUsername">Username</label>
+                        <input type="text" id="loginUsername" name="username" class="form-control"
+                               placeholder="Ketik username (ketik 'admin' untuk mode Admin)" />
+                    </div>
+
+                    <div class="form-group">
+                        <label for="loginPassword">Password</label>
+                        <input type="password" id="loginPassword" name="password" class="form-control"
+                               placeholder="Masukkan password Anda" />
+                    </div>
+                </fieldset>
+
+                <button type="submit" class="btn btn-primary" style="width: 100%;">Masuk Sekarang</button>
+            </form>
+
+            <div class="alert-box alert-info" style="margin-top: 18px; margin-bottom: 0;">
+                <strong>Pintasan Cek Halaman (buat sementara ):</strong>
+                <div style="display: flex; gap: 8px; margin-top: 8px; flex-wrap: wrap;">
+                    <a th:href="@{/switch-role(role='USER')}" class="btn btn-outline btn-sm">Pengguna</a>
+                    <a th:href="@{/switch-role(role='ADMIN')}" class="btn btn-outline btn-sm">Admin</a>
+                </div>
+            </div>
+
+            <p style="text-align: center; margin-top: 18px; font-size: 0.92rem;">
+                Belum punya akun?
+                <a th:href="@{/register}" style="color: var(--primary-color); font-weight: 600;">Daftar di sini</a>
+            </p>
+        </div>
+    </section>
+</main>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+
+</body>
+</html>

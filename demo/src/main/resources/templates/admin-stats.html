@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="id" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="utf-8">
+    <title>Statistik Penggunaan Tag (Admin) - Inskawe</title>
+    <link th:href="@{/css/style.css}" type="text/css" rel="stylesheet" />
+    <script th:src="@{/js/script.js}" defer></script>
+</head>
+<body>
+
+<div th:replace="~{fragments/layout :: demoBar}"></div>
+<header th:replace="~{fragments/layout :: navbar}"></header>
+
+<main class="container">
+    <div class="page-title-bar">
+        <div>
+            <h1>Grafik Statistik Penggunaan Tag</h1>
+            <p style="color: var(--text-muted);">
+                Visualisasi frekuensi penggunaan setiap tag pada gambar yang diunggah pengguna.
+            </p>
+        </div>
+        <div>
+            <a th:href="@{/admin/tags}" class="btn btn-outline">&larr; Kembali ke Kelola Tag</a>
+        </div>
+    </div>
+
+    <!-- Ringkasan Angka Statistik -->
+    <section class="stats-summary-grid">
+        <div class="stat-card">
+            <div class="stat-label">Total Pengguna</div>
+            <div class="stat-value" th:text="${totalUsers}">5</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-label">Total Gambar</div>
+            <div class="stat-value" th:text="${totalPictures}">6</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-label">Total Tag Unik</div>
+            <div class="stat-value" th:text="${totalTags}">6</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-label">Tag Terpopuler</div>
+            <div class="stat-value" th:text="'#' + ${topTag}">#sunset</div>
+        </div>
+    </section>
+
+    <!-- Grafik Batang Murni CSS + Vanilla JS (Tanpa Library Chart Eksternal) -->
+    <section class="form-card" style="max-width: 100%;">
+        <h2 style="margin-bottom: 6px;">Frekuensi Tag Paling Banyak Digunakan</h2>
+        <p class="form-subtitle">
+            Lebar batang grafik diatur secara dinamis menggunakan atribut <code>data-percent</code> dan Vanilla JavaScript.
+        </p>
+
+        <div th:each="tag : ${tags}" class="chart-row">
+            <div class="chart-label-line">
+                <span th:text="'#' + ${tag.name}">#sunset</span>
+                <span th:text="${tag.usageCount} + ' gambar (' + ${tag.usagePercentage} + '%)'">18 gambar</span>
+            </div>
+            <div class="chart-track">
+                <div class="chart-bar-fill" th:attr="data-percent=${tag.usagePercentage}"></div>
+            </div>
+        </div>
+    </section>
+</main>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+
+</body>
+</html>

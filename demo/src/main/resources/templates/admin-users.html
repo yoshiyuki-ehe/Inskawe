@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="id" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="utf-8">
+    <title>Kelola Pengguna (Admin) - Inskawe</title>
+    <link th:href="@{/css/style.css}" type="text/css" rel="stylesheet" />
+    <script th:src="@{/js/script.js}" defer></script>
+</head>
+<body>
+
+<div th:replace="~{fragments/layout :: demoBar}"></div>
+<header th:replace="~{fragments/layout :: navbar}"></header>
+
+<main class="container">
+    <div class="page-title-bar">
+        <div>
+            <h1>Manajemen Pengguna (User Management)</h1>
+            <p style="color: var(--text-muted);">
+                Cari pengguna, urutkan berdasarkan username/nama lengkap, dan hapus pengguna beserta seluruh gambarnya.
+            </p>
+        </div>
+        <div style="display: flex; gap: 10px;">
+            <a th:href="@{/admin/tags}" class="btn btn-outline">Ke Kelola Tag &rarr;</a>
+        </div>
+    </div>
+
+    <!-- Panel Pencarian & Pengurutan Tabel Pengguna -->
+    <section class="filter-panel">
+        <form action="#" method="get" class="filter-row" style="margin-bottom: 0;">
+            <input type="text" name="search" class="form-control"
+                   placeholder="Cari berdasarkan username atau nama lengkap pengguna..." />
+
+            <select name="sort" class="form-control" style="max-width: 260px;">
+                <option value="username_asc">Urutkan: Username (A - Z)</option>
+                <option value="username_desc">Urutkan: Username (Z - A)</option>
+                <option value="fullname_asc">Urutkan: Nama Lengkap (A - Z)</option>
+                <option value="fullname_desc">Urutkan: Nama Lengkap (Z - A)</option>
+            </select>
+
+            <button type="button" class="btn btn-primary dummy-action-btn"
+                    data-info="Pencarian dan pengurutan (ASC/DESC) tabel pengguna akan dijalankan dengan SQL ORDER BY pada tahap backend.">
+                Terapkan
+            </button>
+        </form>
+    </section>
+
+    <!-- Tabel Daftar Pengguna -->
+    <section class="table-card">
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th>No</th>
+                    <th>Username</th>
+                    <th>Nama Lengkap</th>
+                    <th>Role</th>
+                    <th>Gambar Diunggah</th>
+                    <th>Tanggal Daftar</th>
+                    <th>Aksi</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr th:each="u, iterStat : ${users}">
+                    <td th:text="${iterStat.count}">1</td>
+                    <td><strong th:text="${u.username}">username</strong></td>
+                    <td th:text="${u.fullName}">Nama Lengkap</td>
+                    <td>
+                        <span class="role-badge"
+                              th:classappend="${u.role == 'ADMIN'} ? 'role-admin' : 'role-user'"
+                              th:text="${u.role}">USER</span>
+                    </td>
+                    <td th:text="${u.totalPictures} + ' gambar'">0 gambar</td>
+                    <td th:text="${u.joinedDate}">01-09-2026</td>
+                    <td>
+                        <button th:if="${u.role != 'ADMIN'}"
+                                type="button"
+                                class="btn btn-danger btn-sm dummy-action-btn"
+                                th:attr="data-info='Hapus pengguna @' + ${u.username} + ': Saat backend aktif, akun ini beserta seluruh ' + ${u.totalPictures} + ' gambarnya akan ikut terhapus (CASCADE).'">
+                            Hapus Pengguna
+                        </button>
+                        <span th:if="${u.role == 'ADMIN'}" style="font-size: 0.85rem; color: var(--text-muted);">
+                            Akun Utama
+                        </span>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </section>
+
+    <!-- Paginasi Tabel Pengguna -->
+    <nav class="pagination" aria-label="Paginasi Tabel Pengguna">
+        <button type="button" class="page-link dummy-action-btn" data-info="Halaman sebelumnya pada tabel pengguna.">&laquo; Sebelumnya</button>
+        <button type="button" class="page-link active-page">1</button>
+        <button type="button" class="page-link dummy-action-btn" data-info="Halaman 2 tabel pengguna.">2</button>
+        <button type="button" class="page-link dummy-action-btn" data-info="Halaman berikutnya pada tabel pengguna.">Berikutnya &raquo;</button>
+    </nav>
+</main>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+
+</body>
+</html>

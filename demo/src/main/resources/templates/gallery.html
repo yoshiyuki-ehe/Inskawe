@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="id" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="utf-8">
+    <title>Eksplorasi Galeri Gambar - Inskawe</title>
+    <link th:href="@{/css/style.css}" type="text/css" rel="stylesheet" />
+    <script th:src="@{/js/script.js}" defer></script>
+</head>
+<body>
+
+<div th:replace="~{fragments/layout :: demoBar}"></div>
+<header th:replace="~{fragments/layout :: navbar}"></header>
+
+<main class="container">
+    <div class="page-title-bar">
+        <div>
+            <h1>Galeri Komunitas</h1>
+            <p style="color: var(--text-muted);">Jelajahi seluruh gambar pengguna, cari deskripsi, atau saring berdasarkan kombinasi tag.</p>
+        </div>
+        <div style="display: flex; gap: 10px;">
+            <a th:href="@{/my-gallery}" class="btn btn-outline">Galeri Saya</a>
+            <a th:href="@{/gallery/upload}" class="btn btn-primary">+ Unggah Gambar Baru</a>
+        </div>
+    </div>
+
+    <!-- Panel Pencarian Deskripsi & Filter Multi-Tag -->
+    <section class="filter-panel">
+        <form action="#" method="get">
+            <div class="filter-row">
+                <input type="text" name="keyword" class="form-control"
+                       placeholder="Cari gambar berdasarkan kata kunci deskripsi..." />
+                <button type="button" class="btn btn-primary dummy-action-btn"
+                        data-info="Fitur pencarian deskripsi & filter multi-tag akan dijalankan via SQL query pada tahap backend.">
+                    Cari &amp; Terapkan Filter
+                </button>
+                <a th:href="@{/gallery}" class="btn btn-outline">Reset</a>
+            </div>
+
+            <div>
+                <p style="font-weight: 600; font-size: 0.9rem; margin-bottom: 8px;">
+                    Filter Berdasarkan Tag (Bisa pilih lebih dari satu, misal #sunset dan #vacation):
+                </p>
+                <div class="checkbox-grid">
+                    <label th:each="tag : ${tags}" class="checkbox-item">
+                        <input type="checkbox" name="selectedTags" th:value="${tag.name}" />
+                        <span th:text="'#' + ${tag.name}">#tag</span>
+                    </label>
+                </div>
+            </div>
+        </form>
+    </section>
+
+    <!-- Grid Gambar (CSS Grid 3 Kolom) -->
+    <section class="grid-3">
+        <article th:each="pic : ${pictures}" class="picture-card">
+            <img th:src="@{${pic.imageUrl}}" th:alt="${pic.description}" class="picture-thumb" />
+
+            <div class="picture-body">
+                <div class="picture-meta">
+                    <strong th:text="'@' + ${pic.uploaderUsername}">@user</strong>
+                    <span th:text="${pic.uploadedDate}">20-11-2026</span>
+                </div>
+
+                <p class="picture-desc" th:text="${pic.description}">Deskripsi gambar...</p>
+
+                <div class="picture-tags">
+                    <span th:each="t : ${pic.tags}" class="tag-badge" th:text="'#' + ${t}">#tag</span>
+                </div>
+
+                <div class="picture-actions">
+                    <div style="display: flex; gap: 6px;">
+                        <button type="button"
+                                class="btn btn-outline btn-sm open-detail-btn"
+                                th:attr="data-img=@{${pic.imageUrl}},
+                                         data-user=${pic.uploaderUsername},
+                                         data-date=${pic.uploadedDate},
+                                         data-desc=${pic.description},
+                                         data-tags=${#strings.listJoin(pic.tags, ', #')}">
+                            Detail
+                        </button>
+                        <!-- Fitur Kreasi Tim: Tombol Apresiasi / Like -->
+                        <button type="button"
+                                class="btn btn-outline btn-sm dummy-action-btn"
+                                data-info="Fitur kreasi Like/Apresiasi akan menambah jumlah suka di database pada tahap backend!">
+                            Suka (<span th:text="${pic.likeCount}">0</span>)
+                        </button>
+                    </div>
+
+                    <!-- Tombol Ganti & Hapus jika gambar milik pengguna yang sedang login -->
+                    <div th:if="${pic.uploaderUsername == session.currentUsername}" style="display: flex; gap: 6px;">
+                        <a th:href="@{/gallery/edit/{id}(id=${pic.id})}" class="btn btn-outline btn-sm">Ganti</a>
+                        <button type="button"
+                                class="btn btn-danger btn-sm dummy-action-btn"
+                                data-info="Konfirmasi: Penghapusan gambar dari server & database akan aktif saat tahap backend.">
+                            Hapus
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </article>
+    </section>
+
+    <!-- Komponen Paginasi Galeri -->
+    <nav class="pagination" aria-label="Paginasi Galeri">
+        <button type="button" class="page-link dummy-action-btn" data-info="Navigasi halaman sebelumnya akan terhubung dengan LIMIT & OFFSET database.">&laquo; Sebelumnya</button>
+        <button type="button" class="page-link active-page">1</button>
+        <button type="button" class="page-link dummy-action-btn" data-info="Pindah ke halaman 2 galeri (akan aktif setelah terhubung ke database).">2</button>
+        <button type="button" class="page-link dummy-action-btn" data-info="Pindah ke halaman 3 galeri (akan aktif setelah terhubung ke database).">3</button>
+        <button type="button" class="page-link dummy-action-btn" data-info="Navigasi halaman berikutnya akan terhubung dengan LIMIT & OFFSET database.">Berikutnya &raquo;</button>
+    </nav>
+</main>
+
+<!-- Modal Lightbox Detail Gambar -->
+<div id="pictureDetailModal" class="modal-backdrop hidden">
+    <div class="modal-box">
+        <img id="modalImg" src="" alt="Detail Gambar" />
+        <div class="modal-content-body">
+            <div class="picture-meta">
+                <strong id="modalUser">@username</strong>
+                <span id="modalDate">Tanggal</span>
+            </div>
+            <p id="modalDesc" style="margin: 10px 0;"></p>
+            <p style="font-size: 0.88rem; color: var(--primary-color); font-weight: 600;">
+                Tag: #<span id="modalTags"></span>
+            </p>
+            <div style="text-align: right; margin-top: 16px;">
+                <button type="button" id="closeModalBtn" class="btn btn-primary btn-sm">Tutup Detail</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+
+</body>
+</html>

@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="id" xmlns:th="http://www.thymeleaf.org">
+<body>
+
+<!-- Bar bantu paling atas untuk pindah mode tampilan (Guest / Pengguna / Admin) saat cek frontend -->
+<div th:fragment="demoBar" class="demo-role-bar">
+    <div class="container demo-role-inner">
+        <span>
+            Mode Tampilan Saat Ini:
+            <strong th:text="${session.role != null ? session.role : 'GUEST'}">GUEST</strong>
+        </span>
+        <div class="demo-role-links">
+            <span>Pindah Cepat:</span>
+            <a th:href="@{/switch-role(role='GUEST')}"
+               th:classappend="${session.role == 'GUEST' or session.role == null} ? 'active-pill' : ''"
+               class="role-pill">Guest</a>
+            <a th:href="@{/switch-role(role='USER')}"
+               th:classappend="${session.role == 'USER'} ? 'active-pill' : ''"
+               class="role-pill">Pengguna</a>
+            <a th:href="@{/switch-role(role='ADMIN')}"
+               th:classappend="${session.role == 'ADMIN'} ? 'active-pill' : ''"
+               class="role-pill">Admin</a>
+        </div>
+    </div>
+</div>
+
+<!-- Header & Navigasi Dinamis (menggunakan elemen semantik HTML5 <header> dan <nav>) -->
+<header th:fragment="navbar" class="site-header">
+    <div class="container navbar">
+        <a th:href="@{/}" class="brand-logo">Inska<span>we</span></a>
+
+        <nav>
+            <!-- Menu jika Role = GUEST -->
+            <ul class="nav-menu" th:if="${session.role == null or session.role == 'GUEST'}">
+                <li><a th:href="@{/}" th:classappend="${activePage == 'home'} ? 'active' : ''">Beranda</a></li>
+                <li><a th:href="@{/#info-web}">Informasi</a></li>
+                <li><a th:href="@{/#about-us}">About Us</a></li>
+                <li><a th:href="@{/login}" th:classappend="${activePage == 'login'} ? 'active' : ''">Masuk</a></li>
+                <li><a th:href="@{/register}" class="btn btn-primary btn-sm">Daftar Akun</a></li>
+            </ul>
+
+            <!-- Menu jika Role = USER (Pengguna Normal) -->
+            <ul class="nav-menu" th:if="${session.role == 'USER'}">
+                <li><a th:href="@{/}" th:classappend="${activePage == 'home'} ? 'active' : ''">Beranda</a></li>
+                <li><a th:href="@{/gallery}" th:classappend="${activePage == 'gallery'} ? 'active' : ''">Eksplorasi Galeri</a></li>
+                <li><a th:href="@{/my-gallery}" th:classappend="${activePage == 'my-gallery'} ? 'active' : ''">Galeri Saya</a></li>
+                <li><a th:href="@{/gallery/upload}" th:classappend="${activePage == 'upload'} ? 'active' : ''">+ Unggah Gambar</a></li>
+                <li>
+                    <a th:href="@{/logout}" class="btn btn-outline btn-sm">
+                        Keluar (<span th:text="${session.currentUsername}">cavell_g</span>)
+                    </a>
+                </li>
+            </ul>
+
+            <!-- Menu jika Role = ADMIN -->
+            <ul class="nav-menu" th:if="${session.role == 'ADMIN'}">
+                <li><a th:href="@{/}" th:classappend="${activePage == 'home'} ? 'active' : ''">Beranda</a></li>
+                <li><a th:href="@{/admin/users}" th:classappend="${activePage == 'admin-users'} ? 'active' : ''">Kelola Pengguna</a></li>
+                <li><a th:href="@{/admin/tags}" th:classappend="${activePage == 'admin-tags'} ? 'active' : ''">Kelola Tag</a></li>
+                <li><a th:href="@{/admin/stats}" th:classappend="${activePage == 'admin-stats'} ? 'active' : ''">Statistik Tag</a></li>
+                <li>
+                    <a th:href="@{/logout}" class="btn btn-outline btn-sm">
+                        Keluar (Admin)
+                    </a>
+                </li>
+            </ul>
+        </nav>
+    </div>
+</header>
+
+<!-- Footer Halaman (<footer class="site-footer">) -->
+<footer th:fragment="footer" class="site-footer">
+    <div class="container">
+        <p><strong>Inskawe - Picture Sharing Web Gallery</strong></p>
+        <p>Tugas Besar Pemrograman Berbasis Web (AIF233201) - Universitas Katolik Parahyangan</p>
+    </div>
+</footer>
+
+</body>
+</html>

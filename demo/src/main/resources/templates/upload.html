@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="id" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="utf-8">
+    <title>Unggah Gambar Baru - Inskawe</title>
+    <link th:href="@{/css/style.css}" type="text/css" rel="stylesheet" />
+    <script th:src="@{/js/script.js}" defer></script>
+</head>
+<body>
+
+<div th:replace="~{fragments/layout :: demoBar}"></div>
+<header th:replace="~{fragments/layout :: navbar}"></header>
+
+<main class="container">
+    <section class="auth-wrapper" style="max-width: 620px;">
+        <div class="form-card">
+            <h1>Unggah Gambar Baru</h1>
+            <p class="form-subtitle">Pilih file gambar dari perangkat Anda, tulis deskripsi maksimal 120 karakter, dan pilih tag.</p>
+
+            <div id="pictureErrorBox" class="alert-box alert-error hidden"></div>
+
+            <form id="pictureForm" action="#" method="post" enctype="multipart/form-data">
+                <fieldset class="clean-fieldset">
+                    <legend>Detail Unggahan</legend>
+
+                    <div class="form-group">
+                        <label for="imageFileInput">Pilih File Gambar (JPG / PNG / SVG)</label>
+                        <input type="file" id="imageFileInput" name="imageFile" accept="image/*" class="form-control" required />
+
+                        <div id="previewContainer" class="preview-image-box hidden">
+                            <p style="font-size: 0.85rem; margin-bottom: 8px; color: var(--text-muted);">Pratinjau Gambar:</p>
+                            <img id="previewImage" src="" alt="Preview Unggahan" />
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="descriptionInput">Deskripsi Gambar (Maksimal 120 Karakter)</label>
+                        <textarea id="descriptionInput" name="description" rows="3" maxlength="120"
+                                  class="form-control"
+                                  placeholder="Ceritakan momen di balik foto ini..."></textarea>
+                        <div id="charCountLabel" class="char-counter">0 / 120 karakter</div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Pilih Tag Gambar (Bisa lebih dari satu tag)</label>
+                        <div class="checkbox-grid">
+                            <label th:each="tag : ${tags}" class="checkbox-item">
+                                <input type="checkbox" name="tags" th:value="${tag.name}" />
+                                <span th:text="'#' + ${tag.name}">#tag</span>
+                            </label>
+                        </div>
+                    </div>
+                </fieldset>
+
+                <div style="display: flex; justify-content: flex-end; gap: 10px;">
+                    <a th:href="@{/gallery}" class="btn btn-outline">Batal &amp; Kembali</a>
+                    <button type="submit" class="btn btn-primary">Unggah Gambar</button>
+                </div>
+            </form>
+        </div>
+    </section>
+</main>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+
+</body>
+</html>

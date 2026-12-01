@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="id" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="utf-8">
+    <title>Kelola Tag (Admin) - Inskawe</title>
+    <link th:href="@{/css/style.css}" type="text/css" rel="stylesheet" />
+    <script th:src="@{/js/script.js}" defer></script>
+</head>
+<body>
+
+<div th:replace="~{fragments/layout :: demoBar}"></div>
+<header th:replace="~{fragments/layout :: navbar}"></header>
+
+<main class="container">
+    <div class="page-title-bar">
+        <div>
+            <h1>Manajemen Tag (Tag Management)</h1>
+            <p style="color: var(--text-muted);">
+                Tambah tag baru yang unik, cari/urutkan daftar tag, atau hapus tag tanpa menghapus gambar terkait.
+            </p>
+        </div>
+        <div style="display: flex; gap: 10px;">
+            <a th:href="@{/admin/users}" class="btn btn-outline">&larr; Kelola Pengguna</a>
+            <a th:href="@{/admin/stats}" class="btn btn-primary">Lihat Grafik Statistik Tag</a>
+        </div>
+    </div>
+
+    <!-- Form Tambah Tag Baru (Validasi Unik Client-Side) -->
+    <section class="filter-panel">
+        <h3 style="margin-bottom: 10px;">Tambah Tag Baru</h3>
+        <div id="tagErrorBox" class="alert-box alert-error hidden"></div>
+
+        <form id="addTagForm" action="#" method="post" class="filter-row" style="margin-bottom: 0;">
+            <input type="text" id="newTagName" name="tagName" class="form-control"
+                   placeholder="Masukkan nama tag unik tanpa tanda #, contoh: portrait (coba ketik 'sunset' untuk tes duplikat)" />
+            <button type="submit" class="btn btn-primary">+ Tambah Tag Unik</button>
+        </form>
+    </section>
+
+    <!-- Panel Pencarian & Pengurutan Tabel Tag -->
+    <section class="filter-panel">
+        <form action="#" method="get" class="filter-row" style="margin-bottom: 0;">
+            <input type="text" name="searchTag" class="form-control"
+                   placeholder="Cari nama tag yang tersimpan..." />
+
+            <select name="sortTag" class="form-control" style="max-width: 240px;">
+                <option value="tag_asc">Urutkan Tag: Menaik (A - Z)</option>
+                <option value="tag_desc">Urutkan Tag: Menurun (Z - A)</option>
+            </select>
+
+            <button type="button" class="btn btn-outline dummy-action-btn"
+                    data-info="Filter pencarian dan pengurutan tag (ASC/DESC) akan aktif pada tahap backend.">
+                Cari &amp; Urutkan
+            </button>
+        </form>
+    </section>
+
+    <!-- Tabel Daftar Tag -->
+    <section class="table-card">
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th>No</th>
+                    <th>Nama Tag</th>
+                    <th>Digunakan Pada</th>
+                    <th>Keterangan Penghapusan</th>
+                    <th>Aksi</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr th:each="tag, iterStat : ${tags}"
+                    class="existing-tag-item"
+                    th:attr="data-tag-name=${tag.name}">
+                    <td th:text="${iterStat.count}">1</td>
+                    <td><span class="tag-badge" th:text="'#' + ${tag.name}">#sunset</span></td>
+                    <td th:text="${tag.usageCount} + ' gambar'">0 gambar</td>
+                    <td style="font-size: 0.85rem; color: var(--text-muted);">
+                        Gambar tetap aman, hanya tag ini yang dilepas dari gambar
+                    </td>
+                    <td>
+                        <button type="button"
+                                class="btn btn-danger btn-sm dummy-action-btn"
+                                th:attr="data-info='Hapus tag #' + ${tag.name} + ': Tag akan dihapus dari tabel relasi gambar_tag tanpa menghapus gambar penggunanya.'">
+                            Hapus Tag
+                        </button>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </section>
+
+    <!-- Paginasi Tabel Tag -->
+    <nav class="pagination" aria-label="Paginasi Tabel Tag">
+        <button type="button" class="page-link dummy-action-btn" data-info="Halaman sebelumnya pada tabel tag.">&laquo; Sebelumnya</button>
+        <button type="button" class="page-link active-page">1</button>
+        <button type="button" class="page-link dummy-action-btn" data-info="Halaman 2 tabel tag.">2</button>
+        <button type="button" class="page-link dummy-action-btn" data-info="Halaman berikutnya pada tabel tag.">Berikutnya &raquo;</button>
+    </nav>
+</main>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+
+</body>
+</html>

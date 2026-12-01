@@ -1,0 +1,813 @@
+/* ==========================================================================
+   INSKAWE - Picture Sharing Web Gallery
+   Pure Vanilla CSS (Tanpa Library CSS Tambahan)
+   Palet Warna: Charcoal Kamera (#232320), Hijau Hutan (#1f6349),
+   Terracotta (#d4622a), dan Abu Batu Hangat (#eeebe3).
+   ========================================================================== */
+
+/* 1. Custom Properties (Variabel CSS - sesuai PPT CSS Bagian 1) */
+:root {
+    --primary-color: #1f6349;
+    --primary-hover: #164a36;
+    --secondary-color: #232320;
+    --accent-color: #d4622a;
+    --accent-hover: #b54e1c;
+    --danger-color: #b83227;
+    --danger-hover: #92241b;
+    --bg-page: #eeebe3;
+    --bg-card: #ffffff;
+    --bg-muted: #e2ded3;
+    --text-main: #1f1f1c;
+    --text-muted: #57544c;
+    --border-color: #c8c2b4;
+}
+
+/* 2. Reset Dasar & Box-Sizing (sesuai PPT CSS Bagian 1) */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: var(--bg-page);
+    color: var(--text-main);
+    line-height: 1.6;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+ul {
+    list-style: none;
+}
+
+/* Class utilitas untuk menyembunyikan elemen via JS (sesuai PPT JS Bagian 2) */
+.hidden {
+    display: none !important;
+}
+
+/* Container pembungkus tengah halaman */
+.container {
+    max-width: 1140px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* ==========================================================================
+   3. Bar Demo Role & Header Navigasi (Flexbox - PPT CSS Bagian 2)
+   ========================================================================== */
+.demo-role-bar {
+    background-color: #161614;
+    color: #c7c3b8;
+    font-size: 0.84rem;
+    padding: 7px 0;
+    border-bottom: 1px solid #2e2e2a;
+}
+
+.demo-role-inner {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.demo-role-links {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.role-pill {
+    padding: 3px 10px;
+    border-radius: 4px;
+    background-color: #2e2e2a;
+    color: #f4f2ec;
+    font-size: 0.8rem;
+    border: 1px solid #45443e;
+}
+
+.role-pill:hover,
+.role-pill.active-pill {
+    background-color: var(--accent-color);
+    border-color: var(--accent-color);
+    color: #ffffff;
+    font-weight: bold;
+}
+
+header.site-header {
+    background-color: var(--secondary-color);
+    border-bottom: 3px solid var(--accent-color);
+    position: sticky;
+    top: 0;
+    z-index: 50;
+}
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 14px 0;
+    flex-wrap: wrap;
+    gap: 16px;
+}
+
+.brand-logo {
+    font-size: 1.55rem;
+    font-weight: bold;
+    color: #ffffff;
+    letter-spacing: 0.5px;
+}
+
+.brand-logo span {
+    color: #f07b3f;
+}
+
+nav ul.nav-menu {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    flex-wrap: wrap;
+}
+
+nav ul.nav-menu a {
+    color: #dcd8ce;
+    font-weight: 600;
+    padding: 6px 12px;
+    border-radius: 5px;
+}
+
+nav ul.nav-menu a:hover,
+nav ul.nav-menu a.active {
+    color: #ffffff;
+    background-color: #383833;
+}
+
+header.site-header nav ul.nav-menu a.btn-primary {
+    background-color: var(--accent-color);
+    color: #ffffff;
+}
+
+header.site-header nav ul.nav-menu a.btn-primary:hover {
+    background-color: var(--accent-hover);
+}
+
+header.site-header nav ul.nav-menu a.btn-outline {
+    background-color: transparent;
+    border: 1px solid #6e6b63;
+    color: #f4f2ec;
+}
+
+header.site-header nav ul.nav-menu a.btn-outline:hover {
+    background-color: #383833;
+    border-color: #9e9a8e;
+}
+
+/* ==========================================================================
+   4. Tombol & Badge Umum
+   ========================================================================== */
+.btn {
+    display: inline-block;
+    padding: 9px 18px;
+    border-radius: 5px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    border: 1px solid transparent;
+    cursor: pointer;
+    text-align: center;
+}
+
+.btn-primary {
+    background-color: var(--primary-color);
+    color: #ffffff;
+}
+
+.btn-primary:hover {
+    background-color: var(--primary-hover);
+}
+
+.btn-outline {
+    background-color: #ffffff;
+    border-color: #a8a293;
+    color: var(--text-main);
+}
+
+.btn-outline:hover {
+    background-color: var(--bg-muted);
+}
+
+.btn-danger {
+    background-color: var(--danger-color);
+    color: #ffffff;
+}
+
+.btn-danger:hover {
+    background-color: var(--danger-hover);
+}
+
+.btn-sm {
+    padding: 6px 12px;
+    font-size: 0.85rem;
+}
+
+.tag-badge {
+    display: inline-block;
+    background-color: #dfece6;
+    color: #164a36;
+    border: 1px solid #9ec2b0;
+    padding: 2px 9px;
+    border-radius: 4px;
+    font-size: 0.82rem;
+    font-weight: 700;
+}
+
+.role-badge {
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 4px;
+    font-size: 0.8rem;
+    font-weight: bold;
+}
+
+.role-admin {
+    background-color: #f8e1d4;
+    color: #8f3510;
+    border: 1px solid #e2b49b;
+}
+
+.role-user {
+    background-color: #dfece6;
+    color: #164a36;
+    border: 1px solid #9ec2b0;
+}
+
+/* ==========================================================================
+   5. Homepage Guest: Slideshow, Informasi, dan About Us
+   ========================================================================== */
+main {
+    min-height: 75vh;
+    padding-bottom: 48px;
+}
+
+.hero-section {
+    padding: 30px 0;
+}
+
+.slideshow-box {
+    position: relative;
+    background-color: var(--secondary-color);
+    border-radius: 8px;
+    border: 2px solid var(--secondary-color);
+    overflow: hidden;
+    height: 410px;
+}
+
+.slide-item {
+    width: 100%;
+    height: 100%;
+    position: relative;
+}
+
+.slide-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.slide-caption-overlay {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    padding: 24px 30px;
+    background-color: rgba(24, 24, 21, 0.85);
+    color: #ffffff;
+    border-top: 2px solid var(--accent-color);
+}
+
+.slide-caption-overlay h2 {
+    font-size: 1.7rem;
+    margin-bottom: 6px;
+}
+
+.slide-author {
+    display: inline-block;
+    margin-top: 8px;
+    color: #f59f6c;
+    font-size: 0.9rem;
+}
+
+.slide-btn {
+    position: absolute;
+    top: 44%;
+    background-color: rgba(35, 35, 32, 0.85);
+    color: #ffffff;
+    border: 1px solid #757268;
+    width: 42px;
+    height: 42px;
+    border-radius: 6px;
+    font-size: 1.2rem;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.slide-btn:hover {
+    background-color: var(--accent-color);
+    border-color: var(--accent-color);
+}
+
+.slide-prev {
+    left: 16px;
+}
+
+.slide-next {
+    right: 16px;
+}
+
+.slide-dots {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 14px;
+}
+
+.dot-btn {
+    width: 14px;
+    height: 14px;
+    border-radius: 3px;
+    border: 1px solid #8c8779;
+    background-color: #d4cfc3;
+    cursor: pointer;
+}
+
+.dot-btn.active-dot {
+    background-color: var(--accent-color);
+    border-color: var(--accent-hover);
+}
+
+.section-block {
+    padding: 32px 0;
+}
+
+.section-header {
+    text-align: center;
+    margin-bottom: 26px;
+}
+
+.section-header h2 {
+    font-size: 1.75rem;
+    color: var(--secondary-color);
+    margin-bottom: 6px;
+}
+
+.section-header p {
+    color: var(--text-muted);
+}
+
+/* Grid 3 kolom (sesuai PPT CSS Bagian 2 - CSS Grid) */
+.grid-3 {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+}
+
+.info-card {
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-top: 4px solid var(--primary-color);
+    border-radius: 6px;
+    padding: 22px;
+}
+
+.info-card h3 {
+    margin-bottom: 10px;
+    color: var(--secondary-color);
+}
+
+.about-box {
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    padding: 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 28px;
+    flex-wrap: wrap;
+}
+
+.about-text {
+    flex: 2;
+    min-width: 280px;
+}
+
+.about-team {
+    flex: 1;
+    min-width: 240px;
+    background-color: var(--bg-muted);
+    border: 1px solid var(--border-color);
+    padding: 20px;
+    border-radius: 6px;
+}
+
+.about-team ul li {
+    padding: 7px 0;
+    border-bottom: 1px solid var(--border-color);
+}
+
+/* ==========================================================================
+   6. Halaman Form (Login, Register, Upload, Edit)
+   ========================================================================== */
+.auth-wrapper {
+    max-width: 480px;
+    margin: 38px auto 0 auto;
+}
+
+.form-card {
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-top: 4px solid var(--primary-color);
+    border-radius: 8px;
+    padding: 28px;
+}
+
+.form-card h1 {
+    font-size: 1.5rem;
+    margin-bottom: 6px;
+    color: var(--secondary-color);
+}
+
+.form-subtitle {
+    color: var(--text-muted);
+    margin-bottom: 20px;
+    font-size: 0.95rem;
+}
+
+fieldset.clean-fieldset {
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    padding: 16px;
+    margin-bottom: 18px;
+}
+
+fieldset.clean-fieldset legend {
+    padding: 0 8px;
+    font-weight: 700;
+    color: var(--secondary-color);
+}
+
+.form-group {
+    margin-bottom: 16px;
+}
+
+.form-group label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 6px;
+}
+
+.form-control {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid #aba495;
+    border-radius: 5px;
+    font-size: 0.95rem;
+    font-family: inherit;
+    background-color: #fdfcfa;
+    color: var(--text-main);
+}
+
+.form-control:focus {
+    outline: 2px solid #86bba4;
+    border-color: var(--primary-color);
+    background-color: #ffffff;
+}
+
+.char-counter {
+    text-align: right;
+    font-size: 0.82rem;
+    color: var(--text-muted);
+    margin-top: 4px;
+    font-weight: 600;
+}
+
+.checkbox-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.checkbox-item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    background-color: var(--bg-muted);
+    border: 1px solid var(--border-color);
+    padding: 6px 12px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+.alert-box {
+    padding: 12px 14px;
+    border-radius: 5px;
+    margin-bottom: 16px;
+    font-size: 0.9rem;
+}
+
+.alert-error {
+    background-color: #fbeae8;
+    border: 1px solid #e0a39d;
+    color: #8f2118;
+    font-weight: 600;
+}
+
+.alert-info {
+    background-color: #f3efe6;
+    border: 1px solid var(--border-color);
+    color: var(--secondary-color);
+}
+
+.preview-image-box {
+    margin-top: 12px;
+    border: 2px dashed #9e9889;
+    border-radius: 6px;
+    padding: 10px;
+    text-align: center;
+    background-color: var(--bg-muted);
+}
+
+.preview-image-box img {
+    max-width: 100%;
+    max-height: 240px;
+    border-radius: 4px;
+}
+
+/* ==========================================================================
+   7. Gallery Grid, Filter Bar & Kartu Gambar
+   ========================================================================== */
+.page-title-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 16px;
+    padding: 28px 0 20px 0;
+}
+
+.filter-panel {
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    padding: 18px 20px;
+    margin-bottom: 24px;
+}
+
+.filter-row {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    align-items: center;
+    margin-bottom: 12px;
+}
+
+.filter-row .form-control {
+    flex: 1;
+    min-width: 220px;
+}
+
+.picture-card {
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+}
+
+.picture-thumb {
+    width: 100%;
+    height: 205px;
+    object-fit: cover;
+    display: block;
+    background-color: #d8d3c8;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.picture-body {
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+}
+
+.picture-meta {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.84rem;
+    color: var(--text-muted);
+    margin-bottom: 8px;
+}
+
+.picture-desc {
+    font-size: 0.95rem;
+    margin-bottom: 12px;
+    flex: 1;
+}
+
+.picture-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 14px;
+}
+
+.picture-actions {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    padding-top: 12px;
+    border-top: 1px solid var(--border-color);
+}
+
+/* ==========================================================================
+   8. Tabel Admin, Pagination, Modal & Grafik Statistik Tag
+   ========================================================================== */
+.table-card {
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    overflow-x: auto;
+}
+
+table.data-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+table.data-table th,
+table.data-table td {
+    padding: 13px 16px;
+    text-align: left;
+    border-bottom: 1px solid var(--border-color);
+}
+
+table.data-table th {
+    background-color: var(--secondary-color);
+    font-weight: 700;
+    color: #ffffff;
+}
+
+table.data-table tr:nth-child(even) td {
+    background-color: #f8f6f1;
+}
+
+table.data-table tr:hover td {
+    background-color: #ede9df;
+}
+
+.pagination {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    margin-top: 24px;
+}
+
+.page-link {
+    padding: 7px 13px;
+    border: 1px solid #aba495;
+    background-color: var(--bg-card);
+    color: var(--text-main);
+    border-radius: 5px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.page-link.active-page,
+.page-link:hover {
+    background-color: var(--primary-color);
+    color: #ffffff;
+    border-color: var(--primary-color);
+}
+
+/* Grafik Statistik Tag Murni HTML + CSS */
+.stats-summary-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+    margin-bottom: 24px;
+}
+
+.stat-card {
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-left: 5px solid var(--accent-color);
+    border-radius: 6px;
+    padding: 18px;
+}
+
+.stat-card .stat-label {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--text-muted);
+}
+
+.stat-card .stat-value {
+    font-size: 1.8rem;
+    font-weight: bold;
+    color: var(--secondary-color);
+    margin-top: 4px;
+}
+
+.chart-row {
+    margin-bottom: 16px;
+}
+
+.chart-label-line {
+    display: flex;
+    justify-content: space-between;
+    font-weight: 700;
+    margin-bottom: 6px;
+}
+
+.chart-track {
+    width: 100%;
+    height: 24px;
+    background-color: var(--bg-muted);
+    border: 1px solid var(--border-color);
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+.chart-bar-fill {
+    height: 100%;
+    width: 0%;
+    background-color: var(--primary-color);
+}
+
+/* Modal Lightbox Detail Gambar */
+.modal-backdrop {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(24, 24, 21, 0.78);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    z-index: 100;
+}
+
+.modal-box {
+    background-color: var(--bg-card);
+    border: 2px solid var(--secondary-color);
+    border-radius: 8px;
+    max-width: 620px;
+    width: 100%;
+    overflow: hidden;
+}
+
+.modal-box img {
+    width: 100%;
+    max-height: 320px;
+    object-fit: cover;
+    display: block;
+}
+
+.modal-content-body {
+    padding: 20px;
+}
+
+footer.site-footer {
+    background-color: var(--secondary-color);
+    border-top: 3px solid var(--primary-color);
+    padding: 24px 0;
+    text-align: center;
+    color: #d4d0c5;
+    font-size: 0.9rem;
+}
+
+/* Responsif untuk layar kecil (sesuai PPT CSS Bagian 2 - Extra RWD) */
+@media (max-width: 820px) {
+    .grid-3 {
+        grid-template-columns: 1fr;
+    }
+
+    .stats-summary-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .slideshow-box {
+        height: 300px;
+    }
+}

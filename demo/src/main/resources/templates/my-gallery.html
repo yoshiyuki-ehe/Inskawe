@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="id" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="utf-8">
+    <title>Galeri Saya - Inskawe</title>
+    <link th:href="@{/css/style.css}" type="text/css" rel="stylesheet" />
+    <script th:src="@{/js/script.js}" defer></script>
+</head>
+<body>
+
+<div th:replace="~{fragments/layout :: demoBar}"></div>
+<header th:replace="~{fragments/layout :: navbar}"></header>
+
+<main class="container">
+    <div class="page-title-bar">
+        <div>
+            <h1>Galeri Pribadi (<span th:text="'@' + ${session.currentUsername}">@cavell_g</span>)</h1>
+            <p style="color: var(--text-muted);">
+                Fitur kreasi profil pengguna untuk mengelola seluruh foto yang pernah Anda unggah.
+            </p>
+        </div>
+        <div style="display: flex; gap: 10px;">
+            <a th:href="@{/gallery}" class="btn btn-outline">&larr; Kembali ke Galeri Umum</a>
+            <a th:href="@{/gallery/upload}" class="btn btn-primary">+ Unggah Gambar Baru</a>
+        </div>
+    </div>
+
+    <section class="stats-summary-grid" style="grid-template-columns: repeat(3, 1fr);">
+        <div class="stat-card">
+            <div class="stat-label">Nama Pengguna</div>
+            <div class="stat-value" style="font-size: 1.35rem;" th:text="${session.currentFullName}">Cavell Gunawan</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-label">Gambar Diunggah</div>
+            <div class="stat-value" th:text="${myPictures.size()}">3</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-label">Total Apresiasi (Suka)</div>
+            <div class="stat-value" th:text="${totalLikes}">82</div>
+        </div>
+    </section>
+
+    <section class="grid-3">
+        <article th:each="pic : ${myPictures}" class="picture-card">
+            <img th:src="@{${pic.imageUrl}}" th:alt="${pic.description}" class="picture-thumb" />
+            <div class="picture-body">
+                <div class="picture-meta">
+                    <span>Diunggah pada:</span>
+                    <span th:text="${pic.uploadedDate}">20-11-2026</span>
+                </div>
+                <p class="picture-desc" th:text="${pic.description}">Deskripsi...</p>
+                <div class="picture-tags">
+                    <span th:each="t : ${pic.tags}" class="tag-badge" th:text="'#' + ${t}">#tag</span>
+                </div>
+                <div class="picture-actions">
+                    <span style="font-size: 0.85rem; color: var(--text-muted);">
+                        Disukai <strong th:text="${pic.likeCount}">0</strong> kali
+                    </span>
+                    <div style="display: flex; gap: 6px;">
+                        <a th:href="@{/gallery/edit/{id}(id=${pic.id})}" class="btn btn-outline btn-sm">Ganti / Edit</a>
+                        <button type="button"
+                                class="btn btn-danger btn-sm dummy-action-btn"
+                                data-info="Penghapusan gambar milik pengguna akan dijalankan pada tahap backend.">
+                            Hapus
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </article>
+    </section>
+</main>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+
+</body>
+</html>
