@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Account Management</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+    <header class="sidebar">
+        <a class="brand">INSKAWE ADMIN</a>
+        <nav class="navigation">
+            <a class="nav-link active" href="/admin/accounts" aria-current="page">Accounts</a>
+            <a class="nav-link" href="/admin/tags">Tags</a>
+        </nav>
+    </header>
+
+    <main class="page-content">
+        <section class="page-heading">
+            <h1>Account Management</h1>
+            <!-- <p class="muted">Account management is not available yet.</p> -->
+        </section>
+        <section class="page-actions">
+
+        </section>
+        <table>
+            <tr>
+                <th>Account ID <button type="button" input="desc">&#9652;</button> <button type="button" input="asc">&#9662;</button></th>
+                <th>Username <button type="button" input="desc">&#9652;</button> <button type="button" input="asc">&#9662;</button></th>
+                <th>FullName <button type="button" input="desc">&#9652;</button> <button type="button" input="asc">&#9662;</button></th>
+                <th>Role</th>
+                <th>email</th>
+            </tr>
+            <tr th:each="row : ${users}">   
+                <td th:text="${row.id}"></td>
+                <td th:text="${row.username}"></td>
+                <td th:text="${row.full_name}"></td>
+                <td th:text="${row.role}"></td>
+                <td th:text="${row.email}"></td>
+            </tr>
+        </table>
+    </main>
+</body>
+</html>
