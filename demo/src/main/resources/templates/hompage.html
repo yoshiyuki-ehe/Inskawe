@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <title>Inskawe — Galeri Komunitas</title>
+  <link rel="stylesheet" href="/demo/src/main/resources/static/hompage.css" />
+</head>
+
+<body>
+  <div class="utility-bar">
+    <!-- <div class="container utility-inner">
+      <div class="role-status">
+        Mode Tampilan Saat Ini: <strong>USER</strong>
+      </div> -->
+
+    <!-- <div class="role-switcher">
+        <span class="role-switcher-label">Pindah Cepat:</span>
+        <button type="button" class="role-btn">Guest</button>
+        <button type="button" class="role-btn is-active">Pengguna</button>
+        <button type="button" class="role-btn">Admin</button> -->
+    <!-- </div> -->
+  </div>
+  </div>
+
+
+  <header class="main-navbar">
+    <div class="container navbar-inner">
+      <a href="#eksplorasi" class="brand-logo">Inskawe</a>
+
+      <nav class="nav-menu" aria-label="Navigasi Utama">
+        <a href="#beranda" class="nav-link">Beranda</a>
+        <a href="#eksplorasi" class="nav-link is-active">Eksplorasi Galeri</a>
+        <a href="#galeri-saya" class="nav-link">Galeri Saya</a>
+        <a href="#unggah" class="nav-link">+ Unggah Gambar</a>
+        <button type="button" class="logout-btn">
+          Keluar (cavell_g)
+        </button>
+      </nav>
+    </div>
+  </header>
+
+
+  <main class="container main-content">
+
+    <div class="page-header">
+      <div>
+        <h1 class="page-title">Galeri Komunitas</h1>
+        <!-- <p class="page-subtitle">
+          Jelajahi seluruh gambar pengguna, cari deskripsi, atau saring berdasarkan kombinasi tag.
+        </p> -->
+      </div>
+
+      <!-- <div class="header-actions">
+        <button type="button" class="btn btn-dark">Galeri Saya</button>
+        <button type="button" class="btn btn-white">+ Unggah Gambar Baru</button>
+      </div> -->
+    </div>
+
+
+    <section class="filter-card" aria-label="Pencarian dan Filter Galeri">
+      <form class="search-form">
+        <div class="search-input-wrap">
+          <input type="text" class="search-input" placeholder="Cari gambar berdasarkan kata kunci deskripsi..."
+            aria-label="Cari gambar berdasarkan kata kunci deskripsi" />
+          <!-- <span class="search-icon" aria-hidden="true">&#128269;</span> -->
+        </div>
+
+        <div class="search-actions">
+          <button type="submit" class="btn btn-white">Cari &amp; Terapkan Filter</button>
+          <button type="reset" class="btn btn-dark">Reset</button>
+        </div>
+      </form>
+
+      <div class="tag-filter-section">
+        <!-- <p class="tag-filter-label">
+          Filter Berdasarkan Tag (Bisa pilih lebih dari satu, misal #sunset dan #vacation):
+        </p> -->
+
+        <div class="tag-list">
+          <button type="button" class="tag-pill is-active">
+            <span class="tag-hash-prefix">#</span>
+            <span>#sunset</span>
+          </button>
+          <button type="button" class="tag-pill">
+            <span class="tag-dot"></span>
+            <span>#vacation</span>
+          </button>
+          <button type="button" class="tag-pill">
+            <span class="tag-dot"></span>
+            <span>#nature</span>
+          </button>
+          <button type="button" class="tag-pill">
+            <span class="tag-dot"></span>
+            <span>#cityscape</span>
+          </button>
+          <button type="button" class="tag-pill">
+            <span class="tag-dot"></span>
+            <span>#campus</span>
+          </button>
+          <button type="button" class="tag-pill">
+            <span class="tag-dot"></span>
+            <span>#culinary</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <section class="gallery-grid" aria-label="Daftar Gambar Komunitas">
+
+      <article class="gallery-card">
+        <div class="artwork-frame">
+
+        </div>
+        <div class="card-body">
+          <div>
+            <div class="card-header-row">
+              <h2 class="card-title">Senja Tenang di Teluk Pegunungan</h2>
+              <span class="card-author">@cavell_g</span>
+            </div>
+            <p class="card-desc">
+              Matahari terbenam di atas permukaan air yang tenang di antara dua siluet bukit gelap dengan pantulan
+              cahaya horizontal.
+            </p>
+          </div>
+          <div class="card-tags">
+            <span class="card-tag-badge">#sunset</span>
+            <span class="card-tag-badge">#vacation</span>
+            <span class="card-tag-badge">#nature</span>
+          </div>
+        </div>
+      </article>
+
+
+      <article class="gallery-card">
+        <div class="artwork-frame">
+
+        </div>
+        <div class="card-body">
+          <div>
+            <div class="card-header-row">
+              <h2 class="card-title">Puncak Kembar Bersalju</h2>
+              <span class="card-author">@nadia_k</span>
+            </div>
+            <p class="card-desc">
+              Dua puncak gunung segitiga gelap berselimut salju putih di bawah sinar matahari cerah di langit
+              pegunungan.
+            </p>
+          </div>
+          <div class="card-tags">
+            <span class="card-tag-badge">#nature</span>
+            <span class="card-tag-badge">#vacation</span>
+            <span class="card-tag-badge">#sunset</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="gallery-card">
+        <div class="artwork-frame">
+
+        </div>
+        <div class="card-body">
+          <div>
+            <div class="card-header-row">
+              <h2 class="card-title">Siluet Kota Malam &amp; Bulan Sabit</h2>
+              <span class="card-author">@reza_pratama</span>
+            </div>
+            <p class="card-desc">
+              Pemandangan siluet gedung pencakar langit di malam hari dengan kisi jendela bercahaya dan bulan sabit di
+              langit.
+            </p>
+          </div>
+          <div class="card-tags">
+            <span class="card-tag-badge">#cityscape</span>
+            <span class="card-tag-badge">#campus</span>
+            <span class="card-tag-badge">#culinary</span>
+            <span class="card-tag-badge">#sunset</span>
+          </div>
+        </div>
+      </article>
+    </section>
+  </main>
+
+</body>
+
+</html>
