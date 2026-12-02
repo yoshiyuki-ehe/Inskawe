@@ -13,15 +13,17 @@ public interface TagRepository {
     // GET METHOD
     List<Tag> findAllTags();
     Optional<Tag> findTagById(long idTag);
-    Optional<Tag> findTagByName(String tagName);
+    Optional<Tag> findTagByName(String nameTag);
     List<Tag> findTagByWord(String word);
     List<TagStatistic> findTheMostUsedTags();
     List<TagStatistic> findTheMostLikedTags();
 
     // POST METHOD
-    
+    int saveTag(String nameTag);
+
     // PUT METHOD
+    int updateNameTag(long idTag, String nameTag);
 
     // DELETE METHOD
-    
+    int deleteTag(long idTag);
 }

@@ -2,7 +2,6 @@ package com.kelompok7.inskawe.repositories.implementations;
 
 import java.sql.ResultSet;
 import java.sql.SQLException;
-import java.util.Collections;
 import java.util.List;
 import java.util.Optional;
 
@@ -23,6 +22,7 @@ public class JdbcTagRepository implements TagRepository{
     /**
      * Find all tags that available in database
      * used for initial display
+     * @return list of tags
      * @see com.kelompok7.inskawe.repositories.TagRepository#findAllTags()
      */
     @Override
@@ -35,13 +35,15 @@ public class JdbcTagRepository implements TagRepository{
      * Queries for filtering the tags based on their popularity (how many it used)
      * Sorted from the most popular to the least popular
      * Used for filtering and statistic display
+     * @return list of tag statistics
      * @see com.kelompok7.inskawe.repositories.TagRepository#findTheMostUsedTags()
      */
     @Override
     public List<TagStatistic> findTheMostUsedTags() {
-        String sql = "SELECT * FROM tag_statistic_view";
+        String sql = 
+            "SELECT * FROM tag_statistic_view " + 
+            "ORDER BY total_used";
         List<TagStatistic> tagStatistics = jdbcTemplate.query(sql, this::rowToTagStatisticMapper);
-        Collections.sort(tagStatistics, (a, b) -> Long.compare(b.getTotalUsed(), a.getTotalUsed()));
         return tagStatistics ;
     }
 
@@ -49,18 +51,21 @@ public class JdbcTagRepository implements TagRepository{
      * Queries for filtering the tags based on their likes
      * Sorted from the most likes to the least one
      * Used for filtering and statistic display
+     * @return list of tag
      * @see com.kelompok7.inskawe.repositories.TagRepository#findTheMostLikedTags()
      */
     @Override 
     public List<TagStatistic> findTheMostLikedTags(){
-        String sql = "SELECT * FROM tag_statistic_view";
+        String sql = 
+            "SELECT * FROM tag_statistic_view " + 
+            "ORDER BY total_likes";
         List<TagStatistic> tagStatistics = jdbcTemplate.query(sql, this::rowToTagStatisticMapper);
-        Collections.sort(tagStatistics, (a, b) -> Long.compare(b.getTotalLikes(), a.getTotalLikes()));
         return tagStatistics;
     }
 
     /**
-     *  Find tag by id
+     * Find tag by id
+     * @return tag
      * @see com.kelompok7.inskawe.repositories.TagRepository#findTagByName(java.lang.String)
      */
     @Override 
@@ -75,15 +80,16 @@ public class JdbcTagRepository implements TagRepository{
 
     /**
      * Find tag by tag name
+     * @return tag
      * @see com.kelompok7.inskawe.repositories.TagRepository#findTagByName(java.lang.String)
      */
     @Override 
-    public Optional<Tag> findTagByName(String tagName){
+    public Optional<Tag> findTagByName(String nameTag){
         String sql = 
             "SELECT * FROM tag " +
             "WHERE name_tag = ?";
 
-        Tag tag = jdbcTemplate.queryForObject(sql, Tag.class, tagName);
+        Tag tag = jdbcTemplate.queryForObject(sql, Tag.class, nameTag);
         return Optional.ofNullable(tag);
     }
 
@@ -91,6 +97,7 @@ public class JdbcTagRepository implements TagRepository{
      * Find tags that contain the given word, it could be just a single tag, or a list of tags, 
      * and order it lexicographically
      * Used for searching
+     * @return list of tag
      * @see com.kelompok7.inskawe.repositories.TagRepository#findTagByWord(java.lang.String)
      */
     @Override
@@ -102,12 +109,50 @@ public class JdbcTagRepository implements TagRepository{
         return jdbcTemplate.query(sql, this::rowToTagMapper, "%" + word + "%");
     }
 
-    // TODO:
     // POST method
+    /**
+     * Create a brand new tag from the given name 
+     * @return number of affectedRows
+     * @see com.kelompok7.inskawe.repositories.TagRepository#saveTag(java.lang.String)
+     */
+    @Override
+    public int saveTag(String nameTag) {
+        String sql = 
+            "INSERT INTO Tag(nameTag) VALUES " + 
+            "(?)";
+        return jdbcTemplate.update(sql, nameTag);
+    }
 
     // PUT method
-    
+    /** 
+     * Update name tag with the given id_tag
+     * @return number of affected rows
+     * @see com.kelompok7.inskawe.repositories.TagRepository#updateNameTag(java.lang.Long, java.lang.String)
+     */
+    @Override
+    public int updateNameTag(long idTag, String nameTag) {
+        String sql = 
+            "UPDATE tag " + 
+            "SET name_tag = ? " + 
+            "WHERE id_tag = ?";
+        return jdbcTemplate.update(sql, nameTag, idTag);
+    }
+
     // DELETE method
+    /** 
+     * Delete tag with the given id
+     * @return numner of affected rows
+     * @see com.kelompok7.inskawe.repositories.TagRepository#deleteTag(long)
+     */
+    @Override
+    public int deleteTag(long idTag) {
+        String sql = 
+            "DELETE FROM tag " + 
+            "WHERE id_tag = ?";
+        return jdbcTemplate.update(sql, idTag);
+    }
+
+    // Mapper
 
     /**
      * Mapper from record to tag model
