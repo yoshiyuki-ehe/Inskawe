@@ -11,7 +11,7 @@ import com.kelompok7.inskawe.models.TagStatistic;
  */
 public interface TagRepository {
     // GET METHOD
-    List<Tag> findAllTags();
+    List<TagStatistic> findAllTags();
     Optional<Tag> findTagById(long idTag);
     Optional<Tag> findTagByName(String nameTag);
     List<Tag> findTagByWord(String word);
@@ -21,7 +21,7 @@ public interface TagRepository {
     // POST METHOD
     int saveTag(String nameTag);
 
-    // PUT METHOD
+    // PATCH METHOD
     int updateNameTag(long idTag, String nameTag);
 
     // DELETE METHOD

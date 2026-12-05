@@ -15,6 +15,7 @@ import com.kelompok7.inskawe.repositories.TagRepository;
 
 @Repository 
 public class JdbcTagRepository implements TagRepository{
+
     @Autowired 
     private JdbcTemplate jdbcTemplate;
 
@@ -26,9 +27,9 @@ public class JdbcTagRepository implements TagRepository{
      * @see com.kelompok7.inskawe.repositories.TagRepository#findAllTags()
      */
     @Override
-    public List<Tag> findAllTags(){
-        String sql =  "SELECT * FROM tag"; 
-        return jdbcTemplate.query(sql, this::rowToTagMapper);
+    public List<TagStatistic> findAllTags(){
+        String sql =  "SELECT * FROM tag_statistic_view"; 
+        return jdbcTemplate.query(sql, this::rowToTagStatisticMapper);
     }
 
     /**
@@ -184,4 +185,5 @@ public class JdbcTagRepository implements TagRepository{
 
         return tagStatistic;
     }
+    
 }

@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Tags Management</title>
+    <link rel="stylesheet">
+</head>
+<body>
+    <nav th:replace="~{fragments/admin-sidebar :: sidebar}"></nav>
+
+    <div>
+        <input type="text" placeholder="Search something....">     
+    </div>
+
+    <header>
+        <h1>Tag Management</h1>
+    </header>
+
+    <main>
+        <table>
+            <tr>
+                <th>ID</th>
+                <th>Nama</th>
+                <th>Total Likes</th>
+                <th>Total Used</th>
+            </tr>
+            <tr th:each="tag, iter : ${tags}">
+                <td th:text="${iter.count}"></td>
+                <td th:text="${tag.nameTag}"></td>
+                <td th:text="${tag.totalUsed}"></td>
+                <td th:text="${tag.totalLikes}"></td>
+            </tr>
+        </table>
+    </main>
+</body>
+</html>

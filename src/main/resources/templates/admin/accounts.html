@@ -4,16 +4,10 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Account Management</title>
-    <link rel="stylesheet" href="/style.css">
+    <link rel="stylesheet" th:href="@{/css/admin.css}">   
 </head>
 <body>
-    <header class="sidebar">
-        <a class="brand">INSKAWE ADMIN</a>
-        <nav class="navigation">
-            <a class="nav-link active" href="/admin/accounts" aria-current="page">Accounts</a>
-            <a class="nav-link" href="/admin/tags">Tags</a>
-        </nav>
-    </header>
+    <nav th:replace="~{fragments/admin-sidebar :: sidebar}"></nav>
 
     <main class="page-content">
         <section class="page-heading">
@@ -25,13 +19,16 @@
         </section>
         <table>
             <tr>
-                <th>Account ID <button type="button" input="desc">&#9652;</button> <button type="button" input="asc">&#9662;</button></th>
-                <th>Username <button type="button" input="desc">&#9652;</button> <button type="button" input="asc">&#9662;</button></th>
-                <th>FullName <button type="button" input="desc">&#9652;</button> <button type="button" input="asc">&#9662;</button></th>
+                <th>Account ID <button type="button" input="desc">&#9652;</button> <button type="button"
+                        input="asc">&#9662;</button></th>
+                <th>Username <button type="button" input="desc">&#9652;</button> <button type="button"
+                        input="asc">&#9662;</button></th>
+                <th>FullName <button type="button" input="desc">&#9652;</button> <button type="button"
+                        input="asc">&#9662;</button></th>
                 <th>Role</th>
                 <th>email</th>
             </tr>
-            <tr th:each="row : ${users}">   
+            <tr th:each="row : ${users}">
                 <td th:text="${row.id}"></td>
                 <td th:text="${row.username}"></td>
                 <td th:text="${row.full_name}"></td>

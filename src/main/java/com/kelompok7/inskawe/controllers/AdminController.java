@@ -2,18 +2,15 @@ package com.kelompok7.inskawe.controllers;
 
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.RequestMapping;
 
 @Controller
+@RequestMapping("/admin")
 public class AdminController {
 
-
-    @GetMapping({ "/", "/admin" })
+    @GetMapping
     public String defaultPage() {
-        return "admin_accounts";
+        return "redirect:/admin/account";
     }
 
-    @GetMapping({ "/admin/tags", "/tags" })
-    public String tags() {
-        return "admin_tags";
-    }
 }

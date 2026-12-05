@@ -12,7 +12,7 @@ import com.kelompok7.inskawe.models.UserData;
 import com.kelompok7.inskawe.repositories.implementations.JdbcAccountRepository;
 
 @Controller
-@RequestMapping("/admin")
+@RequestMapping("/admin/account")
 public class AccountController {
     
     @Autowired 
@@ -22,10 +22,10 @@ public class AccountController {
         this.accountRepository = accountRepository;
     }
 
-    @GetMapping("/accounts")
+    @GetMapping
     public String accounts(Model model) {
         List<UserData> users = accountRepository.findAllUsers();
         model.addAttribute("users", users);
-        return "admin_accounts";
+        return "admin/accounts";
     }
 }
