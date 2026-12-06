@@ -24,15 +24,31 @@
             <table>
                 <thead>
                     <tr>
-                        <th>No</th>
-                        <th>Nama</th>
-                        <th>Total Likes</th>
-                        <th>Total Used</th>
+                        <th id="name-tag">
+                            Name
+                            <div class="asc-desc-filter">
+                                <button type="button" class="asc">&#8595;</button>
+                                <button type="button" class="desc">&#8593;</button>
+                            </div>
+                        </th>
+                        <th id="total-likes">
+                            Total Likes
+                            <div class="asc-desc-filter">
+                                <button type="button" class="asc">&#8595;</button>
+                                <button type="button" class="desc">&#8593;</button>
+                            </div>
+                        </th>
+                        <th id="total-used">
+                            Total Used
+                            <div class="asc-desc-filter">
+                                <button type="button" class="asc">&#8595;</button>
+                                <button type="button" class="desc">&#8593;</button>
+                            </div>
+                        </th>
                     </tr>
                 </thead>
                 <tbody>
-                    <tr th:each="tag, iter : ${tags}" th:data-tag-id="${tag.id}" class="content">
-                        <td th:text="${iter.count}"></td>
+                    <tr th:each="tag : ${tags}" th:data-tag-id="${tag.id}" class="content">
                         <td th:text="${tag.nameTag}"></td>
                         <td th:text="${tag.totalUsed}"></td>
                         <td th:text="${tag.totalLikes}"></td>

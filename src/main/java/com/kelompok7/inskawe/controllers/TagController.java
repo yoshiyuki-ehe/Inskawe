@@ -41,6 +41,28 @@ public class TagController {
         return "admin/tags";
     }
 
+    @GetMapping("/filter")
+    public String filterTags(
+        @RequestParam(required = false, name = "name") String name, 
+        @RequestParam(required = false, name = "total-likes") String totalLikes, 
+        @RequestParam(required = false, name = "total-used") String totalUsed,
+        Model model){
+
+        if(name != null){
+            
+        }
+
+        if(totalLikes != null){
+
+        }
+
+        if(totalUsed != null){
+
+        }
+
+        return "admin/tags";
+    }
+
     @PostMapping("/save")
     public String createTag(String nameTag, Model model){
         boolean isSuccess = this.tagService.createTag(nameTag);

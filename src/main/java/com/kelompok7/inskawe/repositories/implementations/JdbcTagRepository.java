@@ -31,36 +31,11 @@ public class JdbcTagRepository implements TagRepository{
         return jdbcTemplate.query(sql, this::rowToTagStatisticMapper);
     }
 
-    /**
-     * Queries for filtering the tags based on their popularity (how many it used)
-     * Sorted from the most popular to the least popular
-     * Used for filtering and statistic display
-     * @return list of tag statistics
-     * @see com.kelompok7.inskawe.repositories.TagRepository#findTheMostUsedTags()
-     */
-    @Override
-    public List<Tag> findTheMostUsedTags() {
-        String sql = 
-            "SELECT * FROM tag_statistic_view " + 
-            "ORDER BY total_used";
-        List<Tag> tagStatistics = jdbcTemplate.query(sql, this::rowToTagStatisticMapper);
-        return tagStatistics ;
-    }
-
-    /** 
-     * Queries for filtering the tags based on their likes
-     * Sorted from the most likes to the least one
-     * Used for filtering and statistic display
-     * @return list of tag
-     * @see com.kelompok7.inskawe.repositories.TagRepository#findTheMostLikedTags()
-     */
     @Override 
-    public List<Tag> findTheMostLikedTags(){
-        String sql = 
-            "SELECT * FROM tag_statistic_view " + 
-            "ORDER BY total_likes";
-        List<Tag> tagStatistics = jdbcTemplate.query(sql, this::rowToTagStatisticMapper);
-        return tagStatistics;
+    public List<Tag> findAllSorted(String[] categories, boolean[] directions){
+        // TODO:
+        // Implements sort dari 3 kategori
+        return null;
     }
 
     /**
@@ -98,10 +73,10 @@ public class JdbcTagRepository implements TagRepository{
      * and order it lexicographically
      * Used for searching
      * @return list of tag
-     * @see com.kelompok7.inskawe.repositories.TagRepository#findTagByWord(java.lang.String)
+     * @see com.kelompok7.inskawe.repositories.TagRepository#findAllByKeyword(java.lang.String)
      */
     @Override
-    public List<Tag> findTagByWord(String word){
+    public List<Tag> findAllByKeyword(String word){
         String sql = 
             "SELECT * FROM tag_statistic_view " + 
             "WHERE name_tag ILIKE ? " + 

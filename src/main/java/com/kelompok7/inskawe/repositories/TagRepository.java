@@ -13,9 +13,8 @@ public interface TagRepository {
     List<Tag> findAllTags();
     Optional<Tag> findTagById(long idTag);
     Optional<Tag> findTagByName(String nameTag);
-    List<Tag> findTagByWord(String word);
-    List<Tag> findTheMostUsedTags();
-    List<Tag> findTheMostLikedTags();
+    List<Tag> findAllByKeyword(String word);
+    List<Tag> findAllSorted(String[] categories, boolean[] directions);
 
     // POST METHOD
     int saveTag(String nameTag);
