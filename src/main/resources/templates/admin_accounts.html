@@ -25,9 +25,18 @@
         </section>
         <table>
             <tr>
-                <th>Account ID <button type="button" input="desc">&#9652;</button> <button type="button" input="asc">&#9662;</button></th>
-                <th>Username <button type="button" input="desc">&#9652;</button> <button type="button" input="asc">&#9662;</button></th>
-                <th>FullName <button type="button" input="desc">&#9652;</button> <button type="button" input="asc">&#9662;</button></th>
+                <th>Account ID
+                    <a class="sort-arrow" th:href="@{/admin/accounts(sort='id',direction='asc')}">&#9650;</a>
+                    <a class="sort-arrow" th:href="@{/admin/accounts(sort='id',direction='desc')}">&#9660;</a>
+                </th>
+                <th>Username
+                    <a class="sort-arrow" th:href="@{/admin/accounts(sort='username',direction='asc')}">&#9650;</a>
+                    <a class="sort-arrow" th:href="@{/admin/accounts(sort='username',direction='desc')}">&#9660;</a>
+                </th>
+                <th>Full Name
+                    <a class="sort-arrow" th:href="@{/admin/accounts(sort='fullname',direction='asc')}">&#9650;</a>
+                    <a class="sort-arrow" th:href="@{/admin/accounts(sort='fullname',direction='desc')}">&#9660;</a>
+                </th>
                 <th>Role</th>
                 <th>email</th>
             </tr>

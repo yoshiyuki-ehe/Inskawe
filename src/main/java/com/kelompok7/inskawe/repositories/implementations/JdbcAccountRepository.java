@@ -29,8 +29,21 @@ public class JdbcAccountRepository {
     }
 
     //Get Method
-    public List<UserData> findAllUsers(){
-        String sql =  "select id, username, full_name, role, email from account"; 
+    public List<UserData> findAllUsers(String sort, String direction){
+        String column = switch (sort.toLowerCase()) {
+            case "id" -> "id";
+            case "username" -> "username";
+            case "fullname" -> "full_name";
+            default -> throw new IllegalArgumentException("Unsupported account sort column: " + sort);
+        };
+        String order = switch (direction.toLowerCase()) {
+            case "asc" -> "ASC";
+            case "desc" -> "DESC";
+            default -> throw new IllegalArgumentException("Unsupported sort direction: " + direction);
+        };
+
+        String sql = "select id, username, full_name, role, email from account order by "
+                + column + " " + order;
         return jdbcTemplate.query(sql, this::rowToUserDataMapper);
     }
 

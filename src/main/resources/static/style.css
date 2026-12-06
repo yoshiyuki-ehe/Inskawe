@@ -88,3 +88,14 @@ h1 {
     color: #e4e4e4;
     font-size: 15px;
 }
+
+.sort-arrow {
+    margin-left: 4px;
+    color: inherit;
+    text-decoration: none;
+}
+
+.sort-arrow:hover,
+.sort-arrow:focus-visible {
+    color: #8be0a4;
+}
