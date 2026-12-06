@@ -10,7 +10,6 @@ import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Repository;
 
 import com.kelompok7.inskawe.models.Tag;
-import com.kelompok7.inskawe.models.TagStatistic;
 import com.kelompok7.inskawe.repositories.TagRepository;
 
 @Repository 
@@ -27,7 +26,7 @@ public class JdbcTagRepository implements TagRepository{
      * @see com.kelompok7.inskawe.repositories.TagRepository#findAllTags()
      */
     @Override
-    public List<TagStatistic> findAllTags(){
+    public List<Tag> findAllTags(){
         String sql =  "SELECT * FROM tag_statistic_view"; 
         return jdbcTemplate.query(sql, this::rowToTagStatisticMapper);
     }
@@ -40,11 +39,11 @@ public class JdbcTagRepository implements TagRepository{
      * @see com.kelompok7.inskawe.repositories.TagRepository#findTheMostUsedTags()
      */
     @Override
-    public List<TagStatistic> findTheMostUsedTags() {
+    public List<Tag> findTheMostUsedTags() {
         String sql = 
             "SELECT * FROM tag_statistic_view " + 
             "ORDER BY total_used";
-        List<TagStatistic> tagStatistics = jdbcTemplate.query(sql, this::rowToTagStatisticMapper);
+        List<Tag> tagStatistics = jdbcTemplate.query(sql, this::rowToTagStatisticMapper);
         return tagStatistics ;
     }
 
@@ -56,11 +55,11 @@ public class JdbcTagRepository implements TagRepository{
      * @see com.kelompok7.inskawe.repositories.TagRepository#findTheMostLikedTags()
      */
     @Override 
-    public List<TagStatistic> findTheMostLikedTags(){
+    public List<Tag> findTheMostLikedTags(){
         String sql = 
             "SELECT * FROM tag_statistic_view " + 
             "ORDER BY total_likes";
-        List<TagStatistic> tagStatistics = jdbcTemplate.query(sql, this::rowToTagStatisticMapper);
+        List<Tag> tagStatistics = jdbcTemplate.query(sql, this::rowToTagStatisticMapper);
         return tagStatistics;
     }
 
@@ -87,7 +86,7 @@ public class JdbcTagRepository implements TagRepository{
     @Override 
     public Optional<Tag> findTagByName(String nameTag){
         String sql = 
-            "SELECT * FROM tag " +
+            "SELECT * FROM tag_statistic_view " +
             "WHERE name_tag = ?";
 
         Tag tag = jdbcTemplate.queryForObject(sql, Tag.class, nameTag);
@@ -104,10 +103,10 @@ public class JdbcTagRepository implements TagRepository{
     @Override
     public List<Tag> findTagByWord(String word){
         String sql = 
-            "SELECT * FROM tag " + 
+            "SELECT * FROM tag_statistic_view " + 
             "WHERE name_tag ILIKE ? " + 
             "ORDER BY name_tag";
-        return jdbcTemplate.query(sql, this::rowToTagMapper, "%" + word + "%");
+        return jdbcTemplate.query(sql, this::rowToTagStatisticMapper, "%" + word + "%");
     }
 
     // POST method
@@ -156,28 +155,14 @@ public class JdbcTagRepository implements TagRepository{
     // Mapper
 
     /**
-     * Mapper from record to tag model
-     * @param ResultSet
-     * @param numRow
-     * @return Tag
-     */
-    private Tag rowToTagMapper(ResultSet rs, int numRow) throws SQLException {
-        Tag tag = new Tag();
-        tag.setId(rs.getLong("id_tag"));
-        tag.setNameTag(rs.getString("name_tag"));
-
-        return tag;
-    }
-
-    /**
      * Mapper from record to tag statistic DTO
      * @param rs
      * @param numRow
      * @return
      * @throws SQLException
      */
-    private TagStatistic rowToTagStatisticMapper(ResultSet rs, int numRow) throws SQLException {
-        TagStatistic tagStatistic = new TagStatistic();
+    private Tag rowToTagStatisticMapper(ResultSet rs, int numRow) throws SQLException {
+        Tag tagStatistic = new Tag();
         tagStatistic.setId(rs.getLong("id_tag"));
         tagStatistic.setNameTag(rs.getString("name_tag"));
         tagStatistic.setTotalUsed(rs.getLong("total_used"));
