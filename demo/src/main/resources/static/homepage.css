@@ -1,0 +1,251 @@
+* {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  box-sizing: border-box;
+}
+
+body {
+  background-color: #111419;
+  margin: 0px;
+}
+
+a {
+  text-decoration: none;
+  color: black;
+}
+
+.logo {
+  color: white;
+  font-weight: bold;
+  font-size: 25px;
+  margin-left: 40px;
+}
+
+.container-navbar-inner {
+  padding: 10px;
+  display: flex;
+  justify-content: space-between;
+  background: #000000;
+  align-items: center;
+}
+
+.menu-navigasi {
+  margin-right: 30px;
+  display: flex;
+  column-gap: 20px;
+  align-items: center;
+}
+
+.menu-navigasi>a {
+  color: #787878;
+}
+
+.nav-link.aktif {
+  color: white;
+  background-color: #202423;
+  padding: 10px;
+  border-radius: 6px;
+  border-bottom: 2px solid white;
+}
+
+
+.tombol-keluar {
+  background-color: #202423;
+  color: white;
+  border: 1px solid #464646;
+  padding: 10px;
+  border-radius: 10px;
+  width: 150px;
+  text-align: center;
+  justify-content: center;
+}
+
+.container-main-content {
+  margin-left: 60px;
+}
+
+.halaman-atas {
+  color: white;
+  font-weight: bold;
+}
+
+.formulir-pencarian {
+  background-color: #16191e;
+  border: 1px solid #464646;
+  width: 93%;
+  border-radius: 10px;
+  padding: 20px;
+}
+
+.container-input-pencarian {
+  display: flex;
+  column-gap: 10px;
+}
+
+.aksi-pencarian {
+  display: flex;
+  column-gap: 10px;
+}
+
+.tombol-putih {
+  background-color: white;
+  border-style: none;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  border-radius: 5px;
+  color: #202423;
+  font-weight: bold;
+  width: 160px;
+}
+
+.tombol-gelap {
+  background-color: #202423;
+  color: white;
+  border: 1px solid #464646;
+  width: 80px;
+  border-radius: 5px;
+}
+
+.aksi-pencarian>button {
+  height: 35px;
+}
+
+.input-pencarian {
+  background-color: #1e2126;
+  color: #787878;
+  width: 75%;
+  border-style: none;
+  height: 38px;
+  padding: 10px;
+  border: 1px solid #464646;
+  border-radius: 5px;
+}
+
+.daftar-tag {
+  margin-top: 15px;
+  display: flex;
+  column-gap: 10px;
+}
+
+.daftar-tag>button {
+  color: white;
+  background-color: #1d2025;
+  border-style: none;
+  border: 1px solid #464646;
+  width: 90px;
+  height: 30px;
+  border-radius: 5px;
+}
+
+.hashtag {
+  color: white;
+  background-color: #1d2025;
+  border: 1px solid #464646;
+  min-width: 90px;
+  height: 30px;
+  padding: 0 12px;
+  border-radius: 5px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  user-select: none;
+  font-size: 13px;
+}
+
+.hashtag.aktif {
+  background-color: #3f4549;
+  border: 1px solid #787777;
+}
+
+.bagian-filter-tag {
+  display: flex;
+}
+
+.pesan-kosong {
+  color: #9ca3af;
+  margin-top: 24px;
+}
+
+.isi-galeri {
+  margin-top: 24px;
+  width: 93%;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.kartu-galeri {
+  background-color: #16191e;
+  border: 1px solid #2b2f36;
+  border-radius: 12px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.bingkai-karya {
+  background-color: #252930;
+  width: 100%;
+  height: 200px;
+}
+
+.gambar-karya {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.isi-kartu {
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  flex: 1;
+  gap: 16px;
+}
+
+.baris-kepala-kartu {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 10px;
+}
+
+.judul-kartu {
+  color: #ffffff;
+  font-size: 16px;
+  margin: 0;
+}
+
+.penulis-kartu {
+  color: #787878;
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+.deskripsi-kartu {
+  color: #9ca3af;
+  font-size: 13px;
+  line-height: 1.5;
+  margin: 8px 0 0 0;
+}
+
+.tag-kartu {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.postingan-tag-kartu {
+  background-color: #1e2126;
+  color: #9ca3af;
+  border: 1px solid #323741;
+  border-radius: 6px;
+  padding: 4px 10px;
+  font-size: 12px;
+}
+
+.tombol-gelap.tombol-reset-tautan {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
