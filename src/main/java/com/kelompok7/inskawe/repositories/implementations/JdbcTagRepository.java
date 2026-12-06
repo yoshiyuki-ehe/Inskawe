@@ -74,8 +74,8 @@ public class JdbcTagRepository implements TagRepository{
             "SELECT * FROM tag " + 
             "WHERE idTag = ?";
         
-        Tag tag = jdbcTemplate.queryForObject(sql, Tag.class, idTag);
-        return Optional.ofNullable(tag);
+        List<Tag> tags = jdbcTemplate.query(sql, this::rowToTagStatisticMapper, idTag);
+        return tags.isEmpty() ? Optional.empty() : Optional.of(tags.get(0));
     }
 
     /**
@@ -89,8 +89,8 @@ public class JdbcTagRepository implements TagRepository{
             "SELECT * FROM tag_statistic_view " +
             "WHERE name_tag = ?";
 
-        Tag tag = jdbcTemplate.queryForObject(sql, Tag.class, nameTag);
-        return Optional.ofNullable(tag);
+        List<Tag> tags = jdbcTemplate.query(sql, this::rowToTagStatisticMapper, nameTag);
+        return tags.isEmpty() ? Optional.empty() : Optional.of(tags.get(0));
     }
 
     /**    
@@ -118,7 +118,7 @@ public class JdbcTagRepository implements TagRepository{
     @Override
     public int saveTag(String nameTag) {
         String sql = 
-            "INSERT INTO Tag(nameTag) VALUES " + 
+            "INSERT INTO Tag(name_tag) VALUES " + 
             "(?)";
         return jdbcTemplate.update(sql, nameTag);
     }

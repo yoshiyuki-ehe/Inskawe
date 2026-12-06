@@ -4,34 +4,49 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Tags Management</title>
-    <link rel="stylesheet">
+    <link rel="stylesheet" th:href="@{/css/admin.css}">
+    <script th:src="@{/js/tag.js}" defer></script>
 </head>
 <body>
-    <nav th:replace="~{fragments/admin-sidebar :: sidebar}"></nav>
-
-    <div>
-        <input type="text" placeholder="Search something....">     
+    <div class="dashboard">
+        <div th:replace="~{fragments/admin-sidebar :: sidebar}"></div>
+        <main>
+            <header>
+                <div>
+                    <h1>Tag Management</h1>
+                    <span>Manage your tags here</span>
+                </div>
+                <form id="search-form" th:action="@{/admin/tag}" method="get">
+                    <input id="search-bar" name="keyword" th:value="${keyword}" type="search" placeholder="Search...">
+                </form>
+                <input class="create-button open-modal" name="Create Tag" type="button" value="+ Add tag"> 
+            </header>
+            <table>
+                <thead>
+                    <tr>
+                        <th>No</th>
+                        <th>Nama</th>
+                        <th>Total Likes</th>
+                        <th>Total Used</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr th:each="tag, iter : ${tags}" th:data-tag-id="${tag.id}" class="content">
+                        <td th:text="${iter.count}"></td>
+                        <td th:text="${tag.nameTag}"></td>
+                        <td th:text="${tag.totalUsed}"></td>
+                        <td th:text="${tag.totalLikes}"></td>
+                        <td>
+                            <button type="button" class="delete-button">Delete</button>
+                        </td>
+                        <td>
+                            <button type="button" class="update-button open-modal" name="Edit Tag">Update</button>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </main>
     </div>
-
-    <header>
-        <h1>Tag Management</h1>
-    </header>
-
-    <main>
-        <table>
-            <tr>
-                <th>ID</th>
-                <th>Nama</th>
-                <th>Total Likes</th>
-                <th>Total Used</th>
-            </tr>
-            <tr th:each="tag, iter : ${tags}">
-                <td th:text="${iter.count}"></td>
-                <td th:text="${tag.nameTag}"></td>
-                <td th:text="${tag.totalUsed}"></td>
-                <td th:text="${tag.totalLikes}"></td>
-            </tr>
-        </table>
-    </main>
+    <div th:replace="~{fragments/tag-modal :: modal}"></div>
 </body>
 </html>

@@ -1,90 +1,182 @@
 :root {
     font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-    color: #fff;
-    background: #111317;
+    --primary-dark: #050608;
+    --secondary-dark: #111317;
+    --primary-white: #fff;
+    --gray-text: #626262;
+    --button: #2563EB;
+    --sidebar-width: 20%;
 }
 
 * {
     box-sizing: border-box;
+    color: var(--primary-white);
 }
 
 body {
-    min-width: 320px;
+    width: 100%;
     min-height: 100vh;
     margin: 0;
+    background-color: var(--primary-dark);
 }
 
-.sidebar {
+a{
+    text-decoration: none;
+}
+
+input{
+    color: var(--primary-dark);
+}
+
+input[type="button"], input[type="submit"], button{
+    background-color: var(--button);
+    color: var(--primary-white);
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.sidebar{
+    width: var(--sidebar-width);
+    height: 100vh;
+    background-color: var(--secondary-dark);
     position: fixed;
-    inset: 0 auto 0 0;
-    display: flex;
-    width: 220px;
-    min-height: 100vh;
-    flex-direction: column;
-    align-items: stretch;
-    justify-content: flex-start;
-    gap: 32px;
-    padding: 24px 12px;
-    background: #050608;
-    color: #fff;
-}
-
-.brand {
-    padding: 0 10px;
-    color: #fff;
-    font-size: 19px;
-    font-weight: 800;
-    letter-spacing: 0.08em;
-    text-decoration: none;
-}
-
-.navigation {
+    top: 0;
+    left: 0;
+    padding-left: .5rem;
+    padding-right: .5rem;
+    
     display: flex;
     flex-direction: column;
-    gap: 4px;
+    
+    .brand{
+        display: inline-block;
+        font-size: 2rem;
+        font-weight: bold;
+
+        margin-top: 1rem;
+    }
+
+    nav{
+        margin-top: 3rem;
+        display: flex;
+        flex-direction: column;
+        row-gap: 1rem;
+        align-items: center;
+
+        .nav-link{
+            display: inline-block;
+            width: 100%;
+            padding: 0.25rem 0.5rem;
+            height: 2rem;
+            border-radius: 10px;
+
+            &.active{
+                background-color: var(--primary-dark);
+            }
+
+            &:hover{
+                background-color: #161a21;
+            }
+        }
+    }
+
+    .account{
+        margin-top: auto;
+    }
 }
 
-.nav-link {
+header{
     display: flex;
+    justify-content: space-between;
     align-items: center;
-    min-height: 42px;
-    padding: 0 12px;
-    color: #d7e6dc;
-    font-size: 14px;
-    text-decoration: none;
+
+    & > h1{
+        display: inline-block;
+        font-size: 3rem;
+    }
 }
 
-.nav-link.active {
-    color: #fff;
-    background-color: rgba(255, 255, 255, 0.12);
+main{
+    margin-left: var(--sidebar-width);
+    padding: 1rem;
+    height: 100vh;
 }
 
-.page-content {
-    width: min(1120px, calc(100% - 276px));
-    margin: 0 auto 0 252px;
-    padding: 36px 0 48px;
-}
+.modal{
+    position: fixed;
+    inset: 0;
 
-.page-heading {
-    margin-bottom: 24px;
-}
+    display: flex;
+    justify-content: center;
+    align-items: center;
 
-.eyebrow {
-    margin: 0 0 8px;
-    color: #fff;
-    font-size: 11px;
-    font-weight: 700;
-    letter-spacing: 0.16em;
-}
+    z-index: 1;
+    form{
+        background-color: var(--secondary-dark);
+        border-radius: 10px;
+        width: min(90%, 400px);
+        display: inline-flex;
+        flex-direction: column;
 
-h1 {
-    margin: 0;
-    color: #fff;
-    font-size: clamp(30px, 4vw, 40px);
-}
+        justify-content: center;
+        align-items: center;
+        
+        row-gap: 2rem;
+        padding: 1rem;
 
-.muted {
-    margin: 10px 0 0;
-    color: #e4e4e4;
-    font-size: 15px;
+        position: relative;
+
+        #modal-title{
+            display: inline-block;
+            text-align: center;
+            margin: 0;
+        }
+
+        #modal-close{
+            position: absolute;
+            top: .5rem;
+            right: .5rem;
+            cursor: pointer;
+
+            display: flex;
+            justify-content: center;
+            align-content: center;
+            
+            border-radius: 50%;
+            width: 1.5rem;
+            height: 1.5rem; 
+
+            background-color: #3c3c3c7e;
+        }
+
+        .row{
+            display: flex;
+            width: 100%;
+            justify-content: space-around;
+
+            align-items: center;
+
+            .input-text{
+                width: 60%;
+                color: var(--primary-white);
+                background-color: #161a21;
+                border: transparent;
+                border-radius: 10px;
+                height: 2rem;
+
+                padding-left: 1rem;
+            }
+        }
+
+        .submit-form{
+            border: transparent;
+            border-radius: 10px;
+            height: 2rem;
+            width: min(70%, 100px);
+        }
+    }
+
+    &.hidden{
+        display: none;
+    }
 }
