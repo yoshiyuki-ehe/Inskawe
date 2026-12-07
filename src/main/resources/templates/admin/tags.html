@@ -16,33 +16,34 @@
                     <h1>Tag Management</h1>
                     <span>Manage your tags here</span>
                 </div>
-                <form id="search-form" th:action="@{/admin/tag}" method="get">
-                    <input id="search-bar" name="keyword" th:value="${keyword}" type="search" placeholder="Search...">
-                </form>
+
+                <input id="search-bar" name="keyword" th:value="${keyword}" type="search" placeholder="Search...">
+
                 <input class="create-button open-modal" name="Create Tag" type="button" value="+ Add tag"> 
             </header>
+            <div id="filter-state" th:data-name="${name}" th:data-total-likes="${totalLikes}" th:data-total-used="${totalUsed}"></div>
             <table>
                 <thead>
                     <tr>
-                        <th id="name-tag">
+                        <th>
                             Name
                             <div class="asc-desc-filter">
-                                <button type="button" class="asc">&#8595;</button>
-                                <button type="button" class="desc">&#8593;</button>
+                                <button type="button" data-category="name" data-direction="asc">&#8593;</button>
+                                <button type="button" data-category="name" data-direction="desc">&#8595;</button>
                             </div>
                         </th>
-                        <th id="total-likes">
+                        <th>
                             Total Likes
                             <div class="asc-desc-filter">
-                                <button type="button" class="asc">&#8595;</button>
-                                <button type="button" class="desc">&#8593;</button>
+                                <button type="button" data-category="totalLikes" data-direction="asc">&#8593;</button>
+                                <button type="button" data-category="totalLikes" data-direction="desc">&#8595;</button>
                             </div>
                         </th>
-                        <th id="total-used">
+                        <th>
                             Total Used
                             <div class="asc-desc-filter">
-                                <button type="button" class="asc">&#8595;</button>
-                                <button type="button" class="desc">&#8593;</button>
+                                <button type="button" data-category="totalUsed" data-direction="asc">&#8593;</button>
+                                <button type="button" data-category="totalUsed" data-direction="desc">&#8595;</button>
                             </div>
                         </th>
                     </tr>

@@ -180,3 +180,8 @@ main{
         display: none;
     }
 }
+
+.asc-desc-filter button.active {
+    background-color: #353d74;
+    color: white;
+}

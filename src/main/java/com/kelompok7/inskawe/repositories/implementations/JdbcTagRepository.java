@@ -32,9 +32,43 @@ public class JdbcTagRepository implements TagRepository{
     }
 
     @Override 
-    public List<Tag> findAllSorted(String[] categories, boolean[] directions){
+    public List<Tag> findAllSorted(String[] categories, Boolean[] directions){
         // TODO:
-        // Implements sort dari 3 kategori
+        StringBuilder sql = new StringBuilder();
+        sql.append(
+            "SELECT * FROM tag_statistic_view ORDER BY "
+        );
+        
+        for(int i = 0; i < categories.length; i++){
+            String category = categories[i];
+            Boolean direction = directions[i];
+
+            if(category == null || direction == null) continue;
+
+            if(category == "name"){
+                if(!direction)
+                    sql.append("name ASC ");
+                else
+                    sql.append("name DESC ");
+            }
+
+            if(category == "total_likes"){
+                if(!direction)
+                    sql.append("total_likes ASC ");
+                else
+                    sql.append("total_likes DESC ");
+            }
+
+            if(category == "total_used"){
+                if(!direction)
+                    sql.append("total_used ASC ");
+                else
+                    sql.append("total_used DESC ");
+            }
+        }
+
+        System.out.println(sql.toString());
+    
         return null;
     }
 
@@ -46,7 +80,7 @@ public class JdbcTagRepository implements TagRepository{
     @Override 
     public Optional<Tag> findTagById(long idTag){
         String sql = 
-            "SELECT * FROM tag " + 
+            "SELECT * FROM tag_statistic_view " + 
             "WHERE idTag = ?";
         
         List<Tag> tags = jdbcTemplate.query(sql, this::rowToTagStatisticMapper, idTag);

@@ -37,7 +37,7 @@ public class TagService {
      * @param directions
      * @return
      */
-    public List<Tag> sortTagBy(String[] categories, boolean[] directions){
+    public List<Tag> sortTagBy(String[] categories, Boolean[] directions){
         return this.tagRepository.findAllSorted(categories, directions);
     }
 

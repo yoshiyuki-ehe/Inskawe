@@ -14,7 +14,7 @@ public interface TagRepository {
     Optional<Tag> findTagById(long idTag);
     Optional<Tag> findTagByName(String nameTag);
     List<Tag> findAllByKeyword(String word);
-    List<Tag> findAllSorted(String[] categories, boolean[] directions);
+    List<Tag> findAllSorted(String[] categories, Boolean[] directions);
 
     // POST METHOD
     int saveTag(String nameTag);

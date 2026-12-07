@@ -23,7 +23,10 @@ public class TagController {
 
     @GetMapping 
     public String tags(
-        @RequestParam(required = false, name = "keyword") String keyword, 
+        @RequestParam(required = false) String keyword,
+        @RequestParam(required = false) String name,
+        @RequestParam(required = false) String totalLikes,
+        @RequestParam(required = false) String totalUsed, 
         Model model) {
 
         List<Tag> tags;
@@ -34,27 +37,9 @@ public class TagController {
         
         model.addAttribute("tags", tags);
         model.addAttribute("keyword", keyword);
-        return "admin/tags";
-    }
-
-    @GetMapping("/filter")
-    public String filterTags(
-        @RequestParam(required = false, name = "name") String name, 
-        @RequestParam(required = false, name = "total-likes") String totalLikes, 
-        @RequestParam(required = false, name = "total-used") String totalUsed,
-        Model model){
-
-        if(name != null){
-            
-        }
-
-        if(totalLikes != null){
-
-        }
-
-        if(totalUsed != null){
-
-        }
+        model.addAttribute("name", name);
+        model.addAttribute("totalLikes", totalLikes);
+        model.addAttribute("totalUsed", totalUsed);
 
         return "admin/tags";
     }
