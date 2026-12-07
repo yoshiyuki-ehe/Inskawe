@@ -24,7 +24,7 @@ const modalButton = document.getElementById("modal-button");
 // ================ FORM ATT =================
 const form = document.getElementById("tag-form");
 const idTag = document.getElementById("id-tag");
-const nameTag = document.getElementById("name-tag");
+const nameTag = document.getElementById("name");
 
 // =============== OPEN MODAL =================
 const openModalBtns = document.querySelectorAll(".open-modal");
@@ -91,8 +91,8 @@ tableBody.addEventListener("click", (e) => {
 
         if(target.matches(".update-button")){
             // assign the name first
-            const name = row.children[1].textContent;
-            
+            const name = row.children[0].textContent;
+
             update(id, name);
             
             modal.classList.remove("hidden");
