@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+  <title>Inskawe — Galeri Komunitas</title>
+  <link rel="stylesheet" th:href="@{/homepage.css}">
+</head>
+
+<body>
+
+  <header class="main-navbar">
+
+    <div class="container-navbar-inner">
+      <a th:href="@{/}" class="logo">Inskawe</a>
+
+      <nav class="menu-navigasi">
+        <a th:href="@{/}" class="nav-link aktif">Beranda</a>
+        <a th:href="@{/eksplorasi}" class="nav-link">Eksplorasi Galeri</a>
+        <a th:href="@{/gallery-saya}" class="nav-link">Galeri Saya</a>
+        <a th:href="@{/unggah}" class="nav-link">+ Unggah Gambar</a>
+
+        <a th:if="${username == null}" th:href="@{/login}" class="tombol-keluar">
+          Login
+        </a>
+
+        <form th:if="${username != null}" th:action="@{/logout}" method="post" style="margin: 0;">
+          <button type="submit" class="tombol-keluar" th:text="'Keluar (' + ${username} + ')'">
+            Keluar(user)
+          </button>
+        </form>
+
+      </nav>
+
+    </div>
+
+  </header>
+
+  <main class="container-main-content">
+
+    <div class="halaman-atas">
+      <h1 class="judul-halaman">Galeri Komunitas</h1>
+    </div>
+
+    <section class="kartu-filter">
+
+      <form class="formulir-pencarian" th:action="@{/}" method="get">
+
+        <div class="container-input-pencarian">
+
+          <input type="text" name="keyword" th:value="${keyword}" class="input-pencarian"
+            placeholder="Silahkan masukkan kata kunci ">
+          <!-- 
+          <select name="sort" class="pilihan-urut">
+            <option value="terbaru" th:selected="${sort == 'terbaru'}">Terbaru</option>
+            <option value="terlama" th:selected="${sort == 'terlama'}">Terlama</option>
+            <option value="komentar-terbanyak" th:selected="${sort == 'komentar-terbanyak'}">Komentar Terbanyak</option>
+          </select> -->
+
+          <div class="aksi-pencarian">
+            <button type="submit" class="tombol-putih">Cari &amp; Terapkan Filter</button>
+            <a th:href="@{/}" class="tombol-gelap tombol-reset-tautan">Reset</a>
+          </div>
+        </div>
+
+        <div class="daftar-tag">
+
+          <label th:each="tag : ${daftarSemuaTag}" class="hashtag"
+            th:classappend="${#lists.contains(selectedTags, tag)} ? 'aktif' : ''">
+            <input type="checkbox" name="tags" th:value="${tag}" th:checked="${#lists.contains(selectedTags, tag)}"
+              onchange="this.parentElement.classList.toggle('aktif', this.checked)" hidden>
+            <span th:text="'#' + ${tag}">#Matahari</span>
+          </label>
+
+        </div>
+
+      </form>
+
+      <div class="bagian-filter-tag">
+
+        <p th:if="${#lists.isEmpty(daftarGambar)}" class="pesan-kosong">
+          Tidak ada gambar yang sesuai dengan pencarian atau filter tag tersebut.
+        </p>
+
+        <section class="isi-galeri" th:unless="${#lists.isEmpty(daftarGambar)}">
+
+          <article class="kartu-galeri" th:each="gambar : ${daftarGambar}">
+            <div class="bingkai-karya">
+              <img th:src="@{/gambar/{id}(id=${gambar.idImg})}" alt="Gambar Karya" class="gambar-karya"
+                onerror="this.style.display='none'">
+            </div>
+
+            <div class="isi-kartu">
+              <div>
+                <div class="baris-kepala-kartu">
+                  <span class="penulis-kartu" th:text="'@' + ${gambar.username}">@penulis</span>
+                  <span class="penghitung-komentar" th:text="${#lists.size(gambar.daftarKomentar)} + ' Komentar'">0
+                    Komentar</span>
+                </div>
+
+                <p class="deskripsi-kartu" th:text="${gambar.deskripsi}">
+                  Deskripsi gambar
+                </p>
+              </div>
+
+              <div class="tag-kartu">
+                <span class="postingan-tag-kartu" th:each="t : ${gambar.tags}" th:text="'#' + ${t}">#Matahari</span>
+              </div>
+
+              <div class="bagian-komentar">
+                <div class="daftar-komentar" th:unless="${#lists.isEmpty(gambar.daftarKomentar)}">
+                  <div class="item-komentar" th:each="komen : ${gambar.daftarKomentar}">
+                    <strong class="penulis-komentar" th:text="'@' + ${komen.username}">@user</strong>
+                    <span class="teks-komentar" th:text="${komen.isiComment}">Isi komentar</span>
+                  </div>
+                </div>
+
+                <form th:if="${username != null}" class="formulir-komentar"
+                  th:action="@{/gambar/{id}/komentar(id=${gambar.idImg})}" method="post">
+                  <input type="text" name="isiComment" class="input-komentar" placeholder="Tulis komentar..."
+                    maxlength="255" required>
+                  <button type="submit" class="tombol-kirim-komentar">Kirim</button>
+                </form>
+
+              </div>
+
+            </div>
+
+          </article>
+
+        </section>
+
+      </div>
+
+    </section>
+
+  </main>
+</body>
+
+</html>
