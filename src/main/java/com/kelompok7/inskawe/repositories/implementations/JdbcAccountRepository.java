@@ -2,9 +2,9 @@ package com.kelompok7.inskawe.repositories.implementations;
 
 import java.sql.ResultSet;
 import java.sql.SQLException;
+import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
-import java.util.Optional;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.jdbc.core.JdbcTemplate;
@@ -29,7 +29,7 @@ public class JdbcAccountRepository {
     }
 
     //Get Method
-    public List<UserData> findAllUsers(String sort, String direction){
+    public List<UserData> findUsers(String sort, String direction, String keyword, String searchBy){
         String column = switch (sort.toLowerCase()) {
             case "id" -> "id";
             case "username" -> "username";
@@ -42,23 +42,27 @@ public class JdbcAccountRepository {
             default -> throw new IllegalArgumentException("Unsupported sort direction: " + direction);
         };
 
-        String sql = "select id, username, full_name, role, email from account order by "
-                + column + " " + order;
-        return jdbcTemplate.query(sql, this::rowToUserDataMapper);
-    }
+        String condition = switch (searchBy) {
+            case "all" -> "(username ILIKE ? OR full_name ILIKE ? OR CAST(id AS TEXT) ILIKE ?)";
+            case "username" -> "username ILIKE ?";
+            case "fullName" -> "full_name ILIKE ?";
+            case "id" -> "CAST(id AS TEXT) ILIKE ?";
+            default -> throw new IllegalArgumentException("Unsupported account search field: " + searchBy);
+        };
 
-    public Optional<UserData> findUserByUsername(String username){
-        String sql = "select id, username, full_name, role, email from account where username = ?";
-        List<UserData> users = jdbcTemplate.query(sql, this::rowToUserDataMapper, username);
-        if(users.isEmpty()){
-            return Optional.empty();
-        } else {
-            return Optional.of(users.get(0));
+        StringBuilder sql = new StringBuilder("select id, username, full_name, role, email from account");
+        List<Object> parameters = new ArrayList<>();
+        String searchTerm = keyword.trim();
+        if (!searchTerm.isEmpty()) {
+            sql.append(" where ").append(condition);
+            String pattern = "%" + searchTerm + "%";
+            switch (searchBy) {
+                case "all" -> Collections.addAll(parameters, pattern, pattern, pattern);
+                case "username", "fullName", "id" -> parameters.add(pattern);
+                default -> throw new IllegalArgumentException("Unsupported account search field: " + searchBy);
+            }
         }
-    }
-
-    public List<UserData> findUsersByFullName(String fullName){
-        String sql = "select id, username, full_name, role, email from account where full_name ILIKE ?";
-        return jdbcTemplate.query(sql, this::rowToUserDataMapper, fullName);
+        sql.append(" order by ").append(column).append(" ").append(order);
+        return jdbcTemplate.query(sql.toString(), this::rowToUserDataMapper, parameters.toArray());
     }
 }

@@ -27,9 +27,15 @@ public class AccountController {
     public String accounts(
             @RequestParam(defaultValue = "id") String sort,
             @RequestParam(defaultValue = "asc") String direction,
+            @RequestParam(defaultValue = "") String keyword,
+            @RequestParam(defaultValue = "all") String searchBy,
             Model model) {
-        List<UserData> users = accountRepository.findAllUsers(sort, direction);
+        List<UserData> users = accountRepository.findUsers(sort, direction, keyword, searchBy);
         model.addAttribute("users", users);
+        model.addAttribute("sort", sort);
+        model.addAttribute("direction", direction);
+        model.addAttribute("keyword", keyword);
+        model.addAttribute("searchBy", searchBy);
         return "admin_accounts";
     }
 }
