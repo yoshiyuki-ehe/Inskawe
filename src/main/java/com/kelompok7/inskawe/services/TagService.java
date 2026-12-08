@@ -15,7 +15,7 @@ public class TagService {
     private TagRepository tagRepository;
 
     /**
-     * 
+     * Get tag with some filters
      * @param keyword
      * @param name
      * @param totalLikes
@@ -27,7 +27,26 @@ public class TagService {
     }
 
     /**
-     * 
+     * Get top 5 most liked tags
+     * @return list of tags
+     */
+    public List<Tag> getTop5MostLikedTags(){
+        List<Tag> tags = this.tagRepository.findAll(null, null, "desc", null).subList(0, 5);
+        return tags;
+    }
+
+
+    /**
+     * Get top 5 most used tags
+     * @return
+     */
+    public List<Tag> getTop5MostUsedTags(){
+        List<Tag> tags = this.tagRepository.findAll(null, null, null, "desc").subList(0, 5);
+        return tags;
+    }
+
+    /**
+     * Create tag
      * @param nameTag
      * @return boolean
      */
@@ -44,7 +63,7 @@ public class TagService {
     }
 
     /**
-     * 
+     * Update tag name
      * @param id
      * @param nameTag
      * @return boolean
@@ -54,7 +73,7 @@ public class TagService {
     }
 
     /**
-     * 
+     * Delete tag
      * @param id
      * @return boolean
      */

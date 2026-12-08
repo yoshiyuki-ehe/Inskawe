@@ -1,0 +1,56 @@
+<!-- Author: @esevel18 -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Dashboard Admin</title>
+
+    <link rel="stylesheet" th:href="@{/css/admin-dashboard.css}">
+
+    <script th:inline="javascript">        
+        const mostLiked = /*[[${top5MostLikedTags}]]*/ [];
+        const mostUsed = /*[[${top5MostUsedTags}]]*/ [];
+
+        const mostLikedLabels = mostLiked.map(data => data.nameTag);
+        const mostLikedValues = mostLiked.map(data => data.totalLikes);
+
+        const mostUsedLabels = mostUsed.map(data => data.nameTag);
+        const mostUsedValues = mostUsed.map(data => data.totalUsed);
+    </script>
+
+    <script th:src="@{/js/dashboard-admin.js}" defer></script>
+</head>
+<body>
+    <div th:replace="~{fragments/admin-sidebar :: sidebar}"></div>
+
+    <main>
+        <div class="pie-chart-container">
+            <div id="most-liked">
+                <canvas id="likes-pie-chart" class="animate-pie-chart" width="400" height="400"></canvas>
+                <div class="pie-chart-legend">
+                    <div th:each="tag, iter : ${top5MostLikedTags}" class="legend-item">
+                        <div class="legend-color">Default</div>
+
+                        <span th:text="${tag.nameTag}"></span>
+                        <span class="percentage"></span>
+                    </div>
+                </div>
+            </div>
+
+            <div id="most-used">
+                <canvas id="used-pie-chart" class="animate-pie-chart" width="400" height="400"></canvas>
+                <div class="pie-chart-legend">
+                    <div th:each="tag, iter : ${top5MostLikedTags}" class="legend-item">
+                        <div class="legend-color">Default</div>
+
+                        <span th:text="${tag.nameTag}"></span>
+                        <span class="percentage"></span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+</body>
+</html>
