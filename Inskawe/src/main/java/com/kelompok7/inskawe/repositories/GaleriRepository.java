@@ -23,17 +23,44 @@ public class GaleriRepository {
     }
 
     public List<GambarDTO> getFilteredGambar(String keyword, List<String> tags, String sort) {
-        boolean adaKeyword = (keyword != null && !keyword.trim().isEmpty());
-        boolean adaTags = (tags != null && !tags.isEmpty());
+        List<String> combinedTags = new ArrayList<>();
+        if (tags != null) {
+            for (String tag : tags) {
+                if (tag != null && !tag.trim().isEmpty()) {
+                    combinedTags.add(tag.trim().toLowerCase());
+                }
+            }
+        }
+
+        StringBuilder remainingKeyword = new StringBuilder();
+        if (keyword != null && !keyword.trim().isEmpty()) {
+            for (String word : keyword.trim().split("\\s+")) {
+                if (word.startsWith("#") && word.length() > 1) {
+                    String tagName = word.substring(1).toLowerCase();
+                    if (!combinedTags.contains(tagName)) {
+                        combinedTags.add(tagName);
+                    }
+                } else {
+                    if (!remainingKeyword.isEmpty()) {
+                        remainingKeyword.append(" ");
+                    }
+                    remainingKeyword.append(word);
+                }
+            }
+        }
+
+        String cleanKeyword = remainingKeyword.toString();
+        boolean adaKeyword = !cleanKeyword.isEmpty();
+        boolean adaTags = !combinedTags.isEmpty();
 
         List<GambarDTO> hasil;
 
         if (adaKeyword && adaTags) {
-            hasil = findByKeywordAndTags(keyword.trim(), tags);
+            hasil = findByKeywordAndTags(cleanKeyword, combinedTags);
         } else if (adaKeyword) {
-            hasil = findByKeyword(keyword.trim());
+            hasil = findByKeyword(cleanKeyword);
         } else if (adaTags) {
-            hasil = findByTags(tags);
+            hasil = findByTags(combinedTags);
         } else {
             hasil = findAllGambar();
         }
@@ -59,20 +86,21 @@ public class GaleriRepository {
 
     // Filter berdasarkan MULTI-TAG
     public List<GambarDTO> findByTags(List<String> tags) {
-        String placeholders = String.join(",", tags.stream().map(t -> "?").toList());
+        List<String> lowerTags = tags.stream().map(String::toLowerCase).distinct().toList();
+        String placeholders = String.join(",", lowerTags.stream().map(t -> "?").toList());
         String sql = """
                 SELECT i.id_img, i.username, i.deskripsi
                 FROM image i
                 JOIN image_tag it ON i.id_img = it.id_img
                 JOIN tag t ON it.id_tag = t.id_tag
-                WHERE t.nama_tag IN (""" + placeholders + """
+                WHERE LOWER(t.nama_tag) IN (""" + placeholders + """
                     )
                     GROUP BY i.id_img, i.username, i.deskripsi
-                    HAVING COUNT(DISTINCT t.nama_tag) = ?
+                    HAVING COUNT(DISTINCT LOWER(t.nama_tag)) = ?
                 """;
 
-        List<Object> params = new ArrayList<>(tags);
-        params.add(tags.size());
+        List<Object> params = new ArrayList<>(lowerTags);
+        params.add(lowerTags.size());
 
         return jdbcTemplate.query(sql,
                 (rs, rowNum) -> mapToDto(rs.getLong("id_img"), rs.getString("username"), rs.getString("deskripsi")),
@@ -81,23 +109,24 @@ public class GaleriRepository {
 
     // Filter gabungan DESKRIPSI + MULTI-TAG
     public List<GambarDTO> findByKeywordAndTags(String keyword, List<String> tags) {
-        String placeholders = String.join(",", tags.stream().map(t -> "?").toList());
+        List<String> lowerTags = tags.stream().map(String::toLowerCase).distinct().toList();
+        String placeholders = String.join(",", lowerTags.stream().map(t -> "?").toList());
         String sql = """
                 SELECT i.id_img, i.username, i.deskripsi
                 FROM image i
                 JOIN image_tag it ON i.id_img = it.id_img
                 JOIN tag t ON it.id_tag = t.id_tag
                 WHERE LOWER(i.deskripsi) LIKE ?
-                  AND t.nama_tag IN (""" + placeholders + """
+                  AND LOWER(t.nama_tag) IN (""" + placeholders + """
                     )
                     GROUP BY i.id_img, i.username, i.deskripsi
-                    HAVING COUNT(DISTINCT t.nama_tag) = ?
+                    HAVING COUNT(DISTINCT LOWER(t.nama_tag)) = ?
                 """;
 
         List<Object> params = new ArrayList<>();
         params.add("%" + keyword.toLowerCase() + "%");
-        params.addAll(tags);
-        params.add(tags.size());
+        params.addAll(lowerTags);
+        params.add(lowerTags.size());
 
         return jdbcTemplate.query(sql,
                 (rs, rowNum) -> mapToDto(rs.getLong("id_img"), rs.getString("username"), rs.getString("deskripsi")),
@@ -126,6 +155,14 @@ public class GaleriRepository {
         dto.setTags(findTagsByImageId(idImg));
         dto.setDaftarKomentar(findCommentsByImageId(idImg));
         return dto;
+    }
+
+    public GambarDTO findGambarById(Long idImg) {
+        String sql = "SELECT id_img, username, deskripsi FROM image WHERE id_img = ?";
+        List<GambarDTO> hasil = jdbcTemplate.query(sql,
+                (rs, rowNum) -> mapToDto(rs.getLong("id_img"), rs.getString("username"), rs.getString("deskripsi")),
+                idImg);
+        return hasil.isEmpty() ? null : hasil.get(0);
     }
 
     // Ambil daftar nama_tag milik satu gambar
