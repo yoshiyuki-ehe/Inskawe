@@ -1,0 +1,187 @@
+:root {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    --primary-dark: #050608;
+    --secondary-dark: #111317;
+    --primary-white: #fff;
+    --gray-text: #626262;
+    --button: #2563EB;
+    --sidebar-width: 20%;
+}
+
+* {
+    box-sizing: border-box;
+    color: var(--primary-white);
+}
+
+body {
+    width: 100%;
+    min-height: 100vh;
+    margin: 0;
+    background-color: var(--primary-dark);
+}
+
+a{
+    text-decoration: none;
+}
+
+input{
+    color: var(--primary-dark);
+}
+
+input[type="button"], input[type="submit"], button{
+    background-color: var(--button);
+    color: var(--primary-white);
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.sidebar{
+    width: var(--sidebar-width);
+    height: 100vh;
+    background-color: var(--secondary-dark);
+    position: fixed;
+    top: 0;
+    left: 0;
+    padding-left: .5rem;
+    padding-right: .5rem;
+    
+    display: flex;
+    flex-direction: column;
+    
+    .brand{
+        display: inline-block;
+        font-size: 2rem;
+        font-weight: bold;
+
+        margin-top: 1rem;
+    }
+
+    nav{
+        margin-top: 3rem;
+        display: flex;
+        flex-direction: column;
+        row-gap: 1rem;
+        align-items: center;
+
+        .nav-link{
+            display: inline-block;
+            width: 100%;
+            padding: 0.25rem 0.5rem;
+            height: 2rem;
+            border-radius: 10px;
+
+            &.active{
+                background-color: var(--primary-dark);
+            }
+
+            &:hover{
+                background-color: #161a21;
+            }
+        }
+    }
+
+    .account{
+        margin-top: auto;
+    }
+}
+
+header{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    & > h1{
+        display: inline-block;
+        font-size: 3rem;
+    }
+}
+
+main{
+    margin-left: var(--sidebar-width);
+    padding: 1rem;
+    height: 100vh;
+}
+
+.modal{
+    position: fixed;
+    inset: 0;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    z-index: 1;
+    form{
+        background-color: var(--secondary-dark);
+        border-radius: 10px;
+        width: min(90%, 400px);
+        display: inline-flex;
+        flex-direction: column;
+
+        justify-content: center;
+        align-items: center;
+        
+        row-gap: 2rem;
+        padding: 1rem;
+
+        position: relative;
+
+        #modal-title{
+            display: inline-block;
+            text-align: center;
+            margin: 0;
+        }
+
+        #modal-close{
+            position: absolute;
+            top: .5rem;
+            right: .5rem;
+            cursor: pointer;
+
+            display: flex;
+            justify-content: center;
+            align-content: center;
+            
+            border-radius: 50%;
+            width: 1.5rem;
+            height: 1.5rem; 
+
+            background-color: #3c3c3c7e;
+        }
+
+        .row{
+            display: flex;
+            width: 100%;
+            justify-content: space-around;
+
+            align-items: center;
+
+            .input-text{
+                width: 60%;
+                color: var(--primary-white);
+                background-color: #161a21;
+                border: transparent;
+                border-radius: 10px;
+                height: 2rem;
+
+                padding-left: 1rem;
+            }
+        }
+
+        .submit-form{
+            border: transparent;
+            border-radius: 10px;
+            height: 2rem;
+            width: min(70%, 100px);
+        }
+    }
+
+    &.hidden{
+        display: none;
+    }
+}
+
+.asc-desc-filter button.active {
+    background-color: #353d74;
+    color: white;
+}

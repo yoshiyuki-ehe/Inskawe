@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Tags Management</title>
+    <link rel="stylesheet" th:href="@{/css/admin.css}">
+
+    <script th:inline="javascript">
+        const filters = {
+            name: /*[[${name}]]*/ null,
+            totalUsed: /*[[${totalUsed}]]*/ null,
+            totalLikes: /*[[${totalLikes}]]*/ null
+        }
+    </script>
+
+    <script th:src="@{/js/tag.js}" defer></script>
+</head>
+<body>
+    <div class="dashboard">
+        <div th:replace="~{fragments/admin-sidebar :: sidebar}"></div>
+        <main>
+            <header>
+                <div>
+                    <h1>Tag Management</h1>
+                    <span>Manage your tags here</span>
+                </div>
+
+                <input id="search-bar" name="keyword" th:value="${keyword}" type="search" placeholder="Search...">
+
+                <input class="create-button open-modal" name="Create Tag" type="button" value="+ Add tag"> 
+            </header>
+            <table>
+                <thead>
+                    <tr>
+                        <th>
+                            Name
+                            <div class="asc-desc-filter">
+                                <button type="button" data-category="name" data-direction="asc" th:classappend=" ${name == 'asc'} ? 'active' : '' " >
+                                    &#8593;
+                                </button>
+                                <button type="button" data-category="name" data-direction="desc" th:classappend=" ${name == 'desc'} ? 'active' : '' ">
+                                    &#8595;
+                                </button>
+                            </div>
+                        </th>
+                        <th>
+                            Total Used
+                            <div class="asc-desc-filter">
+                                <button type="button" data-category="totalUsed" data-direction="asc" th:classappend=" ${totalUsed =='asc' } ? 'active' : '' ">
+                                    &#8593;
+                                </button>
+                                <button type="button" data-category="totalUsed" data-direction="desc" th:classappend=" ${totalUsed =='desc'} ? 'active' : '' ">
+                                    &#8595;
+                                </button>
+                            </div>
+                        </th>
+                        <th>
+                            Total Likes
+                            <div class="asc-desc-filter">
+                                <button type="button" data-category="totalLikes" data-direction="asc" th:classappend=" ${totalLikes == 'asc'} ? 'active' : '' ">
+                                    &#8593;
+                                </button>
+                                <button type="button" data-category="totalLikes" data-direction="desc" th:classappend=" ${totalLikes == 'desc'} ? 'active' : '' ">
+                                    &#8595;
+                                </button>
+                            </div>
+                        </th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr th:each="tag : ${tags}" th:data-tag-id="${tag.id}" class="content">
+                        <td th:text="${tag.nameTag}"></td>
+                        <td th:text="${tag.totalUsed}"></td>
+                        <td th:text="${tag.totalLikes}"></td>
+                        <td>
+                            <button type="button" class="delete-button">Delete</button>
+                        </td>
+                        <td>
+                            <button type="button" class="update-button open-modal" name="Edit Tag">Update</button>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </main>
+    </div>
+    <div th:replace="~{fragments/tag-modal :: modal}"></div>
+</body>
+</html>

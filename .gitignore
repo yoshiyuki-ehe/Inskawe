@@ -5,7 +5,7 @@ build/
 !**/src/main/**/build/
 !**/src/test/**/build/
 .env
-compress_images.py
+
 # Large dummy SQL files
 **/dummy_images.sql
 
