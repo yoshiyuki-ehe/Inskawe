@@ -26,14 +26,16 @@ public class TagController {
         @RequestParam(required = false) String keyword,
         @RequestParam(required = false) String name,
         @RequestParam(required = false) String totalLikes,
-        @RequestParam(required = false) String totalUsed, 
+        @RequestParam(required = false) String totalUsed,
         Model model) {
 
-        List<Tag> tags;
-        if(keyword == null || keyword.isBlank())
-            tags = tagService.getTags();
-        else 
-            tags = tagService.searchTag(keyword);
+        System.out.println("\n ============= tags() ============= ");
+        System.out.println("Keyword: " + keyword);
+        System.out.println("Name: " + name);
+        System.out.println("TotalLikes: " + totalLikes);
+        System.out.println("TotalUsed: " + totalUsed);
+        
+        List<Tag> tags = tagService.getTags(keyword, name, totalLikes, totalUsed);
         
         model.addAttribute("tags", tags);
         model.addAttribute("keyword", keyword);

@@ -10,11 +10,9 @@ import com.kelompok7.inskawe.models.Tag;
  */
 public interface TagRepository {
     // GET METHOD
-    List<Tag> findAllTags();
+    List<Tag> findAll(String keyword, String name, String totalLikes, String totalUsed);
     Optional<Tag> findTagById(long idTag);
     Optional<Tag> findTagByName(String nameTag);
-    List<Tag> findAllByKeyword(String word);
-    List<Tag> findAllSorted(String[] categories, Boolean[] directions);
 
     // POST METHOD
     int saveTag(String nameTag);

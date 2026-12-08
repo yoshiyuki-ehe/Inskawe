@@ -5,6 +5,15 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Tags Management</title>
     <link rel="stylesheet" th:href="@{/css/admin.css}">
+
+    <script th:inline="javascript">
+        const filters = {
+            name: /*[[${name}]]*/ null,
+            totalUsed: /*[[${totalUsed}]]*/ null,
+            totalLikes: /*[[${totalLikes}]]*/ null
+        }
+    </script>
+
     <script th:src="@{/js/tag.js}" defer></script>
 </head>
 <body>
@@ -21,29 +30,40 @@
 
                 <input class="create-button open-modal" name="Create Tag" type="button" value="+ Add tag"> 
             </header>
-            <div id="filter-state" th:data-name="${name}" th:data-total-likes="${totalLikes}" th:data-total-used="${totalUsed}"></div>
             <table>
                 <thead>
                     <tr>
                         <th>
                             Name
                             <div class="asc-desc-filter">
-                                <button type="button" data-category="name" data-direction="asc">&#8593;</button>
-                                <button type="button" data-category="name" data-direction="desc">&#8595;</button>
-                            </div>
-                        </th>
-                        <th>
-                            Total Likes
-                            <div class="asc-desc-filter">
-                                <button type="button" data-category="totalLikes" data-direction="asc">&#8593;</button>
-                                <button type="button" data-category="totalLikes" data-direction="desc">&#8595;</button>
+                                <button type="button" data-category="name" data-direction="asc" th:classappend=" ${name == 'asc'} ? 'active' : '' " >
+                                    &#8593;
+                                </button>
+                                <button type="button" data-category="name" data-direction="desc" th:classappend=" ${name == 'desc'} ? 'active' : '' ">
+                                    &#8595;
+                                </button>
                             </div>
                         </th>
                         <th>
                             Total Used
                             <div class="asc-desc-filter">
-                                <button type="button" data-category="totalUsed" data-direction="asc">&#8593;</button>
-                                <button type="button" data-category="totalUsed" data-direction="desc">&#8595;</button>
+                                <button type="button" data-category="totalUsed" data-direction="asc" th:classappend=" ${totalUsed =='asc' } ? 'active' : '' ">
+                                    &#8593;
+                                </button>
+                                <button type="button" data-category="totalUsed" data-direction="desc" th:classappend=" ${totalUsed =='desc'} ? 'active' : '' ">
+                                    &#8595;
+                                </button>
+                            </div>
+                        </th>
+                        <th>
+                            Total Likes
+                            <div class="asc-desc-filter">
+                                <button type="button" data-category="totalLikes" data-direction="asc" th:classappend=" ${totalLikes == 'asc'} ? 'active' : '' ">
+                                    &#8593;
+                                </button>
+                                <button type="button" data-category="totalLikes" data-direction="desc" th:classappend=" ${totalLikes == 'desc'} ? 'active' : '' ">
+                                    &#8595;
+                                </button>
                             </div>
                         </th>
                     </tr>

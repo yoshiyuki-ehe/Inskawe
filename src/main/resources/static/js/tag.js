@@ -95,7 +95,7 @@ function setupModal(title, buttonText, action, id, name){
 
 /**
  * 
- * Method buat bikin form delete tag
+ * Method for createing delete form and sbumit it as get parameter
  */
 function remove(id){
     const form = document.createElement("form");
@@ -114,15 +114,6 @@ function remove(id){
 
 // Filter feature 
 const filterBtns = document.querySelectorAll(".asc-desc-filter button");
-const filterState = document.getElementById("filter-state");
-
-const filters = {
-    name: filterState.dataset.name || null,
-    totalLikes: filterState.dataset.totalLikes || null,
-    totalUsed: filterState.dataset.totalUsed || null
-}
-
-updateActiveFilterUI();
 
 // filter listener
 filterBtns.forEach(button => {
@@ -130,28 +121,23 @@ filterBtns.forEach(button => {
         const category = button.dataset.category;
         const direction = button.dataset.direction;
         
-        filters[category] = filters[category] === direction ? null : direction;
-        
-        updateActiveFilterUI();
+        const isActive = filters[category] === direction;
+
+        // Reset semua kategori
+        for(const key of Object.keys(filters)){
+            filters[key] = null;
+        }
+
+        if(!isActive){
+            filters[category] = direction;
+        }
+
         submitFilter();
     });
 });
 
 /**
- * Update UI tombol filter yang activ ketika user pencet untuk kedua kalinya
- */
-function updateActiveFilterUI(){
-    filterBtns.forEach(button => {
-        const category = button.dataset.category;
-        const direction = button.dataset.direction;
-    
-        if(filters[category] === direction) 
-            button.classList.toggle("active");
-    });
-}
-
-/**
- * Buat form flter dan submit form filter dengan http get ke controller agar jadi request param di javanya
+ * Create a filter form and submit id (this is including, keyword, and sorting category name, total likes, total used)
  */
 function submitFilter() {
     const form = document.createElement("form");
@@ -179,7 +165,7 @@ function submitFilter() {
 
 /**
  * 
- * Method untuk mempermudah ngisi input hidden ke suatu form
+ * Helper method for adding hidden input into form
  */
 function addHiddenInput(form, name, value){
     const input = document.createElement("input");

@@ -16,35 +16,20 @@ public class TagService {
 
     /**
      * 
-     * @return
-     */
-    public List<Tag> getTags(){
-        return this.tagRepository.findAllTags();
-    }
-
-    /**
-     * 
      * @param keyword
-     * @return
+     * @param name
+     * @param totalLikes
+     * @param totalUsed
+     * @return list of tag
      */
-    public List<Tag> searchTag(String keyword){
-        return this.tagRepository.findAllByKeyword(keyword);
-    }
-
-    /**
-     * 
-     * @param categories
-     * @param directions
-     * @return
-     */
-    public List<Tag> sortTagBy(String[] categories, Boolean[] directions){
-        return this.tagRepository.findAllSorted(categories, directions);
+    public List<Tag> getTags(String keyword, String name, String totalLikes, String totalUsed){
+        return this.tagRepository.findAll(keyword, name, totalLikes, totalUsed);
     }
 
     /**
      * 
      * @param nameTag
-     * @return
+     * @return boolean
      */
     public boolean createTag(String nameTag){
         // Search for the same name 
@@ -62,7 +47,7 @@ public class TagService {
      * 
      * @param id
      * @param nameTag
-     * @return
+     * @return boolean
      */
     public boolean updateTag(long id, String nameTag){
         return this.tagRepository.updateNameTag(id, nameTag) == 1;
@@ -71,7 +56,7 @@ public class TagService {
     /**
      * 
      * @param id
-     * @return
+     * @return boolean
      */
     public boolean deleteTag(long id){
         return this.tagRepository.deleteTag(id) == 1;

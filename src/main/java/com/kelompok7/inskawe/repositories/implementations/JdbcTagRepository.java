@@ -18,58 +18,51 @@ public class JdbcTagRepository implements TagRepository{
     @Autowired 
     private JdbcTemplate jdbcTemplate;
 
-    // GET Method
-    /**
-     * Find all tags that available in database
-     * used for initial display
-     * @return list of tags
-     * @see com.kelompok7.inskawe.repositories.TagRepository#findAllTags()
+    /** 
+     * Get tag with customize paremeter, default (become an ordinary findAll)
+     * @see com.kelompok7.inskawe.repositories.TagRepository#findAll(java.lang.String, java.lang.String, java.lang.String, java.lang.String)
      */
     @Override
-    public List<Tag> findAllTags(){
-        String sql =  "SELECT * FROM tag_statistic_view"; 
-        return jdbcTemplate.query(sql, this::rowToTagStatisticMapper);
-    }
+    public List<Tag> findAll(String keyword, String name, String totalLikes, String totalUsed){
+        StringBuilder sql =  new StringBuilder("SELECT * FROM tag_statistic_view "); 
 
-    @Override 
-    public List<Tag> findAllSorted(String[] categories, Boolean[] directions){
-        // TODO:
-        StringBuilder sql = new StringBuilder();
-        sql.append(
-            "SELECT * FROM tag_statistic_view ORDER BY "
-        );
-        
-        for(int i = 0; i < categories.length; i++){
-            String category = categories[i];
-            Boolean direction = directions[i];
+        // Behave like ordinary find all
+        if(keyword == null && name == null && totalLikes == null && totalUsed == null) 
+            return jdbcTemplate.query(sql.toString(), this::rowToTagStatisticMapper);
 
-            if(category == null || direction == null) continue;
+        // Customize find all
 
-            if(category == "name"){
-                if(!direction)
-                    sql.append("name ASC ");
-                else
-                    sql.append("name DESC ");
-            }
-
-            if(category == "total_likes"){
-                if(!direction)
-                    sql.append("total_likes ASC ");
-                else
-                    sql.append("total_likes DESC ");
-            }
-
-            if(category == "total_used"){
-                if(!direction)
-                    sql.append("total_used ASC ");
-                else
-                    sql.append("total_used DESC ");
-            }
+        // Behave like search
+        if(keyword != null && !keyword.isBlank()){
+            sql.append(String.format("WHERE name_tag ILIKE '%%%s%%' ", keyword));
         }
 
-        System.out.println(sql.toString());
-    
-        return null;
+        // Checkout immedietly, so WHERE clause is not appended with ORDER BY
+        if(name == null && totalLikes == null && totalUsed == null) 
+            return jdbcTemplate.query(sql.toString(), this::rowToTagStatisticMapper);
+        
+        StringBuilder orderBy = new StringBuilder("ORDER BY ");
+
+        boolean isNamePresent = name != null && !name.isBlank();
+        boolean isTotalLikesPresent = totalLikes != null && !totalLikes.isBlank();
+        boolean isTotalUsedPresent = totalUsed != null && !totalUsed.isBlank();
+
+        if(isNamePresent){
+            orderBy.append(String.format("name_tag %s", name.toUpperCase()));
+        }
+
+        if(isTotalLikesPresent){
+            orderBy.append(String.format("total_likes %s", totalLikes.toUpperCase()));
+        }
+
+        if(isTotalUsedPresent){
+            orderBy.append(String.format("total_used %s", totalUsed.toUpperCase()));
+        }
+
+        sql.append(orderBy);
+
+        System.out.println("\n============SQL============\n" + sql);
+        return jdbcTemplate.query(sql.toString(), this::rowToTagStatisticMapper);
     }
 
     /**
@@ -102,23 +95,6 @@ public class JdbcTagRepository implements TagRepository{
         return tags.isEmpty() ? Optional.empty() : Optional.of(tags.get(0));
     }
 
-    /**    
-     * Find tags that contain the given word, it could be just a single tag, or a list of tags, 
-     * and order it lexicographically
-     * Used for searching
-     * @return list of tag
-     * @see com.kelompok7.inskawe.repositories.TagRepository#findAllByKeyword(java.lang.String)
-     */
-    @Override
-    public List<Tag> findAllByKeyword(String word){
-        String sql = 
-            "SELECT * FROM tag_statistic_view " + 
-            "WHERE name_tag ILIKE ? " + 
-            "ORDER BY name_tag";
-        return jdbcTemplate.query(sql, this::rowToTagStatisticMapper, "%" + word + "%");
-    }
-
-    // POST method
     /**
      * Create a brand new tag from the given name 
      * @return number of affectedRows
@@ -132,7 +108,6 @@ public class JdbcTagRepository implements TagRepository{
         return jdbcTemplate.update(sql, nameTag);
     }
 
-    // PUT method
     /** 
      * Update name tag with the given id_tag
      * @return number of affected rows
@@ -147,7 +122,6 @@ public class JdbcTagRepository implements TagRepository{
         return jdbcTemplate.update(sql, nameTag, idTag);
     }
 
-    // DELETE method
     /** 
      * Delete tag with the given id
      * @return numner of affected rows
@@ -161,13 +135,11 @@ public class JdbcTagRepository implements TagRepository{
         return jdbcTemplate.update(sql, idTag);
     }
 
-    // Mapper
-
     /**
-     * Mapper from record to tag statistic DTO
+     * Mapper from record to tag statistic
      * @param rs
      * @param numRow
-     * @return
+     * @return tag
      * @throws SQLException
      */
     private Tag rowToTagStatisticMapper(ResultSet rs, int numRow) throws SQLException {
