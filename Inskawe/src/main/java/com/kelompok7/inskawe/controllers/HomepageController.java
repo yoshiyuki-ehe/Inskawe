@@ -75,6 +75,36 @@ public class HomepageController {
         return "unggah";
     }
 
+    @GetMapping("/detail-postingan")
+    public String detailPostingan(
+            @RequestParam(name = "id", required = false) Long idImg,
+            HttpSession session,
+            Model model) {
+
+        GambarDTO gambar = galeriRepository.findGambarById(idImg);
+        if (gambar == null) {
+            return "redirect:/";
+        }
+
+        String username = (String) session.getAttribute("username");
+        model.addAttribute("username", username);
+        model.addAttribute("gambar", gambar);
+
+        return "detailPostingan";
+    }
+
+    @GetMapping("/gambar/{id}")
+    public org.springframework.http.ResponseEntity<byte[]> tampilkanGambar(
+            @org.springframework.web.bind.annotation.PathVariable Long id) {
+        byte[] data = galeriRepository.findImageBytesById(id);
+        if (data == null || data.length == 0) {
+            return org.springframework.http.ResponseEntity.notFound().build();
+        }
+        return org.springframework.http.ResponseEntity.ok()
+                .contentType(org.springframework.http.MediaType.IMAGE_JPEG)
+                .body(data);
+    }
+
     @GetMapping("/login")
     public String simulasiLogin(HttpSession session) {
         session.setAttribute("username", "Testerxxx");
@@ -86,4 +116,5 @@ public class HomepageController {
         session.invalidate();
         return "redirect:/";
     }
+
 }
