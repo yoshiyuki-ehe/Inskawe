@@ -39,6 +39,11 @@
 
     <div class="halaman-atas">
       <h1 class="judul-halaman">Galeri Komunitas</h1>
+      <p class="info-paginasi">
+        Menampilkan <strong th:text="${#lists.size(daftarGambar)}">0</strong> dari total
+        <strong th:text="${totalItems}">0</strong> gambar
+        (Halaman <strong th:text="${currentPage}">1</strong> dari <strong th:text="${totalPages}">1</strong>)
+      </p>
     </div>
 
     <section class="kartu-filter">
@@ -130,6 +135,23 @@
         </section>
 
       </div>
+
+      <!-- Navigasi Paginasi Galeri -->
+      <nav th:if="${totalPages > 1}" class="paginasi-galeri" aria-label="Paginasi Galeri">
+        <a th:if="${currentPage > 1}"
+          th:href="@{/(page=${currentPage - 1}, keyword=${keyword}, tags=${selectedTags}, sort=${sort})}"
+          class="tombol-halaman">&laquo; Sebelumnya</a>
+
+        <a th:each="pageNum : ${#numbers.sequence(1, totalPages)}"
+          th:href="@{/(page=${pageNum}, keyword=${keyword}, tags=${selectedTags}, sort=${sort})}"
+          th:text="${pageNum}"
+          th:classappend="${pageNum == currentPage} ? 'aktif' : ''"
+          class="tombol-halaman">1</a>
+
+        <a th:if="${currentPage < totalPages}"
+          th:href="@{/(page=${currentPage + 1}, keyword=${keyword}, tags=${selectedTags}, sort=${sort})}"
+          class="tombol-halaman">Berikutnya &raquo;</a>
+      </nav>
 
     </section>
 
