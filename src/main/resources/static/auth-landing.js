@@ -1,8 +1,3 @@
-/* ==========================================================================
-   Vanilla JavaScript untuk Slideshow Landing Page & Validasi Login/Register
-   Sesuai materi PPT: const/let, ===, querySelector, addEventListener, classList
-   ========================================================================== */
-
 // 1. SLIDESHOW LANDING PAGE GUEST
 const slides = document.querySelectorAll('.slide-item');
 const dots = document.querySelectorAll('.dot-btn');
