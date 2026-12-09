@@ -55,12 +55,6 @@
 
           <input type="text" name="keyword" th:value="${keyword}" class="input-pencarian"
             placeholder="Silahkan masukkan kata kunci ">
-          <!-- 
-          <select name="sort" class="pilihan-urut">
-            <option value="terbaru" th:selected="${sort == 'terbaru'}">Terbaru</option>
-            <option value="terlama" th:selected="${sort == 'terlama'}">Terlama</option>
-            <option value="komentar-terbanyak" th:selected="${sort == 'komentar-terbanyak'}">Komentar Terbanyak</option>
-          </select> -->
 
           <div class="aksi-pencarian">
             <button type="submit" class="tombol-putih">Cari &amp; Terapkan Filter</button>
@@ -90,49 +84,46 @@
         <section class="isi-galeri" th:unless="${#lists.isEmpty(daftarGambar)}">
 
           <article class="kartu-galeri" th:each="gambar : ${daftarGambar}">
-            <div class="bingkai-karya">
-              <img th:src="@{/gambar/{id}(id=${gambar.idImg})}" alt="Gambar Karya" class="gambar-karya"
-                onerror="this.style.display='none'">
-            </div>
-
-            <div class="isi-kartu">
-              <div>
-                <div class="baris-kepala-kartu">
-                  <span class="penulis-kartu" th:text="'@' + ${gambar.username}">@penulis</span>
-                  <span class="penghitung-komentar" th:text="${#lists.size(gambar.daftarKomentar)} + ' Komentar'">0
-                    Komentar</span>
-                </div>
-
-                <p class="deskripsi-kartu" th:text="${gambar.deskripsi}">
-                  Deskripsi gambar
-                </p>
+            <a th:href="@{/detail-postingan(id=${gambar.idImg})}" class="link-kartu">
+              <div class=" bingkai-karya">
+                <img th:src="@{/gambar/{id}(id=${gambar.idImg})}" alt="Gambar Karya" class="gambar-karya"
+                  onerror="this.style.display='none'">
               </div>
 
-              <div class="tag-kartu">
-                <span class="postingan-tag-kartu" th:each="t : ${gambar.tags}" th:text="'#' + ${t}">#Matahari</span>
-              </div>
-
-              <div class="bagian-komentar">
-                <div class="daftar-komentar" th:unless="${#lists.isEmpty(gambar.daftarKomentar)}">
-                  <div class="item-komentar" th:each="komen : ${gambar.daftarKomentar}">
-                    <strong class="penulis-komentar" th:text="'@' + ${komen.username}">@user</strong>
-                    <span class="teks-komentar" th:text="${komen.isiComment}">Isi komentar</span>
+              <div class="isi-kartu">
+                <div>
+                  <div class="baris-kepala-kartu">
+                    <span class="penulis-kartu" th:text="'@' + ${gambar.username}">@penulis</span>
                   </div>
+
+                  <p class="deskripsi-kartu" th:text="${gambar.deskripsi}">
+                    Deskripsi gambar
+                  </p>
                 </div>
 
-                <form th:if="${username != null}" class="formulir-komentar"
-                  th:action="@{/gambar/{id}/komentar(id=${gambar.idImg})}"
-                  th:attr="data-api-url=@{/api/gambar/{id}/komentar(id=${gambar.idImg})}"
-                  method="post">
-                  <input type="text" name="isiComment" class="input-komentar" placeholder="Tulis komentar..."
-                    maxlength="255" required>
-                  <button type="submit" class="tombol-kirim-komentar">Kirim</button>
-                </form>
+                <div class="tag-kartu">
+                  <span class="postingan-tag-kartu" th:each="t : ${gambar.tags}" th:text="'#' + ${t}">#Matahari</span>
+                </div>
+              </div>
+            </a>
 
+            <div class="bagian-komentar">
+              <div class="daftar-komentar" th:unless="${#lists.isEmpty(gambar.daftarKomentar)}">
+                <div class="item-komentar" th:each="komen : ${gambar.daftarKomentar}">
+                  <strong class="penulis-komentar" th:text="'@' + ${komen.username}">@user</strong>
+                  <span class="teks-komentar" th:text="${komen.isiComment}">Isi komentar</span>
+                </div>
               </div>
 
+              <form th:if="${username != null}" class="formulir-komentar"
+                th:action="@{/gambar/{id}/komentar(id=${gambar.idImg})}"
+                th:attr="data-api-url=@{/api/gambar/{id}/komentar(id=${gambar.idImg})}"
+                method="post">
+                <input type="text" name="isiComment" class="input-komentar" placeholder="Tulis komentar..."
+                  maxlength="255" required>
+                <button type="submit" class="tombol-kirim-komentar">Kirim</button>
+              </form>
             </div>
-
           </article>
 
         </section>

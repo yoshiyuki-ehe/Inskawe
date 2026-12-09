@@ -264,6 +264,10 @@ a {
   font-size: 12px;
 }
 
+.bagian-komentar {
+  padding: 0 16px 16px 16px;
+}
+
 .daftar-komentar {
   border-top: 1px solid #2b2f36;
   padding-top: 10px;
@@ -340,4 +344,12 @@ a {
   background-color: #d97736;
   border-color: #d97736;
   color: #ffffff;
+}
+
+.link-kartu {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  color: inherit;
+  text-decoration: none;
 }

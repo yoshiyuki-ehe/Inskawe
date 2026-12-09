@@ -130,11 +130,13 @@ public class HomepageController {
     }
 
     @GetMapping("/eksplorasi")
-    public String eksplorasi(HttpSession session) {
-        if (session.getAttribute("username") == null) {
+    public String eksplorasi(HttpSession session, Model model) {
+        String username = (String) session.getAttribute("username");
+        if (username == null) {
             return "redirect:/login?needLogin=true";
         }
-        return "redirect:/";
+        model.addAttribute("username", username);
+        return "eksplorasi";
     }
 
     @GetMapping("/gallery-saya")
@@ -155,5 +157,23 @@ public class HomepageController {
         }
         model.addAttribute("username", username);
         return "unggah";
+    }
+
+    @GetMapping("/detail-postingan")
+    public String detailPostingan(
+            @RequestParam(name = "id", required = false) Long idImg,
+            HttpSession session,
+            Model model) {
+
+        GambarDTO gambar = galeriRepository.findGambarById(idImg);
+        if (gambar == null) {
+            return "redirect:/";
+        }
+
+        String username = (String) session.getAttribute("username");
+        model.addAttribute("username", username);
+        model.addAttribute("gambar", gambar);
+
+        return "detailPostingan";
     }
 }
