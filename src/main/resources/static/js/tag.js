@@ -2,13 +2,11 @@
  * @author @esevel18
  */
 
-(function(){
-    initSearchBar();
-    initModal();
-    initCreateListener();
-    initUpdateDeleteListener();
-    initFilters();
-});
+initSearchBar();
+initModal();
+initCreateListener();
+initUpdateDeleteListener();
+initFilters();
 
 /**
  * Append listener into search bar
@@ -102,16 +100,16 @@ function setupModal(title, buttonText, action, id, name){
     const modalTitle = document.getElementById("modal-title");
 
     // Input name in modal
-    const idTag = document.getElementById("id-tag");
-    const nameTag = document.getElementById("name");
+    const modalIdTag = document.getElementById("modal-id-tag");
+    const modalNameTagInput = document.getElementById("modal-name-tag-input");
 
     const modalButton = document.getElementById("modal-button");
 
     modalTitle.textContent = title;
     modalButton.value = buttonText;
 
-    idTag.value = id;
-    nameTag.value = name;
+    modalIdTag.value = id;
+    modalNameTagInput.value = name;
 
     modalForm.action = action;
 }
