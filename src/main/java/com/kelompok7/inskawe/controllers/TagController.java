@@ -27,10 +27,11 @@ public class TagController {
 
     @GetMapping 
     public String tags(
-        @RequestParam(required = false) String keyword,
-        @RequestParam(required = false) String name,
-        @RequestParam(required = false) String totalLikes,
-        @RequestParam(required = false) String totalUsed,
+        @RequestParam(required = false, defaultValue = "") String keyword,
+        @RequestParam(required = false, defaultValue = "") String name,
+        @RequestParam(required = false, defaultValue = "") String totalLikes,
+        @RequestParam(required = false, defaultValue = "") String totalUsed,
+        @RequestParam(defaultValue = "1") int page,
         Model model) {
 
         System.out.println("\n ============= tags() ============= ");
@@ -38,15 +39,18 @@ public class TagController {
         System.out.println("Name: " + name);
         System.out.println("TotalLikes: " + totalLikes);
         System.out.println("TotalUsed: " + totalUsed);
+        System.out.println("Current page: " + page);
         
-        List<Tag> tags = tagService.getTags(keyword, name, totalLikes, totalUsed);
+        List<Tag> tags = tagService.getTags(keyword, name, totalLikes, totalUsed, page);
         
+        int totalPages = tagService.getTotalPages();
         model.addAttribute("tags", tags);
         model.addAttribute("keyword", keyword);
         model.addAttribute("name", name);
         model.addAttribute("totalLikes", totalLikes);
         model.addAttribute("totalUsed", totalUsed);
-
+        model.addAttribute("currentPage", page);
+        model.addAttribute("totalPages", totalPages);
         return "admin/tags";
     }
 

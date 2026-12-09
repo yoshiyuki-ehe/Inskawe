@@ -25,15 +25,17 @@ public class JdbcTagRepository implements TagRepository{
 
     /** 
      * Get tag with customize paremeter, default (become an ordinary findAll)
-     * @see com.kelompok7.inskawe.repositories.TagRepository#findAll(java.lang.String, java.lang.String, java.lang.String, java.lang.String)
+     * @see com.kelompok7.inskawe.repositories.TagRepository#findAll(java.lang.String, java.lang.String, java.lang.String, java.lang.String, int, int)
      */
     @Override
-    public List<Tag> findAll(String keyword, String name, String totalLikes, String totalUsed){
+    public List<Tag> findAll(String keyword, String name, String totalLikes, String totalUsed, int offset, int pageSize){
         StringBuilder sql =  new StringBuilder("SELECT * FROM tag_statistic_view "); 
-
+        String limitOffset = String.format("LIMIT %d OFFSET %d", pageSize, offset);
         // Behave like ordinary find all
-        if(keyword == null && name == null && totalLikes == null && totalUsed == null) 
+        if(keyword == null && name == null && totalLikes == null && totalUsed == null){
+            sql.append(limitOffset);
             return jdbcTemplate.query(sql.toString(), this::rowToTagStatisticMapper);
+        }
 
         // Customize find all
 
@@ -42,29 +44,33 @@ public class JdbcTagRepository implements TagRepository{
             sql.append(String.format("WHERE name_tag ILIKE '%%%s%%' ", keyword));
         }
 
-        // Checkout immedietly, so WHERE clause is not appended with ORDER BY
-        if(name == null && totalLikes == null && totalUsed == null) 
-            return jdbcTemplate.query(sql.toString(), this::rowToTagStatisticMapper);
-        
-        StringBuilder orderBy = new StringBuilder("ORDER BY ");
-
         boolean isNamePresent = name != null && !name.isBlank();
         boolean isTotalLikesPresent = totalLikes != null && !totalLikes.isBlank();
         boolean isTotalUsedPresent = totalUsed != null && !totalUsed.isBlank();
 
+        // Checkout immedietly, so WHERE clause is not appended with ORDER BY
+        if(!isNamePresent && !isTotalLikesPresent && !isTotalLikesPresent){
+            sql.append(limitOffset);
+            return jdbcTemplate.query(sql.toString(), this::rowToTagStatisticMapper);
+        }
+        
+        StringBuilder orderBy = new StringBuilder("ORDER BY ");
+
         if(isNamePresent){
-            orderBy.append(String.format("name_tag %s", name.toUpperCase()));
+            orderBy.append(String.format("name_tag %s ", name.toUpperCase()));
         }
 
         if(isTotalLikesPresent){
-            orderBy.append(String.format("total_likes %s", totalLikes.toUpperCase()));
+            orderBy.append(String.format("total_likes %s ", totalLikes.toUpperCase()));
         }
 
         if(isTotalUsedPresent){
-            orderBy.append(String.format("total_used %s", totalUsed.toUpperCase()));
+            orderBy.append(String.format("total_used %s ", totalUsed.toUpperCase()));
         }
 
         sql.append(orderBy);
+
+        sql.append(limitOffset);
 
         System.out.println("\n============SQL============\n" + sql);
         return jdbcTemplate.query(sql.toString(), this::rowToTagStatisticMapper);
@@ -72,8 +78,7 @@ public class JdbcTagRepository implements TagRepository{
 
     /**
      * Find tag by id
-     * @return tag
-     * @see com.kelompok7.inskawe.repositories.TagRepository#findTagByName(java.lang.String)
+     * @see com.kelompok7.inskawe.repositories.TagRepository#findTagById(long)
      */
     @Override 
     public Optional<Tag> findTagById(long idTag){
@@ -98,6 +103,17 @@ public class JdbcTagRepository implements TagRepository{
 
         List<Tag> tags = jdbcTemplate.query(sql, this::rowToTagStatisticMapper, nameTag);
         return tags.isEmpty() ? Optional.empty() : Optional.of(tags.get(0));
+    }
+
+    /**
+     * Count tag in database
+     * @return number of tags in database
+     * @see com.kelompok7.inskawe.repositories.TagRepository#countAll()
+     */
+    @Override
+    public int countAll(){
+        String sql = "SELECT COUNT(*) FROM tag_statistic_view ";
+        return jdbcTemplate.queryForObject(sql, Integer.class);
     }
 
     /**

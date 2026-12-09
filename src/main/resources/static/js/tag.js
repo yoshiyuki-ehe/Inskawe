@@ -6,7 +6,6 @@ initSearchBar();
 initModal();
 initCreateListener();
 initUpdateDeleteListener();
-initFilters();
 
 /**
  * Append listener into search bar
@@ -20,7 +19,7 @@ function initSearchBar(){
             clearTimeout(timeoutId); 
             
             timeoutId = setTimeout(() => {
-                submitFilter();
+                submitKeyword();
             }, 1000);
         });
     
@@ -80,7 +79,7 @@ function initUpdateDeleteListener(){
                 
             modal.classList.remove("hidden");
         } else if(button.matches(".delete-button")){
-            remove(id);
+            if(confirm("Are you sure ?")) remove(id);
         }
     });
 }
@@ -124,46 +123,16 @@ function remove(id){
     form.action = "/admin/tag/delete";
     form.method = "post";
 
-    const hiddenInput = document.createElement("input");
-    hiddenInput.type = "hidden";
-    hiddenInput.name = "id";
-    hiddenInput.value = id;
+    addHiddenInput(form, "id", id);
 
-    form.appendChild(hiddenInput);
     document.body.appendChild(form);
     form.submit();
 }
 
-// Note: variable filters asalnya dari thymeleaf inline javascript
-function initFilters(){
-    // Filter feature 
-    const filterBtns = document.querySelectorAll(".asc-desc-filter button");
-    // Filter listener
-    filterBtns.forEach(button => {
-        button.addEventListener("click", () => {
-            const category = button.dataset.category;
-            const direction = button.dataset.direction;
-            
-            const isActive = filters[category] === direction;
-    
-            // Reset semua kategori
-            for(const key of Object.keys(filters)){
-                filters[key] = null;
-            }
-    
-            if(!isActive){
-                filters[category] = direction;
-            }
-    
-            submitFilter();
-        });
-    });
-}
-
 /**
- * Create a filter form and submit id (this is including, keyword, and sorting category name, total likes, total used)
+ * Create a keyword form and submit id
  */
-function submitFilter() {
+function submitKeyword() {
     const form = document.createElement("form");
     form.method = "get";
     form.action = "/admin/tag";
@@ -173,13 +142,6 @@ function submitFilter() {
 
     if(keyword && keyword.value){
         addHiddenInput(form, "keyword", keyword.value);
-    }
-
-    // Untuk sorting
-    for(const [category, direction] of Object.entries(filters)){
-        if(direction !== null){
-            addHiddenInput(form, category, direction);
-        }
     }
 
     // connect form ke body agar tidak jadi homeless form

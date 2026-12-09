@@ -19,6 +19,8 @@ public class TagService {
     @Autowired 
     private TagRepository tagRepository;
 
+    private final int PAGE_SIZE = 8;
+
     /**
      * Get tag with some filters
      * @param keyword
@@ -27,8 +29,9 @@ public class TagService {
      * @param totalUsed
      * @return list of tag
      */
-    public List<Tag> getTags(String keyword, String name, String totalLikes, String totalUsed){
-        return this.tagRepository.findAll(keyword, name, totalLikes, totalUsed);
+    public List<Tag> getTags(String keyword, String name, String totalLikes, String totalUsed, int currentPage){
+        int offset = (currentPage - 1) * PAGE_SIZE;
+        return this.tagRepository.findAll(keyword, name, totalLikes, totalUsed, offset, PAGE_SIZE);
     }
 
     /**
@@ -36,18 +39,40 @@ public class TagService {
      * @return list of tags
      */
     public List<Tag> getTop5MostLikedTags(){
-        List<Tag> tags = this.tagRepository.findAll(null, null, "desc", null).subList(0, 5);
+        List<Tag> tags = this.tagRepository.findAll(
+            null, 
+            null, 
+            "desc", 
+            null, 
+            0, 
+            5
+        );
         return tags;
     }
-
 
     /**
      * Get top 5 most used tags
      * @return
      */
     public List<Tag> getTop5MostUsedTags(){
-        List<Tag> tags = this.tagRepository.findAll(null, null, null, "desc").subList(0, 5);
+        List<Tag> tags = this.tagRepository.findAll(
+            null, 
+            null, 
+            null, 
+            "desc", 
+            0, 
+            5
+        );
         return tags;
+    }
+
+    /**
+     * Get the total page that would be produced
+     * @return num of pages
+     */
+    public int getTotalPages(){
+        int totalTag = tagRepository.countAll();
+        return (int) Math.ceil(totalTag * 1.0 / PAGE_SIZE);
     }
 
     /**
