@@ -5,6 +5,7 @@ import com.kelompok7.inskawe.models.KomentarDTO;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
+import org.springframework.dao.EmptyResultDataAccessException;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Repository;
 
@@ -18,7 +19,7 @@ public class GaleriRepository {
     }
 
     public List<String> findAllTagNames() {
-        String sql = "SELECT nama_tag FROM tag ORDER BY nama_tag ASC";
+        String sql = "SELECT name_tag FROM tag ORDER BY name_tag ASC";
         return jdbcTemplate.queryForList(sql, String.class);
     }
 
@@ -68,19 +69,42 @@ public class GaleriRepository {
         return sortGambar(hasil, sort);
     }
 
-    // Ambil semua gambar (tanpa filter)
+    // Potong daftar gambar sesuai halaman yang dibuka (Paginasi)
+    public List<GambarDTO> getPaginatedGambar(List<GambarDTO> daftarGambar, int page, int pageSize) {
+        if (daftarGambar == null || daftarGambar.isEmpty()) {
+            return new ArrayList<>();
+        }
+        int safePage = Math.max(page, 1);
+        int startIndex = (safePage - 1) * pageSize;
+        if (startIndex >= daftarGambar.size()) {
+            startIndex = 0;
+        }
+        int endIndex = Math.min(startIndex + pageSize, daftarGambar.size());
+        return daftarGambar.subList(startIndex, endIndex);
+    }
+
+    // Ambil semua gambar (disesuaikan dengan skema initTabel.sql: image JOIN account)
     public List<GambarDTO> findAllGambar() {
-        String sql = "SELECT id_img, username, deskripsi FROM image";
+        String sql = """
+                SELECT i.id_img, a.username, i.description
+                FROM image i
+                JOIN account a ON i.id_user = a.id
+                """;
         return jdbcTemplate.query(sql,
-                (rs, rowNum) -> mapToDto(rs.getLong("id_img"), rs.getString("username"), rs.getString("deskripsi")));
+                (rs, rowNum) -> mapToDto(rs.getLong("id_img"), rs.getString("username"), rs.getString("description")));
     }
 
     // Filter berdasarkan DESKRIPSI
     public List<GambarDTO> findByKeyword(String keyword) {
-        String sql = "SELECT id_img, username, deskripsi FROM image WHERE LOWER(deskripsi) LIKE ?";
+        String sql = """
+                SELECT i.id_img, a.username, i.description
+                FROM image i
+                JOIN account a ON i.id_user = a.id
+                WHERE LOWER(i.description) LIKE ?
+                """;
         String pattern = "%" + keyword.toLowerCase() + "%";
         return jdbcTemplate.query(sql,
-                (rs, rowNum) -> mapToDto(rs.getLong("id_img"), rs.getString("username"), rs.getString("deskripsi")),
+                (rs, rowNum) -> mapToDto(rs.getLong("id_img"), rs.getString("username"), rs.getString("description")),
                 pattern);
     }
 
@@ -89,21 +113,22 @@ public class GaleriRepository {
         List<String> lowerTags = tags.stream().map(String::toLowerCase).distinct().toList();
         String placeholders = String.join(",", lowerTags.stream().map(t -> "?").toList());
         String sql = """
-                SELECT i.id_img, i.username, i.deskripsi
+                SELECT i.id_img, a.username, i.description
                 FROM image i
+                JOIN account a ON i.id_user = a.id
                 JOIN image_tag it ON i.id_img = it.id_img
                 JOIN tag t ON it.id_tag = t.id_tag
-                WHERE LOWER(t.nama_tag) IN (""" + placeholders + """
+                WHERE LOWER(t.name_tag) IN (""" + placeholders + """
                     )
-                    GROUP BY i.id_img, i.username, i.deskripsi
-                    HAVING COUNT(DISTINCT LOWER(t.nama_tag)) = ?
+                    GROUP BY i.id_img, a.username, i.description
+                    HAVING COUNT(DISTINCT LOWER(t.name_tag)) = ?
                 """;
 
         List<Object> params = new ArrayList<>(lowerTags);
         params.add(lowerTags.size());
 
         return jdbcTemplate.query(sql,
-                (rs, rowNum) -> mapToDto(rs.getLong("id_img"), rs.getString("username"), rs.getString("deskripsi")),
+                (rs, rowNum) -> mapToDto(rs.getLong("id_img"), rs.getString("username"), rs.getString("description")),
                 params.toArray());
     }
 
@@ -112,15 +137,16 @@ public class GaleriRepository {
         List<String> lowerTags = tags.stream().map(String::toLowerCase).distinct().toList();
         String placeholders = String.join(",", lowerTags.stream().map(t -> "?").toList());
         String sql = """
-                SELECT i.id_img, i.username, i.deskripsi
+                SELECT i.id_img, a.username, i.description
                 FROM image i
+                JOIN account a ON i.id_user = a.id
                 JOIN image_tag it ON i.id_img = it.id_img
                 JOIN tag t ON it.id_tag = t.id_tag
-                WHERE LOWER(i.deskripsi) LIKE ?
-                  AND LOWER(t.nama_tag) IN (""" + placeholders + """
+                WHERE LOWER(i.description) LIKE ?
+                  AND LOWER(t.name_tag) IN (""" + placeholders + """
                     )
-                    GROUP BY i.id_img, i.username, i.deskripsi
-                    HAVING COUNT(DISTINCT LOWER(t.nama_tag)) = ?
+                    GROUP BY i.id_img, a.username, i.description
+                    HAVING COUNT(DISTINCT LOWER(t.name_tag)) = ?
                 """;
 
         List<Object> params = new ArrayList<>();
@@ -129,7 +155,7 @@ public class GaleriRepository {
         params.add(lowerTags.size());
 
         return jdbcTemplate.query(sql,
-                (rs, rowNum) -> mapToDto(rs.getLong("id_img"), rs.getString("username"), rs.getString("deskripsi")),
+                (rs, rowNum) -> mapToDto(rs.getLong("id_img"), rs.getString("username"), rs.getString("description")),
                 params.toArray());
     }
 
@@ -140,13 +166,11 @@ public class GaleriRepository {
         } else if ("komentar-terbanyak".equals(sort)) {
             list.sort(Comparator.comparingInt((GambarDTO g) -> g.getDaftarKomentar().size()).reversed());
         } else {
-            // Default: terbaru
             list.sort(Comparator.comparing(GambarDTO::getIdImg).reversed());
         }
         return list;
     }
 
-    // Helper mapping agar tidak berulang
     private GambarDTO mapToDto(Long idImg, String username, String deskripsi) {
         GambarDTO dto = new GambarDTO();
         dto.setIdImg(idImg);
@@ -158,50 +182,57 @@ public class GaleriRepository {
     }
 
     public GambarDTO findGambarById(Long idImg) {
-        String sql = "SELECT id_img, username, deskripsi FROM image WHERE id_img = ?";
+        String sql = """
+                SELECT i.id_img, a.username, i.description
+                FROM image i
+                JOIN account a ON i.id_user = a.id
+                WHERE i.id_img = ?
+                """;
         List<GambarDTO> hasil = jdbcTemplate.query(sql,
-                (rs, rowNum) -> mapToDto(rs.getLong("id_img"), rs.getString("username"), rs.getString("deskripsi")),
+                (rs, rowNum) -> mapToDto(rs.getLong("id_img"), rs.getString("username"), rs.getString("description")),
                 idImg);
         return hasil.isEmpty() ? null : hasil.get(0);
     }
 
-    // Ambil daftar nama_tag milik satu gambar
+    // Ambil daftar name_tag milik satu gambar
     public List<String> findTagsByImageId(Long idImg) {
         String sql = """
-                    SELECT t.nama_tag
+                    SELECT t.name_tag
                     FROM tag t
                     JOIN image_tag it ON t.id_tag = it.id_tag
                     WHERE it.id_img = ?
-                    ORDER BY t.nama_tag ASC
+                    ORDER BY t.name_tag ASC
                 """;
         return jdbcTemplate.queryForList(sql, String.class, idImg);
     }
 
-    // Ambil semua komentar milik satu gambar
     public List<KomentarDTO> findCommentsByImageId(Long idImg) {
         String sql = """
-                    SELECT id_comment, id_img, username, isi_comment, created_at
-                    FROM comment
-                    WHERE id_img = ?
-                    ORDER BY created_at ASC
+                    SELECT c.id_comment, c.id_img, a.username, c.content, c.created_at
+                    FROM comment c
+                    JOIN account a ON c.id_user = a.id
+                    WHERE c.id_img = ?
+                    ORDER BY c.created_at ASC
                 """;
         return jdbcTemplate.query(sql, (rs, rowNum) -> new KomentarDTO(
                 rs.getLong("id_comment"),
                 rs.getLong("id_img"),
                 rs.getString("username"),
-                rs.getString("isi_comment"),
+                rs.getString("content"),
                 rs.getTimestamp("created_at").toLocalDateTime()), idImg);
     }
 
-    // Simpan komentar baru ke tabel comment
-    public void insertComment(Long idImg, String username, String isiComment) {
-        String sql = "INSERT INTO comment (id_img, username, isi_comment) VALUES (?, ?, ?)";
-        jdbcTemplate.update(sql, idImg, username, isiComment.trim());
+    public void insertComment(Long idImg, Long idUser, String content) {
+        String sql = "INSERT INTO comment (id_img, id_user, content) VALUES (?, ?, ?)";
+        jdbcTemplate.update(sql, idImg, idUser, content.trim());
     }
 
-    // 4. Ambil raw bytes gambar (BYTEA) untuk ditampilkan di <img>
     public byte[] findImageBytesById(Long idImg) {
-        String sql = "SELECT image FROM image WHERE id_img = ?";
-        return jdbcTemplate.queryForObject(sql, byte[].class, idImg);
+        try {
+            String sql = "SELECT image FROM image WHERE id_img = ?";
+            return jdbcTemplate.queryForObject(sql, byte[].class, idImg);
+        } catch (EmptyResultDataAccessException e) {
+            return null;
+        }
     }
 }
