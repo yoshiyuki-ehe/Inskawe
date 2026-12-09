@@ -5,6 +5,8 @@ import com.kelompok7.inskawe.repositories.GaleriRepository;
 import jakarta.servlet.http.HttpSession;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Controller;
@@ -13,6 +15,7 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.bind.annotation.ResponseBody;
 
 @Controller
 public class HomepageController {
@@ -98,6 +101,32 @@ public class HomepageController {
             galeriRepository.insertComment(id, userId, isiComment);
         }
         return "redirect:/";
+    }
+
+    @PostMapping("/api/gambar/{id}/komentar")
+    @ResponseBody
+    public ResponseEntity<Map<String, Object>> tambahKomentarAjax(
+            @PathVariable Long id,
+            @RequestParam String isiComment,
+            HttpSession session) {
+
+        Long userId = (Long) session.getAttribute("userId");
+        String username = (String) session.getAttribute("username");
+        if (userId == null || username == null) {
+            return ResponseEntity.status(HttpStatus.UNAUTHORIZED)
+                    .body(Map.of("error", "Harus login untuk mengirim komentar."));
+        }
+
+        String trimmed = isiComment != null ? isiComment.trim() : "";
+        if (trimmed.isEmpty()) {
+            return ResponseEntity.badRequest()
+                    .body(Map.of("error", "Komentar tidak boleh kosong."));
+        }
+
+        galeriRepository.insertComment(id, userId, trimmed);
+        return ResponseEntity.ok(Map.of(
+                "username", username,
+                "isiComment", trimmed));
     }
 
     @GetMapping("/eksplorasi")

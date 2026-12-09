@@ -4,6 +4,7 @@
 <head>
   <title>Inskawe — Galeri Komunitas</title>
   <link rel="stylesheet" th:href="@{/homepage.css}">
+  <script th:src="@{/homepage.js}" defer></script>
 </head>
 
 <body>
@@ -120,7 +121,9 @@
                 </div>
 
                 <form th:if="${username != null}" class="formulir-komentar"
-                  th:action="@{/gambar/{id}/komentar(id=${gambar.idImg})}" method="post">
+                  th:action="@{/gambar/{id}/komentar(id=${gambar.idImg})}"
+                  th:attr="data-api-url=@{/api/gambar/{id}/komentar(id=${gambar.idImg})}"
+                  method="post">
                   <input type="text" name="isiComment" class="input-komentar" placeholder="Tulis komentar..."
                     maxlength="255" required>
                   <button type="submit" class="tombol-kirim-komentar">Kirim</button>

@@ -1,4 +1,3 @@
-// 1. SLIDESHOW LANDING PAGE GUEST
 const slides = document.querySelectorAll('.slide-item');
 const dots = document.querySelectorAll('.dot-btn');
 const prevSlideBtn = document.getElementById('prevSlideBtn');
