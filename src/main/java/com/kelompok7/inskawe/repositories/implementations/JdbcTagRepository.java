@@ -12,6 +12,11 @@ import org.springframework.stereotype.Repository;
 import com.kelompok7.inskawe.models.Tag;
 import com.kelompok7.inskawe.repositories.TagRepository;
 
+/**
+ * @author @esevel18
+ * JdbcTagRepository
+ */
+
 @Repository 
 public class JdbcTagRepository implements TagRepository{
 

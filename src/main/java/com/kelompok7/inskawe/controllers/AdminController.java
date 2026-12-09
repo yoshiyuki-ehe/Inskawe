@@ -1,8 +1,3 @@
-/**
- * @author @esevel18
- * AdminController
- */
-
 package com.kelompok7.inskawe.controllers;
 
 import java.util.List;
@@ -15,6 +10,12 @@ import org.springframework.web.bind.annotation.RequestMapping;
 
 import com.kelompok7.inskawe.models.Tag;
 import com.kelompok7.inskawe.services.TagService;
+
+/**
+ * @author @esevel18
+ * AdminController
+ */
+
 
 @Controller
 @RequestMapping("/admin")

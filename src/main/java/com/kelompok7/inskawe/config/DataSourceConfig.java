@@ -7,6 +7,10 @@ import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.jdbc.datasource.DriverManagerDataSource;
 
+/**
+ * @author @esevel18
+ * DataSourceConfig
+ */
 @Configuration 
 public class DataSourceConfig {
     

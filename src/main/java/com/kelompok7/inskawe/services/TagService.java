@@ -9,6 +9,11 @@ import org.springframework.stereotype.Service;
 import com.kelompok7.inskawe.models.Tag;
 import com.kelompok7.inskawe.repositories.TagRepository;
 
+/**
+ * @author @esevel18
+ * TagService
+ */
+
 @Service 
 public class TagService {
     @Autowired 

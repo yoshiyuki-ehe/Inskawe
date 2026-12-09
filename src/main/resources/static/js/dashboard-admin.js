@@ -81,7 +81,8 @@ function showPieChart(label, values, canvas, total, container, colors) {
     });
 
     const legendItems = container.querySelectorAll(`.legend-item`);
-    createLegend(legendItems, values, total);
+    console.log("\n=============\n", legendItems);
+    createLegend(legendItems, values, total, colors);
 }
 
 /**
@@ -89,19 +90,21 @@ function showPieChart(label, values, canvas, total, container, colors) {
  * @param {Array<HTMLElement>} legendItems 
  * @param {Array<Number>} values 
  * @param {Number} total 
+ * @param {Array<String} colors
  */
-function createLegend(legendItems, values, total){
-    fillLegendColor(legendItems);
+function createLegend(legendItems, values, total, colors){
+    fillLegendColor(legendItems, colors);
     appendLegendPercentage(legendItems, values, total);
 }
 
 /**
  * 
  * @param {Array<HTMLElement>} legendItems 
+ * @param {Array<String>} colors
  */
-function fillLegendColor(legendItems){
+function fillLegendColor(legendItems, colors){
     legendItems.forEach((item, index) => {
-        item.querySelector(".legend-color").style.backgroundColor = colors1[index];
+        item.querySelector(".legend-color").style.backgroundColor = colors[index];
     });
 }
 

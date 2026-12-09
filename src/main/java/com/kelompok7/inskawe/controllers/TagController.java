@@ -14,6 +14,10 @@ import com.kelompok7.inskawe.services.TagService;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 
+/**
+ * @author @esevel18
+ * TagController
+ */
 @Controller
 @RequestMapping("/admin/tag")                                                                              
 public class TagController {
