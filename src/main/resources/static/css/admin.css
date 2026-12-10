@@ -26,17 +26,6 @@ a{
     text-decoration: none;
 }
 
-input{
-    color: var(--primary-dark);
-}
-
-input[type="button"], input[type="submit"], button{
-    background-color: var(--button);
-    color: var(--primary-white);
-    font-weight: bold;
-    cursor: pointer;
-}
-
 .sidebar{
     width: var(--sidebar-width);
     height: 100vh;
@@ -102,88 +91,4 @@ main{
     margin-left: var(--sidebar-width);
     padding: 1rem;
     height: 100vh;
-}
-
-.modal{
-    position: fixed;
-    inset: 0;
-
-    display: flex;
-    justify-content: center;
-    align-items: center;
-
-    z-index: 1;
-    form{
-        background-color: var(--secondary-dark);
-        border-radius: 10px;
-        width: min(90%, 400px);
-        display: inline-flex;
-        flex-direction: column;
-
-        justify-content: center;
-        align-items: center;
-        
-        row-gap: 2rem;
-        padding: 1rem;
-
-        position: relative;
-
-        #modal-title{
-            display: inline-block;
-            text-align: center;
-            margin: 0;
-        }
-
-        #modal-close{
-            position: absolute;
-            top: .5rem;
-            right: .5rem;
-            cursor: pointer;
-
-            display: flex;
-            justify-content: center;
-            align-content: center;
-            
-            border-radius: 50%;
-            width: 1.5rem;
-            height: 1.5rem; 
-
-            background-color: #3c3c3c7e;
-        }
-
-        .row{
-            display: flex;
-            width: 100%;
-            justify-content: space-around;
-
-            align-items: center;
-
-            .input-text{
-                width: 60%;
-                color: var(--primary-white);
-                background-color: #161a21;
-                border: transparent;
-                border-radius: 10px;
-                height: 2rem;
-
-                padding-left: 1rem;
-            }
-        }
-
-        .submit-form{
-            border: transparent;
-            border-radius: 10px;
-            height: 2rem;
-            width: min(70%, 100px);
-        }
-    }
-
-    &.hidden{
-        display: none;
-    }
-}
-
-.asc-desc-filter button.active {
-    background-color: #353d74;
-    color: white;
 }

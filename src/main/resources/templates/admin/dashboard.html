@@ -42,7 +42,7 @@
             <div id="most-used">
                 <canvas id="used-pie-chart" class="animate-pie-chart" width="400" height="400"></canvas>
                 <div class="pie-chart-legend">
-                    <div th:each="tag, iter : ${top5MostLikedTags}" class="legend-item">
+                    <div th:each="tag, iter : ${top5MostUsedTags}" class="legend-item">
                         <div class="legend-color">Default</div>
 
                         <span th:text="${tag.nameTag}"></span>

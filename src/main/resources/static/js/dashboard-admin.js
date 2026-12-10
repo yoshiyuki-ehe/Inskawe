@@ -1,5 +1,4 @@
-// Referensi 1 : https://www.youtube.com/watch?v=jqjzM85pcYM
-// Referensi 2 : https://github.com/jamesalvarez/draggable-piechart/blob/master/example.js
+// Referensi : https://www.youtube.com/watch?v=jqjzM85pcYM
 
 /**
  * @author @esevel18

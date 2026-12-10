@@ -1,13 +1,16 @@
 <!-- @author @esevel18 -->
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Tags Management</title>
-    <link rel="stylesheet" th:href="@{/css/admin.css}">
+    <link rel="stylesheet" th:href="@{/css/tag.css}">
+    <link rel="stylesheet" th:href="@{/css/tag-modal.css}">
     <script th:src="@{/js/tag.js}" defer></script>
 </head>
+
 <body>
     <div id="tag-dashboard">
         <div th:replace="~{fragments/admin-sidebar :: sidebar}"></div>
@@ -18,109 +21,121 @@
                     <span>Manage your tags here</span>
                 </div>
 
-                <input id="search-bar" name="keyword" th:value="${keyword}" type="search" placeholder="Search...">
-
-                <input class="create-button open-modal" name="Create Tag" type="button" value="+ Add tag"> 
-            </header>
-            <table>
-                <thead>
-                    <tr>
-                        <th>
-                            Name
-                            <div class="asc-desc-filter">
-                                <a 
-                                    th:href=" @{ /admin/tag(page=${currentPage}, name='asc') } "    
-                                    class="filter-button" 
-                                    th:classappend=" ${name == 'asc'} ? 'active-filter' : '' "
-                                >
-                                    &#8593;
-                                </a>
-                                <a 
-                                    th:href=" @{ /admin/tag(page=${currentPage}, name='desc') } "    
-                                    class="filter-button" 
-                                    th:classappend=" ${name == 'desc'} ? 'active-filter' : '' "
-                                >
-                                    &#8595;
-                                </a>
-                            </div>
-                        </th>
-                        <th>
-                            Total Used
-                            <div class="asc-desc-filter">
-                                <a 
-                                    th:href=" @{ /admin/tag(page=${currentPage}, totalUsed='asc') } "
-                                    class="filter-button"
-                                    th:classappend=" ${name == 'asc'} ? 'active-filter' : '' "
-                                >
-                                    &#8593;
-                                </a>
-
-                                <a 
-                                    th:href=" @{ /admin/tag(page=${currentPage}, totalUsed='desc') } "
-                                    class="filter-button"
-                                    th:classappend=" ${name == 'desc'} ? 'active-filter' : '' "
-                                >
-                                    &#8595;
-                                </a>
-                            </div>
-                        </th>
-                        <th>
-                            Total Likes
-                            <div class="asc-desc-filter">
-                                <a 
-                                    th:href=" @{ /admin/tag(page=${currentPage}, totalLikes='asc') } "
-                                    class="filter-button"
-                                    th:classappend=" ${name == 'asc'} ? 'active-filter' : '' "
-                                >
-                                    &#8593;
-                                </a>
-
-                                <a 
-                                    th:href=" @{ /admin/tag(page=${currentPage}, totalLikes='desc') } "
-                                    class="filter-button"
-                                    th:classappend=" ${name == 'desc'} ? 'active-filter' : '' "
-                                >
-                                    &#8595;
-                                </a>
-                            </div>
-                        </th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <tr th:each="tag : ${tags}" th:data-tag-id="${tag.id}" class="content">
-                        <td th:text="${tag.nameTag}"></td>
-                        <td th:text="${tag.totalUsed}"></td>
-                        <td th:text="${tag.totalLikes}"></td>
-                        <td>
-                            <button type="button" class="delete-button">Delete</button>
-                        </td>
-                        <td>
-                            <button type="button" class="update-button open-modal">Update</button>
-                        </td>
-                    </tr>
-                </tbody>
-            </table>
-
-            <div class="pagination">
-                <!-- Show previous only when u are on the 2,3,4,5 .... -->
-                <a th:if="${currentPage > 1}" th:href="@{/admin/tag(page=${currentPage-1})}">
-                    Previous
-                </a>
-
-                <div th:each="i : ${#numbers.sequence(1, totalPages)}">
-                    <a th:href="@{/admin/tag(page=${i}, keyword=${keyword}, name=${name}, totalLikes=${totalLikes}, totalUsed=${totalUsed})}" 
-                    th:text="${i}" 
-                    th:classappend="${currentPage == i} ? 'active-page' : '' "
-                    ></a>
+                <div class="search flex">
+                    <input id="search-bar" name="keyword" th:value="${keyword}" type="search" placeholder="Search...">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" height="20px" width="20px" fill="#fff">
+                        <path d="M15.94,17l-4.98-4.98q-0.63,0.46-1.37,0.72T8,13q-2.08,0-3.54-1.46T3,8T4.46,4.46T8,3t3.54,1.46T13,8q0,0.84-0.26,1.59t-0.72,1.37L17,15.94L15.94,17ZM8,11.5q1.46,0 2.48-1.02T11.5,8T10.48,5.52T8,4.5T5.52,5.52T4.5,8t1.02,2.48T8,11.5Z"/>
+                    </svg>
                 </div>
 
-                <!-- When you hit the tail, the only way is go back -->
-                <a th:if="${currentPage < totalPages}" th:href="@{/admin/tag(page=${currentPage + 1})}">
-                    Next
-                </a>
+                <input class="create-button open-modal" name="Create Tag" type="button" value="+ Add tag">
+            </header>
+
+            <div class="content">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>
+                                <div class="flex">
+                                    Name
+                                    <div class="asc-desc-filter flex">
+                                        <a th:href=" @{ /admin/tag(page=${currentPage}, name='asc') } "
+                                            class="filter-button"
+                                            th:classappend=" ${name == 'asc'} ? 'active-filter' : '' ">
+                                            &#8593;
+                                        </a>
+                                        <a th:href=" @{ /admin/tag(page=${currentPage}, name='desc') } "
+                                            class="filter-button"
+                                            th:classappend=" ${name == 'desc'} ? 'active-filter' : '' ">
+                                            &#8595;
+                                        </a>
+                                    </div>
+                                </div>
+                            </th>
+                            <th>
+                                <div class="flex">
+                                    Total Used
+                                    <div class="asc-desc-filter flex">
+                                        <a th:href=" @{ /admin/tag(page=${currentPage}, totalUsed='asc') } "
+                                            class="filter-button"
+                                            th:classappend=" ${totalUsed == 'asc'} ? 'active-filter' : '' ">
+                                            &#8593;
+                                        </a>
+
+                                        <a th:href=" @{ /admin/tag(page=${currentPage}, totalUsed='desc') } "
+                                            class="filter-button"
+                                            th:classappend=" ${totalUsed == 'desc'} ? 'active-filter' : '' ">
+                                            &#8595;
+                                        </a>
+                                    </div>
+                                </div>
+                            </th>
+                            <th>
+                                <div class="flex">
+                                    Total Likes
+                                    <div class="asc-desc-filter flex">
+                                        <a th:href=" @{ /admin/tag(page=${currentPage}, totalLikes='asc') } "
+                                            class="filter-button"
+                                            th:classappend=" ${totalLikes == 'asc'} ? 'active-filter' : '' ">
+                                            &#8593;
+                                        </a>
+
+                                        <a th:href=" @{ /admin/tag(page=${currentPage}, totalLikes='desc') } "
+                                            class="filter-button"
+                                            th:classappend=" ${totalLikes == 'desc'} ? 'active-filter' : '' ">
+                                            &#8595;
+                                        </a>
+                                    </div>
+                                </div>
+                            </th>
+                            <th>
+                                Action
+                            </th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr th:each="tag : ${tags}" th:data-tag-id="${tag.id}">
+                            <td th:text="${tag.nameTag}"></td>
+                            <td th:text="${tag.totalUsed}"></td>
+                            <td th:text="${tag.totalLikes}"></td>
+                            <td class="flex">
+                                <button type="button" class="action-button delete-button">
+                                    <!-- https://fonts.google.com/icons?icon.query=delete&icon.size=24&icon.color=%238B1A10&selected=Material+Symbols+Outlined:delete:FILL@0;wght@400;GRAD@0;opsz@24&icon.platform=web -->
+                                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0.5 0.5 19 19" height="20px" width="20px" fill="#8B1A10">
+                                        <path d="M6.5,17q-0.62,0-1.06-0.44T5,15.5V5.5H4V4H8V3h4V4h4V5.5H15v9.99q0,0.63-0.44,1.07T13.5,17h-7Zm7-11.5h-7v10h7V5.5ZM8,14H9.5V7H8v7Zm2.5,0H12V7H10.5v7Zm-4-8.5v10V5.5Z"/>
+                                    </svg>
+                                </button>
+                                <button type="button" class="action-button update-button open-modal">
+                                    <!-- https://fonts.google.com/icons?icon.query=edit&icon.size=20&icon.color=%233772fb&icon.platform=web&selected=Material+Symbols+Outlined:edit:FILL@0;wght@400;GRAD@0;opsz@20 -->
+                                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" height="20px" width="20px" fill="#3772fb">
+                                        <path d="M4.5,15.5H5.56l7.81-7.81L12.31,6.63L4.5,14.44V15.5ZM3,17V13.81L13.38,3.44q0.23-0.23 0.5-0.33T14.43,3T15,3.1t0.5,0.33L16.56,4.5Q16.79,4.73 16.9,5T17,5.55q0,0.3-0.1,0.57t-0.33,0.5L6.19,17H3ZM15.5,5.56L14.44,4.5L15.5,5.56Zm-2.67,1.6L12.31,6.63l1.06,1.06L12.83,7.17Z"/>
+                                    </svg>
+                                </button>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <div class="pagination flex">
+                    <!-- Show previous only when u are on the 2,3,4,5 .... -->
+                    <a th:if="${currentPage > 1}" th:href="@{/admin/tag(page=${currentPage-1})}" class="pagination-button">
+                        Prev
+                    </a>
+
+                    <div th:each="i : ${#numbers.sequence(1, totalPages)}" class="page-number-container">
+                        <a th:href="@{/admin/tag(page=${i}, keyword=${keyword}, name=${name}, totalLikes=${totalLikes}, totalUsed=${totalUsed})}"
+                            th:text="${i}" th:classappend="${currentPage == i} ? 'active-page' : '' "></a>
+                    </div>
+
+                    <!-- When you hit the tail, the only way is go back -->
+                    <a th:if="${currentPage < totalPages}" th:href="@{/admin/tag(page=${currentPage + 1})}" class="pagination-button">
+                        Next
+                    </a>
+                </div>
             </div>
         </main>
     </div>
     <div th:replace="~{fragments/tag-modal :: modal}"></div>
 </body>
+
 </html>
