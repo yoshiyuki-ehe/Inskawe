@@ -1,17 +1,16 @@
 <!-- Author: @esevel18 -->
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
     <title>Dashboard Admin</title>
-
     <link rel="stylesheet" th:href="@{/css/admin-dashboard.css}">
 
-    <script th:inline="javascript">        
-        const mostLiked = /*[[${top5MostLikedTags}]]*/ [];
-        const mostUsed = /*[[${top5MostUsedTags}]]*/ [];
+    <script th:inline="javascript">
+        const mostLiked = /*[[${top5MostLikedTags}]]*/[];
+        const mostUsed = /*[[${top5MostUsedTags}]]*/[];
 
         const mostLikedLabels = mostLiked.map(data => data.nameTag);
         const mostLikedValues = mostLiked.map(data => data.totalLikes);
@@ -22,35 +21,51 @@
 
     <script th:src="@{/js/dashboard-admin.js}" defer></script>
 </head>
+
 <body>
-    <div th:replace="~{fragments/admin-sidebar :: sidebar}"></div>
+    <div id="tag-dasboard">
+        <div th:replace="~{fragments/admin-sidebar :: sidebar}"></div>
+        
+        <main>
+            <header>
+                <h1>Dashboard</h1>
+                <span>Here is your top 5 tags</span>
+            </header>
 
-    <main>
-        <div class="pie-chart-container">
-            <div id="most-liked">
-                <canvas id="likes-pie-chart" class="animate-pie-chart" width="400" height="400"></canvas>
-                <div class="pie-chart-legend">
-                    <div th:each="tag, iter : ${top5MostLikedTags}" class="legend-item">
-                        <div class="legend-color">Default</div>
+            <div class="pie-chart-container">
+                <div id="most-liked" class="pie-chart-card">
+                    <h1>Top 5 Most Liked Tags</h1>
+                    <canvas id="likes-pie-chart" class="animate-pie-chart" width="400" height="400"></canvas>
+                    <div class="pie-chart-legend flex">
+                        <div th:each="tag, iter : ${top5MostLikedTags}" class="legend-item flex">
+                            <div class="legend-color"></div>
 
-                        <span th:text="${tag.nameTag}"></span>
-                        <span class="percentage"></span>
+                            <div class="legend-values">
+                                <span th:text="${tag.nameTag}"></span>
+                                <span class="percentage"></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="most-used" class="pie-chart-card">
+                    <h1>Top 5 Most Used Tags</h1>
+                    <canvas id="used-pie-chart" class="animate-pie-chart" width="400" height="400"></canvas>
+                    <div class="pie-chart-legend flex">
+                        <div th:each="tag, iter : ${top5MostUsedTags}" class="legend-item flex">
+                            <div class="legend-color"></div>
+
+                            <div class="legend-values">
+                                <span th:text="${tag.nameTag}"></span>
+                                <span class="percentage"></span>
+                            </div>
+                        </div>
                     </div>
                 </div>
             </div>
 
-            <div id="most-used">
-                <canvas id="used-pie-chart" class="animate-pie-chart" width="400" height="400"></canvas>
-                <div class="pie-chart-legend">
-                    <div th:each="tag, iter : ${top5MostUsedTags}" class="legend-item">
-                        <div class="legend-color">Default</div>
-
-                        <span th:text="${tag.nameTag}"></span>
-                        <span class="percentage"></span>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </main>
+        </main>
+    </div>
 </body>
+
 </html>

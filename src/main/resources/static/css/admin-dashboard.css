@@ -3,7 +3,7 @@
     --primary-dark: #050608;
     --secondary-dark: #111317;
     --primary-white: #fff;
-    --gray-text: #626262;
+    --gray: #626262;
     --button: #2563EB;
     --sidebar-width: 20%;
 }
@@ -31,10 +31,11 @@ input{
 }
 
 input[type="button"], input[type="submit"], button{
-    background-color: var(--button);
-    color: var(--primary-white);
-    font-weight: bold;
     cursor: pointer;
+}
+
+.flex{
+    display: flex;
 }
 
 .sidebar{
@@ -87,23 +88,62 @@ input[type="button"], input[type="submit"], button{
     }
 }
 
-header{
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-
-    & > h1{
-        display: inline-block;
-        font-size: 3rem;
-    }
-}
-
 main{
     margin-left: var(--sidebar-width);
     padding: 1rem;
     height: 100vh;
 }
 
-.legend-color{
-    min-width: 100%;
+header{
+    text-align: left;
+
+    h1{
+        font-size: 2rem;
+    }
+
+    span{
+        color: var(--gray);
+    }
+}
+
+.pie-chart-container{
+    margin: 1.5rem 0;
+    padding-bottom: 1.5rem;
+    display: flex;
+    justify-content: space-around;
+
+    .pie-chart-card{
+        padding: 1rem;
+        background-color: var(--secondary-dark);
+        border-radius: 8px;
+
+        h1{
+            text-align: center;
+        }
+
+        canvas{
+            margin: 1.5rem 0;
+        }
+
+        .pie-chart-legend{
+            row-gap: .5rem;
+            flex-direction: column;
+
+            .legend-item{
+                align-items: center;
+
+                .legend-color{
+                    display: inline-block;
+                    width: 18px;
+                    height: 18px;
+                    border-radius: 50%;
+                }
+
+                .legend-values{
+                    margin-left: .5rem;
+                    font-weight: semi-bold;
+                }
+            }
+        }
+    }
 }
