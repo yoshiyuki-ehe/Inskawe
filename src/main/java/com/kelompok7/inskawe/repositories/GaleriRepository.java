@@ -74,11 +74,7 @@ public class GaleriRepository {
         if (daftarGambar == null || daftarGambar.isEmpty()) {
             return new ArrayList<>();
         }
-        int safePage = Math.max(page, 1);
-        int startIndex = (safePage - 1) * pageSize;
-        if (startIndex >= daftarGambar.size()) {
-            startIndex = 0;
-        }
+        int startIndex = (page - 1) * pageSize;
         int endIndex = Math.min(startIndex + pageSize, daftarGambar.size());
         return daftarGambar.subList(startIndex, endIndex);
     }

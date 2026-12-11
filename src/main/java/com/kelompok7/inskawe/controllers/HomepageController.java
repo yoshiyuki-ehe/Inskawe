@@ -83,24 +83,8 @@ public class HomepageController {
     }
 
     @PostMapping("/gambar/{id}/komentar")
-    public String tambahKomentar(
-            @PathVariable Long id,
-            @RequestParam String isiComment,
-            HttpSession session) {
-
-        Long userId = (Long) session.getAttribute("userId");
-        if (userId == null) {
-            return "redirect:/login?needLogin=true";
-        }
-        if (isiComment != null && !isiComment.trim().isEmpty()) {
-            galeriRepository.insertComment(id, userId, isiComment);
-        }
-        return "redirect:/";
-    }
-
-    @PostMapping("/api/gambar/{id}/komentar")
     @ResponseBody
-    public ResponseEntity<Map<String, Object>> tambahKomentarAjax(
+    public ResponseEntity<Map<String, Object>> tambahKomentar(
             @PathVariable Long id,
             @RequestParam String isiComment,
             HttpSession session) {
@@ -112,16 +96,16 @@ public class HomepageController {
                     .body(Map.of("error", "Harus login untuk mengirim komentar."));
         }
 
-        String trimmed = isiComment != null ? isiComment.trim() : "";
-        if (trimmed.isEmpty()) {
+        String komentarBersih = isiComment.trim();
+        if (komentarBersih.isEmpty()) {
             return ResponseEntity.badRequest()
                     .body(Map.of("error", "Komentar tidak boleh kosong."));
         }
 
-        galeriRepository.insertComment(id, userId, trimmed);
+        galeriRepository.insertComment(id, userId, komentarBersih);
         return ResponseEntity.ok(Map.of(
                 "username", username,
-                "isiComment", trimmed));
+                "isiComment", komentarBersih));
     }
 
     @GetMapping("/eksplorasi")
@@ -217,7 +201,7 @@ public class HomepageController {
 
         GambarDTO gambar = galeriRepository.findGambarByIdAndUserId(id, userId);
         if (gambar == null) {
-            redirectAttributes.addFlashAttribute("error", "Gambar tidak ditemukan atau bukan milik Anda.");
+            redirectAttributes.addFlashAttribute("error", "Gambar tidak ditemukan atau bukan milik kamu.");
             return "redirect:/gallery-saya";
         }
 
@@ -269,7 +253,7 @@ public class HomepageController {
 
         boolean berhasil = galeriRepository.updateImageByUser(id, userId, newBytes, deskripsiBersih, tags);
         if (!berhasil) {
-            redirectAttributes.addFlashAttribute("error", "Gambar tidak ditemukan atau bukan milik Anda.");
+            redirectAttributes.addFlashAttribute("error", "Gambar tidak ditemukan atau bukan milik kamu.");
             return "redirect:/gallery-saya";
         }
 
@@ -288,7 +272,7 @@ public class HomepageController {
         if (terhapus) {
             redirectAttributes.addFlashAttribute("success", "Gambar berhasil dihapus.");
         } else {
-            redirectAttributes.addFlashAttribute("error", "Gambar tidak ditemukan atau bukan milik Anda.");
+            redirectAttributes.addFlashAttribute("error", "Gambar tidak ditemukan atau bukan milik kamu.");
         }
         return "redirect:/gallery-saya";
     }

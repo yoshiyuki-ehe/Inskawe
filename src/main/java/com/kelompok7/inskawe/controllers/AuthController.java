@@ -23,7 +23,7 @@ public class AuthController {
     }
 
     @GetMapping("/login")
-    public String loginPage(HttpSession session) {
+    public String halamanLogin(HttpSession session) {
         if (session.getAttribute("username") != null) {
             return "redirect:/";
         }
@@ -31,37 +31,37 @@ public class AuthController {
     }
 
     @PostMapping("/login")
-    public String processLogin(
+    public String prosesLogin(
             @RequestParam(defaultValue = "") String username,
             @RequestParam(defaultValue = "") String password,
             HttpSession session,
             Model model) {
 
-        String cleanUsername = username.trim();
+        String usernameBersih = username.trim();
 
-        if (cleanUsername.isEmpty() || password.isEmpty()) {
+        if (usernameBersih.isEmpty() || password.isEmpty()) {
             model.addAttribute("serverError", "Username dan password wajib diisi.");
-            model.addAttribute("enteredUsername", cleanUsername);
+            model.addAttribute("enteredUsername", usernameBersih);
             return "login";
         }
 
-        Optional<Account> accountOpt = accountRepository.findByUsername(cleanUsername);
-        if (accountOpt.isEmpty() || !passwordEncoder.matches(password, accountOpt.get().getPassword())) {
+        Optional<Account> hasilAkun = accountRepository.findByUsername(usernameBersih);
+        if (hasilAkun.isEmpty() || !passwordEncoder.matches(password, hasilAkun.get().getPassword())) {
             model.addAttribute("serverError", "Username atau password tidak sesuai.");
-            model.addAttribute("enteredUsername", cleanUsername);
+            model.addAttribute("enteredUsername", usernameBersih);
             return "login";
         }
 
-        Account account = accountOpt.get();
-        session.setAttribute("userId", account.getId());
-        session.setAttribute("username", account.getUsername());
-        session.setAttribute("role", account.getRole());
+        Account akun = hasilAkun.get();
+        session.setAttribute("userId", akun.getId());
+        session.setAttribute("username", akun.getUsername());
+        session.setAttribute("role", akun.getRole());
 
         return "redirect:/";
     }
 
     @GetMapping("/register")
-    public String registerPage(HttpSession session) {
+    public String halamanRegister(HttpSession session) {
         if (session.getAttribute("username") != null) {
             return "redirect:/";
         }
@@ -69,7 +69,7 @@ public class AuthController {
     }
 
     @PostMapping("/register")
-    public String processRegister(
+    public String prosesRegister(
             @RequestParam(defaultValue = "") String fullName,
             @RequestParam(defaultValue = "") String username,
             @RequestParam(defaultValue = "") String email,
@@ -77,53 +77,53 @@ public class AuthController {
             @RequestParam(defaultValue = "") String confirmPassword,
             Model model) {
 
-        String cleanFullName = fullName.trim();
-        String cleanUsername = username.trim();
-        String cleanEmail = email.trim();
+        String namaLengkapBersih = fullName.trim();
+        String usernameBersih = username.trim();
+        String emailBersih = email.trim();
 
-        if (cleanFullName.isEmpty() || cleanUsername.isEmpty() || cleanEmail.isEmpty() || password.isEmpty()) {
-            return sendRegisterError(model, "Semua kolom wajib diisi.", cleanFullName, cleanUsername, cleanEmail);
+        if (namaLengkapBersih.isEmpty() || usernameBersih.isEmpty() || emailBersih.isEmpty() || password.isEmpty()) {
+            return tampilkanErrorRegister(model, "Semua kolom wajib diisi.", namaLengkapBersih, usernameBersih, emailBersih);
         }
 
-        if (cleanUsername.contains(" ") || cleanUsername.length() < 3 || cleanUsername.length() > 50) {
-            return sendRegisterError(model, "Username harus 3-50 karakter dan tanpa spasi.", cleanFullName, cleanUsername, cleanEmail);
+        if (usernameBersih.contains(" ") || usernameBersih.length() < 3 || usernameBersih.length() > 50) {
+            return tampilkanErrorRegister(model, "Username harus 3-50 karakter dan tanpa spasi.", namaLengkapBersih, usernameBersih, emailBersih);
         }
 
-        if (!cleanEmail.contains("@") || !cleanEmail.contains(".")) {
-            return sendRegisterError(model, "Format email tidak valid.", cleanFullName, cleanUsername, cleanEmail);
+        if (!emailBersih.contains("@") || !emailBersih.contains(".")) {
+            return tampilkanErrorRegister(model, "Format email tidak valid.", namaLengkapBersih, usernameBersih, emailBersih);
         }
 
         if (password.length() < 6) {
-            return sendRegisterError(model, "Password minimal 6 karakter.", cleanFullName, cleanUsername, cleanEmail);
+            return tampilkanErrorRegister(model, "Password minimal 6 karakter.", namaLengkapBersih, usernameBersih, emailBersih);
         }
 
         if (!password.equals(confirmPassword)) {
-            return sendRegisterError(model, "Konfirmasi password tidak sama.", cleanFullName, cleanUsername, cleanEmail);
+            return tampilkanErrorRegister(model, "Konfirmasi password tidak sama.", namaLengkapBersih, usernameBersih, emailBersih);
         }
 
-        if (accountRepository.existsByUsername(cleanUsername)) {
-            return sendRegisterError(model, "Username '" + cleanUsername + "' sudah terdaftar.", cleanFullName, cleanUsername, cleanEmail);
+        if (accountRepository.existsByUsername(usernameBersih)) {
+            return tampilkanErrorRegister(model, "Username '" + usernameBersih + "' sudah terdaftar.", namaLengkapBersih, usernameBersih, emailBersih);
         }
 
-        if (accountRepository.existsByEmail(cleanEmail)) {
-            return sendRegisterError(model, "Email '" + cleanEmail + "' sudah digunakan.", cleanFullName, cleanUsername, cleanEmail);
+        if (accountRepository.existsByEmail(emailBersih)) {
+            return tampilkanErrorRegister(model, "Email '" + emailBersih + "' sudah digunakan.", namaLengkapBersih, usernameBersih, emailBersih);
         }
 
-        String hashedPassword = passwordEncoder.encode(password);
-        accountRepository.saveNewAccount(cleanUsername, cleanEmail, cleanFullName, hashedPassword);
+        String passwordHash = passwordEncoder.encode(password);
+        accountRepository.saveNewAccount(usernameBersih, emailBersih, namaLengkapBersih, passwordHash);
 
         return "redirect:/login?registered=true";
     }
 
     @PostMapping("/logout")
-    public String processLogout(HttpSession session) {
+    public String prosesLogout(HttpSession session) {
         session.invalidate();
         return "redirect:/";
     }
 
-    private String sendRegisterError(Model model, String errorMessage, String fullName, String username, String email) {
-        model.addAttribute("serverError", errorMessage);
-        model.addAttribute("enteredFullName", fullName);
+    private String tampilkanErrorRegister(Model model, String pesanError, String namaLengkap, String username, String email) {
+        model.addAttribute("serverError", pesanError);
+        model.addAttribute("enteredFullName", namaLengkap);
         model.addAttribute("enteredUsername", username);
         model.addAttribute("enteredEmail", email);
         return "register";
