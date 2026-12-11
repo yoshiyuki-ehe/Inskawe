@@ -1,0 +1,86 @@
+:root {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    --primary-dark: #050608;
+    --secondary-dark: #111317;
+    --primary-white: #fff;
+    --gray: #626262;
+    --button: #2563EB;
+    --sidebar-width: 20%;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    color: var(--primary-white);
+}
+
+body {
+    width: 100%;
+    min-height: 100vh;
+    margin: 0;
+    background-color: var(--primary-dark);
+}
+
+a{
+    text-decoration: none;
+}
+
+input{
+    color: var(--primary-dark);
+}
+
+input[type="button"], input[type="submit"], button{
+    cursor: pointer;
+}
+
+.flex{
+    display: flex;
+}
+
+header{
+    text-align: center;
+
+    h1{
+        font-size: 2rem;
+    }
+}
+
+.profile-card{
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    .username{
+        text-align: center;
+    }
+
+    .profile-icon{
+        width: 100%;
+    }
+
+    .profile-info{
+        width: 50%;
+
+        .row{
+            margin: .5rem 0;
+            flex-direction: column;
+        }
+    }
+
+    label{
+        font-weight: semi-bold;
+        padding: .5rem 0;
+    }
+
+    input{
+        height: 2rem;
+        border-radius: 5px;
+        color: var(--primary-white);
+        background-color: transparent;
+        border: 2px solid var(--primary-white);
+        padding: 1rem;
+        outline: none;
+    }
+}
+

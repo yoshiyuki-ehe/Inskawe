@@ -11,6 +11,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import com.kelompok7.inskawe.models.Tag;
 import com.kelompok7.inskawe.services.TagService;
 
+
 /**
  * @author @esevel18
  * AdminController
@@ -36,4 +37,13 @@ public class AdminController {
         return "admin/dashboard";
     }
 
+    @GetMapping("/profile")
+    public String getProifle(Model model) {
+        model.addAttribute("profile", "profile");
+        model.addAttribute("username", "@bambang");
+        model.addAttribute("fullName", "BAMBANG");
+        model.addAttribute("email", "bambang@gmail.com");
+        return "admin/profile";
+    }
+    
 }

@@ -39,62 +39,6 @@ input[type="button"], input[type="submit"], button{
     display: flex;
 }
 
-.sidebar{
-    width: var(--sidebar-width);
-    height: 100vh;
-    background-color: var(--secondary-dark);
-    position: fixed;
-    top: 0;
-    left: 0;
-    padding-left: .5rem;
-    padding-right: .5rem;
-    
-    display: flex;
-    flex-direction: column;
-    
-    .brand{
-        display: inline-block;
-        font-size: 2rem;
-        font-weight: bold;
-
-        margin-top: 1rem;
-    }
-
-    nav{
-        margin-top: 3rem;
-        display: flex;
-        flex-direction: column;
-        row-gap: 1rem;
-        align-items: center;
-
-        .nav-link{
-            display: inline-block;
-            width: 100%;
-            padding: 0.25rem 0.5rem;
-            height: 2rem;
-            border-radius: 10px;
-
-            &.active-sidebar{
-                background-color: var(--primary-dark);
-            }
-
-            &:hover{
-                background-color: #161a21;
-            }
-        }
-    }
-
-    .account{
-        margin-top: auto;
-    }
-}
-
-main{
-    margin-left: var(--sidebar-width);
-    padding: 1rem;
-    height: 100vh;
-}
-
 header{
     display: flex;
     justify-content: space-between;
