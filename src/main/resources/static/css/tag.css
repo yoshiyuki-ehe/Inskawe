@@ -74,7 +74,7 @@ input[type="button"], input[type="submit"], button{
             height: 2rem;
             border-radius: 10px;
 
-            &.active{
+            &.active-sidebar{
                 background-color: var(--primary-dark);
             }
 

@@ -4,13 +4,28 @@
     <div class="sidebar" th:fragment="sidebar">
         <a class="brand">INSKAWE</a>
         <nav>
-            <a class="nav-link" th:href="@{/admin}">Dashboard</a>
-            <a class="nav-link active" th:href="@{/admin/account}">Accounts</a>
-            <a class="nav-link" th:href="@{/admin/tag}">Tags</a>
+            <a 
+                class="nav-link" 
+                th:href="@{/admin/dashboard}" 
+                th:classappend=" ${dashboard == 'dashboard'} ? 'active-sidebar' : '' " >
+                Dashboard
+            </a>
+            <a 
+                class="nav-link" 
+                th:href="@{/admin/account}"
+                th:classappend=" ${account == 'account'} ? 'active-sidebar' : '' ">
+                Accounts
+            </a>
+            <a 
+                class="nav-link" 
+                th:href="@{/admin/tag}"
+                th:classappend=" ${tag == 'tag'} ? 'active-sidebar' : '' ">
+                Tags
+            </a>
         </nav>
-        <div class="account">
+        <!-- <div class="account">
             Account
-        </div>
+        </div> -->
     </div>
 </body>
 </html>

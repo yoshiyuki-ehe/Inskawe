@@ -51,6 +51,8 @@ public class TagController {
         model.addAttribute("totalUsed", totalUsed);
         model.addAttribute("currentPage", page);
         model.addAttribute("totalPages", totalPages);
+
+        model.addAttribute("tag", "tag");
         return "admin/tags";
     }
 

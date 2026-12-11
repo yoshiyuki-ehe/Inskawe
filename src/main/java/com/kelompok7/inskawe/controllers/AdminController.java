@@ -24,13 +24,14 @@ public class AdminController {
     @Autowired 
     private TagService tagService;
 
-    @GetMapping
+    @GetMapping("/dashboard")
     public String defaultPage(Model model) {
         List<Tag> top5MostLikedTags = tagService.getTop5MostLikedTags();
         List<Tag> top5MostUsedTags = tagService.getTop5MostUsedTags();
 
         model.addAttribute("top5MostLikedTags", top5MostLikedTags);
         model.addAttribute("top5MostUsedTags", top5MostUsedTags);
+        model.addAttribute("dashboard", "dashboard");
 
         return "admin/dashboard";
     }

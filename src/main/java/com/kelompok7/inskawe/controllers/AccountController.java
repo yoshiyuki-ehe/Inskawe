@@ -26,6 +26,7 @@ public class AccountController {
     public String accounts(Model model) {
         List<UserData> users = accountRepository.findAllUsers();
         model.addAttribute("users", users);
+        model.addAttribute("account", "account");
         return "admin/accounts";
     }
 }
