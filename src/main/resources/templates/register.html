@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="id" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register Akun Baru — Inskawe</title>
+    <link rel="stylesheet" th:href="@{/auth-landing.css}">
+    <script th:src="@{/auth-landing.js}" defer></script>
+</head>
+
+<body>
+
+    <header class="landing-navbar">
+        <a th:href="@{/}" class="landing-logo">Inska<span>we</span></a>
+        <nav class="landing-nav-links">
+            <a th:href="@{/login}" class="btn-gelap">&larr; Kembali ke Login</a>
+        </nav>
+    </header>
+
+    <main class="auth-wrapper">
+        <section class="auth-card">
+            <h1>Daftar Akun Baru</h1>
+            <p class="auth-subtitle">Buat akun baru terlebih dahulu. Setelah terdaftar, kamu akan diarahkan kembali
+                untuk Login.</p>
+
+            <!-- Pesan error dari Server -->
+            <div th:if="${serverError}" th:text="${serverError}" class="alert-box alert-error"></div>
+
+            <!-- Pesan error dari Client-Side JS -->
+            <div id="registerClientError" class="alert-box alert-error hidden"></div>
+
+            <form id="registerForm" th:action="@{/register}" method="post">
+                <div class="form-group">
+                    <label for="regFullName">Nama Lengkap</label>
+                    <input type="text" id="regFullName" name="fullName" class="form-input" th:value="${enteredFullName}"
+                        maxlength="100" placeholder="Contoh: Jhon Doe">
+                </div>
+
+                <div class="form-group">
+                    <label for="regUsername">Username</label>
+                    <input type="text" id="regUsername" name="username" class="form-input" th:value="${enteredUsername}"
+                        maxlength="50" placeholder="Tanpa spasi, contoh: jhon_doe">
+                </div>
+
+                <div class="form-group">
+                    <label for="regEmail">Email</label>
+                    <input type="email" id="regEmail" name="email" class="form-input" th:value="${enteredEmail}"
+                        maxlength="255" placeholder="Contoh: jhondoe@gmail.com">
+                </div>
+
+                <div class="form-group">
+                    <label for="regPassword">Password</label>
+                    <input type="password" id="regPassword" name="password" class="form-input"
+                        placeholder="Minimal 6 karakter">
+                </div>
+
+                <div class="form-group">
+                    <label for="regConfirmPassword">Konfirmasi Password</label>
+                    <input type="password" id="regConfirmPassword" name="confirmPassword" class="form-input"
+                        placeholder="Ketik ulang password">
+                </div>
+
+                <button type="submit" class="btn-aksen" style="width: 100%; margin-top: 6px;">Daftar Sekarang</button>
+            </form>
+
+            <div class="auth-footer-text">
+                Sudah punya akun?
+                <a th:href="@{/login}">Masuk (Login) di sini</a>
+            </div>
+        </section>
+    </main>
+
+</body>
+
+</html>

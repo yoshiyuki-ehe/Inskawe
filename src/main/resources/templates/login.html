@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="id" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login — Inskawe</title>
+    <link rel="stylesheet" th:href="@{/auth-landing.css}">
+    <script th:src="@{/auth-landing.js}" defer></script>
+</head>
+<body>
+
+    <header class="landing-navbar">
+        <a th:href="@{/}" class="landing-logo">Inska<span>we</span></a>
+        <nav class="landing-nav-links">
+            <a th:href="@{/}" class="btn-gelap">&larr; Kembali ke Landing Page</a>
+        </nav>
+    </header>
+
+    <main class="auth-wrapper">
+        <section class="auth-card">
+            <h1>Masuk ke Inskawe</h1>
+            <p class="auth-subtitle">Masukkan username dan password akunmu untuk membuka Galeri Komunitas.</p>
+
+            <!-- Pesan sukses setelah selesai Register -->
+            <div th:if="${param.registered}" class="alert-box alert-success">
+                Registrasi berhasil! Akunmu sudah tersimpan, silakan login sekarang.
+            </div>
+
+            <!-- Pesan jika mencoba akses halaman yang butuh login -->
+            <div th:if="${param.needLogin}" class="alert-box alert-error">
+                Silakan login terlebih dahulu untuk mengakses halaman tersebut.
+            </div>
+
+            <!-- Pesan error dari Server -->
+            <div th:if="${serverError}" th:text="${serverError}" class="alert-box alert-error"></div>
+
+            <!-- Pesan error dari Client-Side JS -->
+            <div id="loginClientError" class="alert-box alert-error hidden"></div>
+
+            <form id="loginForm" th:action="@{/login}" method="post">
+                <div class="form-group">
+                    <label for="loginUsername">Username</label>
+                    <input type="text" id="loginUsername" name="username" class="form-input"
+                           th:value="${enteredUsername}"
+                           placeholder="Masukkan username">
+                </div>
+
+                <div class="form-group">
+                    <label for="loginPassword">Password</label>
+                    <input type="password" id="loginPassword" name="password" class="form-input"
+                           placeholder="Masukkan password">
+                </div>
+
+                <button type="submit" class="btn-aksen" style="width: 100%; margin-top: 6px;">Login</button>
+            </form>
+
+            <div class="auth-footer-text">
+                Belum punya akun?
+                <a th:href="@{/register}">Register di sini terlebih dahulu</a>
+            </div>
+        </section>
+    </main>
+
+</body>
+</html>

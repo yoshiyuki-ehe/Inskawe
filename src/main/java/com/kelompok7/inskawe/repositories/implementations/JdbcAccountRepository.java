@@ -1,51 +1,61 @@
 package com.kelompok7.inskawe.repositories.implementations;
 
+import com.kelompok7.inskawe.models.Account;
+import com.kelompok7.inskawe.repositories.AccountRepository;
 import java.sql.ResultSet;
 import java.sql.SQLException;
-import java.util.Collections;
 import java.util.List;
 import java.util.Optional;
-
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Repository;
 
-import com.kelompok7.inskawe.models.UserData;
+@Repository
+public class JdbcAccountRepository implements AccountRepository {
 
-@Repository 
-public class JdbcAccountRepository {
-    @Autowired 
-    private JdbcTemplate jdbcTemplate;
+    private final JdbcTemplate jdbcTemplate;
 
-    //Mapper for UserData
-    private UserData rowToUserDataMapper(ResultSet rs, int rowNum) throws SQLException{
-        UserData userData = new UserData();
-        userData.setId(rs.getInt("id"));
-        userData.setUsername(rs.getString("username"));
-        userData.setFull_name(rs.getString("full_name"));
-        userData.setRole(rs.getString("role"));
-        userData.setEmail(rs.getString("email"));
-        return userData;
+    public JdbcAccountRepository(JdbcTemplate jdbcTemplate) {
+        this.jdbcTemplate = jdbcTemplate;
     }
 
-    //Get Method
-    public List<UserData> findAllUsers(){
-        String sql =  "select id, username, full_name, role, email from account"; 
-        return jdbcTemplate.query(sql, this::rowToUserDataMapper);
-    }
-
-    public Optional<UserData> findUserByUsername(String username){
-        String sql = "select id, username, full_name, role, email from account where username = ?";
-        List<UserData> users = jdbcTemplate.query(sql, this::rowToUserDataMapper, username);
-        if(users.isEmpty()){
+    @Override
+    public Optional<Account> findByUsername(String username) {
+        String sql = "SELECT id, username, role, email, full_name, password FROM account WHERE LOWER(username) = LOWER(?)";
+        List<Account> results = jdbcTemplate.query(sql, this::rowToAccountMapper, username.trim());
+        if (results.isEmpty()) {
             return Optional.empty();
-        } else {
-            return Optional.of(users.get(0));
         }
+        return Optional.of(results.get(0));
     }
 
-    public List<UserData> findUsersByFullName(String fullName){
-        String sql = "select id, username, full_name, role, email from account where full_name ILIKE ?";
-        return jdbcTemplate.query(sql, this::rowToUserDataMapper, fullName);
+    @Override
+    public boolean existsByUsername(String username) {
+        String sql = "SELECT COUNT(*) FROM account WHERE LOWER(username) = LOWER(?)";
+        Integer count = jdbcTemplate.queryForObject(sql, Integer.class, username.trim());
+        return count != null && count > 0;
+    }
+
+    @Override
+    public boolean existsByEmail(String email) {
+        String sql = "SELECT COUNT(*) FROM account WHERE LOWER(email) = LOWER(?)";
+        Integer count = jdbcTemplate.queryForObject(sql, Integer.class, email.trim());
+        return count != null && count > 0;
+    }
+
+    @Override
+    public void saveNewAccount(String username, String email, String fullName, String hashedPassword) {
+        String sql = "INSERT INTO account (username, role, email, full_name, password) VALUES (?, 'USER', ?, ?, ?)";
+        jdbcTemplate.update(sql, username.trim(), email.trim(), fullName.trim(), hashedPassword);
+    }
+
+    private Account rowToAccountMapper(ResultSet rs, int rowNum) throws SQLException {
+        Account account = new Account();
+        account.setId(rs.getLong("id"));
+        account.setUsername(rs.getString("username"));
+        account.setRole(rs.getString("role"));
+        account.setEmail(rs.getString("email"));
+        account.setFullName(rs.getString("full_name"));
+        account.setPassword(rs.getString("password"));
+        return account;
     }
 }

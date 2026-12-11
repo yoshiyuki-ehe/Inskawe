@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <title>Detail Postingan</title>
+    <link rel="stylesheet" th:href="@{/detailPostingan.css}">
+</head>
+
+<body>
+    <a th:href="@{/}">← Kembali</a>
+    <div class="main-container">
+        <div class="content-container">
+
+            <div class="image-container">
+
+                <div class="bingkai-karya">
+                    <img th:src="@{/gambar/{id}(id=${gambar.idImg})}" alt="Gambar Karya" class="gambar-karya"
+                        onerror="this.style.display='none'">
+
+                    <form th:action="@{/detail-postingan/{id}/like(id=${gambar.idImg})}" method="post"
+                        class="form-like-overlay">
+                        <button type="submit" class="tombol-heart" th:classappend="${isLiked} ? 'liked' : ''">
+                            <span th:text="${isLiked} ? '♥' : '♡'">♡</span>
+                            <span class="jumlah-like" th:text="${jumlahLike ?: 0}">0</span>
+                        </button>
+                    </form>
+                </div>
+
+            </div>
+
+            <div class="text-container">
+                <div class="post-info">
+
+                    <p class="author" th:text="'@' + ${gambar.username}">@username</p>
+                    <p class="deskripsi" th:text="${gambar.deskripsi}">Deskripsi</p>
+
+                    <div class="tag-list">
+                        <span class="tag" th:each="t : ${gambar.tags}" th:text="'#' + ${t}">#Tag</span>
+                    </div>
+                </div>
+
+
+                <div class="daftar-komentar">
+                    <p th:if="${#lists.isEmpty(gambar.daftarKomentar)}" class="komentar-kosong">
+                        Belum ada komentar.
+                    </p>
+
+                    <div class="item-komentar" th:each="komen : ${gambar.daftarKomentar}">
+                        <strong th:text="'@' + ${komen.username}">@user</strong>
+                        <span th:text="${komen.isiComment}">Isi komentar</span>
+                    </div>
+
+                </div>
+
+
+                <form th:if="${username != null}" th:action="@{/detail-postingan/{id}/komentar(id=${gambar.idImg})}"
+                    method="post" class="form-komentar">
+                    <input type="text" name="isiComment" placeholder="Tulis komentar..." required>
+                    <button type="submit">Kirim</button>
+                </form>
+
+                <p th:if="${username == null}" class="info-login">
+                    <a th:href="@{/login}">Login</a> untuk menambahkan komentar.
+                </p>
+            </div>
+        </div>
+    </div>
+</body>
+
+</html>
