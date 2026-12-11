@@ -7,6 +7,7 @@ import java.util.List;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 
@@ -81,6 +82,10 @@ public class HomepageController {
             HttpSession session,
             Model model) {
 
+        if (idImg == null) {
+            return "redirect:/";
+        }
+
         GambarDTO gambar = galeriRepository.findGambarById(idImg);
         if (gambar == null) {
             return "redirect:/";
@@ -89,6 +94,8 @@ public class HomepageController {
         String username = (String) session.getAttribute("username");
         model.addAttribute("username", username);
         model.addAttribute("gambar", gambar);
+        model.addAttribute("isLiked", galeriRepository.isLikedByUser(idImg, username));
+        model.addAttribute("jumlahLike", galeriRepository.countLikes(idImg));
 
         return "detailPostingan";
     }
@@ -105,9 +112,38 @@ public class HomepageController {
                 .body(data);
     }
 
+    @PostMapping("/detail-postingan/{idImg}/like")
+    public String toggleLike(@PathVariable Long idImg, HttpSession session) {
+        String username = (String) session.getAttribute("username");
+        if (username == null) {
+            return "redirect:/login";
+        }
+
+        galeriRepository.toggleLike(idImg, username);
+        return "redirect:/detail-postingan?id=" + idImg;
+    }
+
+    @PostMapping("/detail-postingan/{idImg}/komentar")
+    public String tambahKomentarDetail(
+            @PathVariable Long idImg,
+            @RequestParam String isiComment,
+            HttpSession session) {
+
+        String username = (String) session.getAttribute("username");
+        if (username == null) {
+            return "redirect:/login";
+        }
+
+        if (isiComment != null && !isiComment.trim().isEmpty() && isiComment.trim().length() <= 255) {
+            galeriRepository.insertComment(idImg, username, isiComment);
+        }
+
+        return "redirect:/detail-postingan?id=" + idImg;
+    }
+
     @GetMapping("/login")
     public String simulasiLogin(HttpSession session) {
-        session.setAttribute("username", "Testerxxx");
+        session.setAttribute("username", "MacSherry");
         return "redirect:/";
     }
 
