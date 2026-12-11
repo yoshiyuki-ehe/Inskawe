@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<body>
+    <div class="sidebar" th:fragment="sidebar">
+        <a class="brand">INSKAWE</a>
+        <nav>
+            <a class="nav-link" th:href="@{/admin/dashboard}"
+                th:classappend=" ${dashboard == 'dashboard'} ? 'active-sidebar' : '' ">
+                Dashboard
+            </a>
+            <a class="nav-link" th:href="@{/admin/account}"
+                th:classappend=" ${account == 'account'} ? 'active-sidebar' : '' ">
+                Accounts
+            </a>
+            <a class="nav-link" th:href="@{/admin/tag}" th:classappend=" ${tag == 'tag'} ? 'active-sidebar' : '' ">
+                Tags
+            </a>
+        </nav>
+        <div class="profile">
+            <a th:href="@{ /admin/profile }" class="flex" th:classappend="${profile == 'profile'} ? 'profile' : ''">
+
+                <!-- https://fonts.google.com/icons?icon.query=account&icon.size=120&icon.color=%23FDF3D0&icon.platform=web&preview.layout=sample&selected=Material+Symbols+Outlined:account_circle:FILL@0;wght@400;GRAD@0;opsz@48 -->
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" height="32px" width="32px" fill="#FDF3D0">
+                    <path
+                        d="M4.94,14.06q1.13-0.79 2.41-1.18T10,12.5t2.66,0.39t2.41,1.18q0.73-0.85 1.08-1.9T16.5,10q0-2.71-1.9-4.6T10,3.5T5.4,5.4T3.5,10q0,1.13 0.35,2.17t1.08,1.9Zm2.94-3.44Q7,9.75 7,8.5T7.88,6.38T10,5.5t2.13,0.88T13,8.5t-0.88,2.13T10,11.5T7.88,10.63ZM10,18q-1.65,0-3.1-0.63T4.34,15.66T2.63,13.1T2,10Q2,8.33 2.63,6.89T4.34,4.34T6.9,2.63T10,2q1.67,0 3.11,0.63t2.54,1.72t1.72,2.54T18,10q0,1.65-0.63,3.1t-1.72,2.55t-2.54,1.72T10,18Zm2.08-1.84q1-0.34 1.88-1.01q-0.9-0.56-1.9-0.85T10,14T7.93,14.28T6.04,15.15q0.88,0.67 1.88,1.01T10,16.5t2.08-0.34ZM11.06,9.56Q11.5,9.13 11.5,8.5T11.06,7.44T10,7T8.94,7.44T8.5,8.5T8.94,9.56T10,10t1.06-0.44ZM10,8.5Zm0,6.65Z" />
+                </svg>
+
+                <span>
+                    Administrator
+                </span>
+            </a>
+        </div>
+    </div>
+</body>
+
+</html>
