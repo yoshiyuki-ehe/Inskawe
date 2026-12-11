@@ -6,6 +6,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RequestMapping;
 
 import com.kelompok7.inskawe.models.UserData;
@@ -22,10 +23,19 @@ public class AccountController {
         this.accountRepository = accountRepository;
     }
 
-    @GetMapping
-    public String accounts(Model model) {
-        List<UserData> users = accountRepository.findAllUsers();
+    @GetMapping("/accounts")
+    public String accounts(
+            @RequestParam(defaultValue = "id") String sort,
+            @RequestParam(defaultValue = "asc") String direction,
+            @RequestParam(defaultValue = "") String keyword,
+            @RequestParam(defaultValue = "all") String searchBy,
+            Model model) {
+        List<UserData> users = accountRepository.findUsers(sort, direction, keyword, searchBy);
         model.addAttribute("users", users);
-        return "admin/accounts";
+        model.addAttribute("sort", sort);
+        model.addAttribute("direction", direction);
+        model.addAttribute("keyword", keyword);
+        model.addAttribute("searchBy", searchBy);
+        return "admin_accounts";
     }
 }
