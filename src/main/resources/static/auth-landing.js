@@ -51,7 +51,7 @@ if (prevSlideBtn !== null && nextSlideBtn !== null) {
     });
 }
 
-// 2. VALIDASI CLIENT-SIDE LOGIN & REGISTER
+// Validasi form login dan register
 function showError(boxId, message) {
     const box = document.getElementById(boxId);
     if (box !== null) {
@@ -68,7 +68,7 @@ if (loginForm !== null) {
 
         if (username === '' || password === '') {
             event.preventDefault();
-            showError('loginClientError', 'Username dan password wajib diisi!');
+            showError('loginClientError', 'Username dan password wajib diisi.');
         }
     });
 }
@@ -84,31 +84,31 @@ if (registerForm !== null) {
 
         if (fullName === '' || username === '' || email === '' || password === '') {
             event.preventDefault();
-            showError('registerClientError', 'Semua kolom pendaftaran wajib diisi!');
+            showError('registerClientError', 'Semua kolom wajib diisi.');
             return;
         }
 
         if (username.includes(' ') || username.length < 3) {
             event.preventDefault();
-            showError('registerClientError', 'Username minimal 3 karakter dan tidak boleh memakai spasi!');
+            showError('registerClientError', 'Username minimal 3 karakter dan tanpa spasi.');
             return;
         }
 
         if (!email.includes('@') || !email.includes('.')) {
             event.preventDefault();
-            showError('registerClientError', 'Masukkan alamat email yang valid!');
+            showError('registerClientError', 'Format email tidak valid.');
             return;
         }
 
         if (password.length < 6) {
             event.preventDefault();
-            showError('registerClientError', 'Password minimal harus terdiri dari 6 karakter!');
+            showError('registerClientError', 'Password minimal 6 karakter.');
             return;
         }
 
         if (password !== confirmPassword) {
             event.preventDefault();
-            showError('registerClientError', 'Konfirmasi password tidak cocok dengan password!');
+            showError('registerClientError', 'Konfirmasi password tidak cocok.');
         }
     });
 }

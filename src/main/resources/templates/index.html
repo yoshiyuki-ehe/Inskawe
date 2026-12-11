@@ -3,49 +3,48 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Inskawe — Beranda Picture Sharing</title>
+    <title>Inskawe — Galeri Gambar</title>
     <link rel="stylesheet" th:href="@{/auth-landing.css}">
     <script th:src="@{/auth-landing.js}" defer></script>
 </head>
 <body>
 
     <header class="landing-navbar">
-        <a th:href="@{/}" class="landing-logo">Inska<span>we</span></a>
+        <a th:href="@{/}" class="landing-logo">Inskawe</a>
 
         <nav class="landing-nav-links">
             <a href="#slideshow" class="menu-item">Beranda</a>
             <a href="#informasi" class="menu-item">Informasi</a>
             <a href="#about-us" class="menu-item">About Us</a>
-            <a th:if="${username == null}" th:href="@{/login}" class="btn-aksen">Login</a>
-            <a th:if="${username != null}" th:href="@{/}" class="btn-utama">Buka Galeri Komunitas</a>
+            <a th:if="${username == null}" th:href="@{/login}" class="btn-utama">Login</a>
+            <a th:if="${username != null}" th:href="@{/}" class="btn-utama">Buka Galeri</a>
         </nav>
     </header>
 
     <main class="landing-container">
-        <!-- 1. Bagian Slideshow Gambar -->
         <section id="slideshow">
             <div class="slideshow-wrapper">
                 <div class="slide-item">
                     <img th:src="@{/images/slide-sunset.svg}" alt="Senja di Pantai">
                     <div class="slide-overlay">
-                        <h2>Bagikan Momen Terbaikmu di Inskawe</h2>
-                        <p>Galeri foto komunitas untuk mengunggah karya dan menemukan inspirasi visual setiap hari.</p>
+                        <h2>Galeri Berbagi Gambar Inskawe</h2>
+                        <p>Unggah foto beserta deskripsi singkat dan lihat koleksi gambar dari pengguna lain.</p>
                     </div>
                 </div>
 
                 <div class="slide-item hidden">
                     <img th:src="@{/images/slide-mountain.svg}" alt="Pemandangan Pegunungan">
                     <div class="slide-overlay">
-                        <h2>Temukan Karya Lewat Pencarian Multi-Tag</h2>
-                        <p>Cari foto secara spesifik berdasarkan deskripsi maupun gabungan beberapa kategori tag sekaligus.</p>
+                        <h2>Pencarian Kata Kunci dan Tag</h2>
+                        <p>Cari gambar berdasarkan deskripsi atau pilih satu maupun beberapa tag sekaligus.</p>
                     </div>
                 </div>
 
                 <div class="slide-item hidden">
                     <img th:src="@{/images/slide-city.svg}" alt="Sudut Kota Malam">
                     <div class="slide-overlay">
-                        <h2>Berinteraksi Bersama Komunitas Kreator</h2>
-                        <p>Masuk ke akunmu untuk mulai menjelajahi galeri penuh, mengunggah gambar, dan berdiskusi.</p>
+                        <h2>Kelola Galeri Pribadi</h2>
+                        <p>Masuk ke akun kamu untuk mengunggah, mengganti, atau menghapus gambar milik sendiri.</p>
                     </div>
                 </div>
 
@@ -60,59 +59,53 @@
             </div>
         </section>
 
-        <!-- 2. Bagian Informasi Seputar Website -->
         <section id="informasi" class="landing-section">
             <div class="section-heading">
-                <h2>Informasi Seputar Inskawe</h2>
-                <p>Platform berbagi gambar sederhana yang dirancang cepat, rapi, dan mudah dijelajahi.</p>
+                <h2>Tentang Fitur Inskawe</h2>
+                <p>Aplikasi web berbagi gambar untuk pengguna terdaftar.</p>
             </div>
 
             <div class="info-grid">
                 <article class="info-card">
-                    <h3>1. Unggah Karya &amp; Cerita</h3>
-                    <p>Setiap pengguna terdaftar dapat membagikan gambar disertai deskripsi singkat maksimal 120 karakter dan memilih lebih dari satu tag.</p>
+                    <h3>Unggah Gambar dan Tag</h3>
+                    <p>Pengguna dapat mengunggah gambar dengan deskripsi maksimal 120 karakter dan memilih satu atau lebih tag.</p>
                 </article>
 
                 <article class="info-card">
-                    <h3>2. Galeri Terstruktur &amp; Paginasi</h3>
-                    <p>Seluruh foto ditampilkan dalam tata letak grid yang nyaman dilihat lengkap dengan navigasi halaman (paginasi) dan filter multi-tag.</p>
+                    <h3>Galeri dengan Paginasi</h3>
+                    <p>Gambar di halaman utama dibagi per halaman agar lebih rapi saat jumlah foto semakin banyak.</p>
                 </article>
 
                 <article class="info-card">
-                    <h3>3. Keamanan &amp; Kurasi Tag</h3>
-                    <p>Kredensial password pengguna dienkripsi satu arah menggunakan BCrypt di basis data PostgreSQL serta didukung pengelolaan tag unik oleh Admin.</p>
+                    <h3>Komentar dan Galeri Pribadi</h3>
+                    <p>Setiap pengguna bisa memberi komentar pada postingan serta mengganti atau menghapus gambar miliknya sendiri.</p>
                 </article>
             </div>
         </section>
 
-        <!-- 3. Bagian About Us -->
         <section id="about-us" class="landing-section">
             <div class="about-panel">
                 <div class="about-text">
-                    <h2>About Us — Kelompok 7 PBW</h2>
+                    <h2>About Us — Kelompok 7</h2>
                     <p>
-                        <strong>Inskawe</strong> merupakan aplikasi web <em>Picture Sharing</em> yang dikembangkan oleh
-                        <strong>Kelompok 7</strong> untuk memenuhi Tugas Besar mata kuliah Pemrograman Berbasis Web (AIF233201)
-                        di Program Studi Informatika, Universitas Katolik Parahyangan.
-                    </p>
-                    <p>
-                        Dibangun menggunakan Spring Boot, Thymeleaf, JdbcTemplate, PostgreSQL, CSS murni tanpa framework tambahan, serta Vanilla JavaScript.
+                        Inskawe adalah aplikasi web berbagi gambar yang dibuat oleh Kelompok 7 untuk Tugas Besar
+                        mata kuliah Pemrograman Berbasis Web di Program Studi Informatika, Universitas Katolik Parahyangan.
                     </p>
                 </div>
 
                 <div class="about-cta-box">
-                    <h3 style="margin-bottom: 8px;">Siap Menjelajahi Galeri?</h3>
-                    <p style="color: var(--teks-abu); font-size: 13.5px; margin-bottom: 16px;">
-                        Silakan masuk terlebih dahulu. Belum punya akun? Kamu bisa mendaftar gratis lewat halaman Login.
+                    <h3 class="about-cta-title">Masuk ke Galeri</h3>
+                    <p class="about-cta-desc">
+                        Login dengan akun kamu atau daftar terlebih dahulu jika belum memiliki akun.
                     </p>
-                    <a th:href="@{/login}" class="btn-aksen" style="width: 100%;">Masuk ke Akun (Login)</a>
+                    <a th:href="@{/login}" class="btn-utama btn-full">Login</a>
                 </div>
             </div>
         </section>
     </main>
 
     <footer class="landing-footer">
-        <p><strong>Inskawe — Picture Sharing Web Gallery</strong> &bull; Kelompok 7 Tugas Besar PBW UNPAR</p>
+        <p>Inskawe — Kelompok 7 PBW UNPAR</p>
     </footer>
 
 </body>

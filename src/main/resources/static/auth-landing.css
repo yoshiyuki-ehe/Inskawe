@@ -1,17 +1,3 @@
-:root {
-    --bg-utama: #111419;
-    --bg-navbar: #000000;
-    --bg-kartu: #16191e;
-    --bg-input: #1e2126;
-    --garis-tepi: #2f343d;
-    --teks-putih: #f3f4f6;
-    --teks-abu: #9ca3af;
-    --aksen-hangat: #d97736;
-    --aksen-hover: #b85f24;
-    --warna-error: #dc2626;
-    --warna-sukses: #1f7a54;
-}
-
 * {
     box-sizing: border-box;
     font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
@@ -20,8 +6,8 @@
 }
 
 body {
-    background-color: var(--bg-utama);
-    color: var(--teks-putih);
+    background-color: #111419;
+    color: #f3f4f6;
     line-height: 1.6;
 }
 
@@ -34,10 +20,9 @@ a {
     display: none !important;
 }
 
-/* Navbar Selaras homepage.css */
 .landing-navbar {
-    background-color: var(--bg-navbar);
-    border-bottom: 1px solid var(--garis-tepi);
+    background-color: #000000;
+    border-bottom: 1px solid #2b2f36;
     padding: 14px 48px;
     display: flex;
     justify-content: space-between;
@@ -52,10 +37,6 @@ a {
     color: #ffffff;
 }
 
-.landing-logo span {
-    color: var(--aksen-hangat);
-}
-
 .landing-nav-links {
     display: flex;
     align-items: center;
@@ -64,7 +45,7 @@ a {
 }
 
 .landing-nav-links a.menu-item {
-    color: var(--teks-abu);
+    color: #9ca3af;
     font-weight: 600;
     font-size: 15px;
 }
@@ -76,9 +57,9 @@ a {
 .btn-utama {
     display: inline-block;
     background-color: #ffffff;
-    color: #111419;
-    font-weight: 700;
-    padding: 9px 20px;
+    color: #202423;
+    font-weight: bold;
+    padding: 10px 20px;
     border-radius: 6px;
     border: none;
     cursor: pointer;
@@ -90,28 +71,11 @@ a {
     background-color: #e5e7eb;
 }
 
-.btn-aksen {
-    display: inline-block;
-    background-color: var(--aksen-hangat);
-    color: #ffffff;
-    font-weight: 700;
-    padding: 10px 22px;
-    border-radius: 6px;
-    border: none;
-    cursor: pointer;
-    font-size: 14px;
-    text-align: center;
-}
-
-.btn-aksen:hover {
-    background-color: var(--aksen-hover);
-}
-
 .btn-gelap {
     display: inline-block;
-    background-color: #20242a;
+    background-color: #202423;
     color: #ffffff;
-    border: 1px solid #464c56;
+    border: 1px solid #464646;
     font-weight: 600;
     padding: 9px 18px;
     border-radius: 6px;
@@ -123,21 +87,24 @@ a {
     background-color: #2c313a;
 }
 
-/* Container Tengah Landing Page */
+.btn-full {
+    width: 100%;
+    margin-top: 6px;
+}
+
 .landing-container {
     max-width: 1120px;
     margin: 0 auto;
     padding: 32px 24px 60px 24px;
 }
 
-/* Slideshow Landing Page */
 .slideshow-wrapper {
     position: relative;
-    border-radius: 12px;
+    border-radius: 10px;
     overflow: hidden;
-    border: 1px solid var(--garis-tepi);
-    height: 410px;
-    background-color: var(--bg-kartu);
+    border: 1px solid #2b2f36;
+    height: 400px;
+    background-color: #16191e;
 }
 
 .slide-item {
@@ -158,29 +125,29 @@ a {
     bottom: 0;
     left: 0;
     width: 100%;
-    padding: 26px 32px;
-    background-color: rgba(17, 20, 25, 0.86);
-    border-top: 2px solid var(--aksen-hangat);
+    padding: 24px 30px;
+    background-color: #111419;
+    border-top: 1px solid #2b2f36;
 }
 
 .slide-overlay h2 {
-    font-size: 26px;
+    font-size: 24px;
     margin-bottom: 6px;
 }
 
 .slide-overlay p {
-    color: var(--teks-abu);
-    font-size: 15px;
+    color: #9ca3af;
+    font-size: 14.5px;
 }
 
 .slide-btn {
     position: absolute;
-    top: 44%;
-    width: 42px;
-    height: 42px;
-    background-color: rgba(0, 0, 0, 0.72);
+    top: 42%;
+    width: 40px;
+    height: 40px;
+    background-color: #111419;
     color: #ffffff;
-    border: 1px solid #525866;
+    border: 1px solid #464646;
     border-radius: 6px;
     font-size: 18px;
     font-weight: bold;
@@ -188,8 +155,7 @@ a {
 }
 
 .slide-btn:hover {
-    background-color: var(--aksen-hangat);
-    border-color: var(--aksen-hangat);
+    background-color: #2c313a;
 }
 
 .slide-prev {
@@ -208,36 +174,35 @@ a {
 }
 
 .dot-btn {
-    width: 13px;
-    height: 13px;
+    width: 12px;
+    height: 12px;
     border-radius: 3px;
-    border: 1px solid #525866;
+    border: 1px solid #464646;
     background-color: #252930;
     cursor: pointer;
 }
 
 .dot-btn.active-dot {
-    background-color: var(--aksen-hangat);
-    border-color: var(--aksen-hangat);
+    background-color: #ffffff;
+    border-color: #ffffff;
 }
 
-/* Seksi Informasi & About Us */
 .landing-section {
-    margin-top: 48px;
+    margin-top: 44px;
 }
 
 .section-heading {
     text-align: center;
-    margin-bottom: 26px;
+    margin-bottom: 24px;
 }
 
 .section-heading h2 {
-    font-size: 26px;
+    font-size: 24px;
     margin-bottom: 6px;
 }
 
 .section-heading p {
-    color: var(--teks-abu);
+    color: #9ca3af;
 }
 
 .info-grid {
@@ -247,28 +212,27 @@ a {
 }
 
 .info-card {
-    background-color: var(--bg-kartu);
-    border: 1px solid var(--garis-tepi);
-    border-top: 3px solid var(--aksen-hangat);
+    background-color: #16191e;
+    border: 1px solid #2b2f36;
     border-radius: 10px;
-    padding: 24px;
+    padding: 22px;
 }
 
 .info-card h3 {
-    font-size: 18px;
-    margin-bottom: 10px;
+    font-size: 17px;
+    margin-bottom: 8px;
 }
 
 .info-card p {
-    color: var(--teks-abu);
+    color: #9ca3af;
     font-size: 14px;
 }
 
 .about-panel {
-    background-color: var(--bg-kartu);
-    border: 1px solid var(--garis-tepi);
-    border-radius: 12px;
-    padding: 32px;
+    background-color: #16191e;
+    border: 1px solid #2b2f36;
+    border-radius: 10px;
+    padding: 28px;
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -282,33 +246,41 @@ a {
 }
 
 .about-text p {
-    color: var(--teks-abu);
+    color: #9ca3af;
     margin-top: 10px;
 }
 
 .about-cta-box {
     flex: 1;
     min-width: 240px;
-    background-color: var(--bg-input);
-    border: 1px solid var(--garis-tepi);
+    background-color: #1e2126;
+    border: 1px solid #2b2f36;
     border-radius: 8px;
     padding: 22px;
     text-align: center;
 }
 
-/* Halaman Auth (Login & Register) */
+.about-cta-title {
+    margin-bottom: 8px;
+}
+
+.about-cta-desc {
+    color: #9ca3af;
+    font-size: 13.5px;
+    margin-bottom: 16px;
+}
+
 .auth-wrapper {
-    max-width: 460px;
+    max-width: 440px;
     margin: 48px auto;
     padding: 0 20px;
 }
 
 .auth-card {
-    background-color: var(--bg-kartu);
-    border: 1px solid var(--garis-tepi);
-    border-top: 4px solid var(--aksen-hangat);
+    background-color: #16191e;
+    border: 1px solid #2b2f36;
     border-radius: 10px;
-    padding: 30px;
+    padding: 28px;
 }
 
 .auth-card h1 {
@@ -317,9 +289,9 @@ a {
 }
 
 .auth-subtitle {
-    color: var(--teks-abu);
+    color: #9ca3af;
     font-size: 14px;
-    margin-bottom: 22px;
+    margin-bottom: 20px;
 }
 
 .form-group {
@@ -335,49 +307,49 @@ a {
 
 .form-input {
     width: 100%;
-    padding: 11px 12px;
-    background-color: var(--bg-input);
-    border: 1px solid #464c56;
+    padding: 10px 12px;
+    background-color: #1e2126;
+    border: 1px solid #464646;
     border-radius: 6px;
     color: #ffffff;
     font-size: 14px;
 }
 
 .form-input:focus {
-    outline: 2px solid var(--aksen-hangat);
-    border-color: var(--aksen-hangat);
+    outline: 1px solid #ffffff;
+    border-color: #ffffff;
 }
 
 .alert-box {
-    padding: 11px 14px;
+    padding: 10px 14px;
     border-radius: 6px;
     font-size: 13.5px;
     margin-bottom: 16px;
 }
 
 .alert-error {
-    background-color: rgba(220, 38, 38, 0.16);
-    border: 1px solid #dc2626;
-    color: #fca5a5;
+    background-color: #3b1d1d;
+    border: 1px solid #7f1d1d;
+    color: #fecaca;
 }
 
 .alert-success {
-    background-color: rgba(31, 122, 84, 0.22);
-    border: 1px solid #2da471;
-    color: #a7f3d0;
+    background-color: #1b3324;
+    border: 1px solid #14532d;
+    color: #bbf7d0;
 }
 
 .auth-footer-text {
     text-align: center;
     margin-top: 20px;
     padding-top: 16px;
-    border-top: 1px solid var(--garis-tepi);
-    color: var(--teks-abu);
+    border-top: 1px solid #2b2f36;
+    color: #9ca3af;
     font-size: 14px;
 }
 
 .auth-footer-text a {
-    color: var(--aksen-hangat);
+    color: #ffffff;
     font-weight: 700;
 }
 
@@ -386,10 +358,10 @@ a {
 }
 
 .landing-footer {
-    border-top: 1px solid var(--garis-tepi);
+    border-top: 1px solid #2b2f36;
     text-align: center;
     padding: 24px;
-    color: var(--teks-abu);
+    color: #9ca3af;
     font-size: 13.5px;
 }
 

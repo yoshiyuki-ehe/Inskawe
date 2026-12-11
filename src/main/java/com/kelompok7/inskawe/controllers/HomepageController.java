@@ -3,6 +3,7 @@ package com.kelompok7.inskawe.controllers;
 import com.kelompok7.inskawe.models.GambarDTO;
 import com.kelompok7.inskawe.repositories.GaleriRepository;
 import jakarta.servlet.http.HttpSession;
+import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
@@ -16,6 +17,8 @@ import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.ResponseBody;
+import org.springframework.web.multipart.MultipartFile;
+import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
 @Controller
 public class HomepageController {
@@ -56,7 +59,6 @@ public class HomepageController {
                 semuaGambar, currentPage, GALLERY_PAGE_SIZE);
 
         model.addAttribute("username", username);
-        model.addAttribute("role", session.getAttribute("role"));
         model.addAttribute("daftarGambar", daftarGambarHalaman);
         model.addAttribute("totalItems", totalItems);
         model.addAttribute("currentPage", currentPage);
@@ -67,13 +69,6 @@ public class HomepageController {
         model.addAttribute("sort", sort);
 
         return "homepage";
-    }
-
-    // Rute opsional jika ingin melihat halaman Landing Page kapan saja
-    @GetMapping("/landing")
-    public String landingPage(HttpSession session, Model model) {
-        model.addAttribute("username", session.getAttribute("username"));
-        return "index";
     }
 
     @GetMapping("/gambar/{id}")
@@ -141,22 +136,161 @@ public class HomepageController {
 
     @GetMapping("/gallery-saya")
     public String galleriSaya(HttpSession session, Model model) {
+        Long userId = (Long) session.getAttribute("userId");
         String username = (String) session.getAttribute("username");
-        if (username == null) {
+        if (userId == null || username == null) {
             return "redirect:/login?needLogin=true";
         }
+
+        List<GambarDTO> gambarSaya = galeriRepository.findGambarByUserId(userId);
         model.addAttribute("username", username);
+        model.addAttribute("daftarGambar", gambarSaya);
         return "gallery-saya";
     }
 
     @GetMapping("/unggah")
     public String unggah(HttpSession session, Model model) {
+        Long userId = (Long) session.getAttribute("userId");
         String username = (String) session.getAttribute("username");
-        if (username == null) {
+        if (userId == null || username == null) {
             return "redirect:/login?needLogin=true";
         }
+
         model.addAttribute("username", username);
+        model.addAttribute("daftarSemuaTag", galeriRepository.findAllTagNames());
         return "unggah";
+    }
+
+    @PostMapping("/unggah")
+    public String prosesUnggah(
+            @RequestParam("fileGambar") MultipartFile fileGambar,
+            @RequestParam("deskripsi") String deskripsi,
+            @RequestParam(value = "tags", required = false) List<String> tags,
+            HttpSession session,
+            RedirectAttributes redirectAttributes) {
+
+        Long userId = (Long) session.getAttribute("userId");
+        if (userId == null) {
+            return "redirect:/login?needLogin=true";
+        }
+
+        if (fileGambar == null || fileGambar.isEmpty()) {
+            redirectAttributes.addFlashAttribute("error", "Pilih file gambar terlebih dahulu.");
+            return "redirect:/unggah";
+        }
+
+        String contentType = fileGambar.getContentType();
+        if (contentType == null || !contentType.startsWith("image/")) {
+            redirectAttributes.addFlashAttribute("error", "File yang diunggah harus berupa gambar.");
+            return "redirect:/unggah";
+        }
+
+        String deskripsiBersih = deskripsi != null ? deskripsi.trim() : "";
+        if (deskripsiBersih.isEmpty() || deskripsiBersih.length() > 120) {
+            redirectAttributes.addFlashAttribute("error", "Deskripsi wajib diisi (maksimal 120 karakter).");
+            return "redirect:/unggah";
+        }
+
+        if (tags == null || tags.isEmpty()) {
+            redirectAttributes.addFlashAttribute("error", "Pilih minimal satu tag untuk gambar ini.");
+            return "redirect:/unggah";
+        }
+
+        try {
+            galeriRepository.saveNewImage(userId, fileGambar.getBytes(), deskripsiBersih, tags);
+            redirectAttributes.addFlashAttribute("success", "Gambar berhasil diunggah.");
+            return "redirect:/gallery-saya";
+        } catch (IOException e) {
+            redirectAttributes.addFlashAttribute("error", "Gagal membaca file gambar.");
+            return "redirect:/unggah";
+        }
+    }
+
+    @GetMapping("/gallery-saya/ganti/{id}")
+    public String formGantiGambar(@PathVariable Long id, HttpSession session, Model model,
+            RedirectAttributes redirectAttributes) {
+        Long userId = (Long) session.getAttribute("userId");
+        String username = (String) session.getAttribute("username");
+        if (userId == null || username == null) {
+            return "redirect:/login?needLogin=true";
+        }
+
+        GambarDTO gambar = galeriRepository.findGambarByIdAndUserId(id, userId);
+        if (gambar == null) {
+            redirectAttributes.addFlashAttribute("error", "Gambar tidak ditemukan atau bukan milik Anda.");
+            return "redirect:/gallery-saya";
+        }
+
+        model.addAttribute("username", username);
+        model.addAttribute("gambar", gambar);
+        model.addAttribute("daftarSemuaTag", galeriRepository.findAllTagNames());
+        return "ganti-gambar";
+    }
+
+    @PostMapping("/gallery-saya/ganti/{id}")
+    public String prosesGantiGambar(
+            @PathVariable Long id,
+            @RequestParam(value = "fileGambar", required = false) MultipartFile fileGambar,
+            @RequestParam("deskripsi") String deskripsi,
+            @RequestParam(value = "tags", required = false) List<String> tags,
+            HttpSession session,
+            RedirectAttributes redirectAttributes) {
+
+        Long userId = (Long) session.getAttribute("userId");
+        if (userId == null) {
+            return "redirect:/login?needLogin=true";
+        }
+
+        String deskripsiBersih = deskripsi != null ? deskripsi.trim() : "";
+        if (deskripsiBersih.isEmpty() || deskripsiBersih.length() > 120) {
+            redirectAttributes.addFlashAttribute("error", "Deskripsi wajib diisi (maksimal 120 karakter).");
+            return "redirect:/gallery-saya/ganti/" + id;
+        }
+
+        if (tags == null || tags.isEmpty()) {
+            redirectAttributes.addFlashAttribute("error", "Pilih minimal satu tag untuk gambar ini.");
+            return "redirect:/gallery-saya/ganti/" + id;
+        }
+
+        byte[] newBytes = null;
+        if (fileGambar != null && !fileGambar.isEmpty()) {
+            String contentType = fileGambar.getContentType();
+            if (contentType == null || !contentType.startsWith("image/")) {
+                redirectAttributes.addFlashAttribute("error", "File pengganti harus berupa gambar.");
+                return "redirect:/gallery-saya/ganti/" + id;
+            }
+            try {
+                newBytes = fileGambar.getBytes();
+            } catch (IOException e) {
+                redirectAttributes.addFlashAttribute("error", "Gagal membaca file gambar baru.");
+                return "redirect:/gallery-saya/ganti/" + id;
+            }
+        }
+
+        boolean berhasil = galeriRepository.updateImageByUser(id, userId, newBytes, deskripsiBersih, tags);
+        if (!berhasil) {
+            redirectAttributes.addFlashAttribute("error", "Gambar tidak ditemukan atau bukan milik Anda.");
+            return "redirect:/gallery-saya";
+        }
+
+        redirectAttributes.addFlashAttribute("success", "Gambar berhasil diperbarui.");
+        return "redirect:/gallery-saya";
+    }
+
+    @PostMapping("/gallery-saya/hapus/{id}")
+    public String hapusGambar(@PathVariable Long id, HttpSession session, RedirectAttributes redirectAttributes) {
+        Long userId = (Long) session.getAttribute("userId");
+        if (userId == null) {
+            return "redirect:/login?needLogin=true";
+        }
+
+        boolean terhapus = galeriRepository.deleteImageByUser(id, userId);
+        if (terhapus) {
+            redirectAttributes.addFlashAttribute("success", "Gambar berhasil dihapus.");
+        } else {
+            redirectAttributes.addFlashAttribute("error", "Gambar tidak ditemukan atau bukan milik Anda.");
+        }
+        return "redirect:/gallery-saya";
     }
 
     @GetMapping("/detail-postingan")

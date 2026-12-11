@@ -44,9 +44,8 @@ document.addEventListener("DOMContentLoaded", () => {
         }
 
         const data = await response.json();
-
-        const card = form.closest(".kartu-galeri");
         const commentSection = form.closest(".bagian-komentar");
+
         if (commentSection) {
           let commentList = commentSection.querySelector(".daftar-komentar");
           if (!commentList) {
@@ -62,25 +61,13 @@ document.addEventListener("DOMContentLoaded", () => {
           author.className = "penulis-komentar";
           author.textContent = "@" + data.username;
 
-          const space = document.createTextNode(" ");
-
           const text = document.createElement("span");
           text.className = "teks-komentar";
-          text.textContent = data.isiComment;
+          text.textContent = " " + data.isiComment;
 
           item.appendChild(author);
-          item.appendChild(space);
           item.appendChild(text);
           commentList.appendChild(item);
-          commentList.scrollTop = commentList.scrollHeight;
-        }
-
-        if (card) {
-          const counter = card.querySelector(".penghitung-komentar");
-          if (counter) {
-            const currentCount = parseInt(counter.textContent, 10) || 0;
-            counter.textContent = (currentCount + 1) + " Komentar";
-          }
         }
 
         input.value = "";

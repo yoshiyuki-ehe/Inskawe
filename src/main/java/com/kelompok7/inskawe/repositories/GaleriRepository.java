@@ -235,4 +235,91 @@ public class GaleriRepository {
             return null;
         }
     }
+
+    // Ambil semua gambar milik user tertentu saja
+    public List<GambarDTO> findGambarByUserId(Long userId) {
+        String sql = """
+                SELECT i.id_img, a.username, i.description
+                FROM image i
+                JOIN account a ON i.id_user = a.id
+                WHERE i.id_user = ?
+                ORDER BY i.id_img DESC
+                """;
+        return jdbcTemplate.query(sql,
+                (rs, rowNum) -> mapToDto(rs.getLong("id_img"), rs.getString("username"), rs.getString("description")),
+                userId);
+    }
+
+    // Ambil 1 gambar hanya jika pemiliknya cocok dengan userId yang login
+    public GambarDTO findGambarByIdAndUserId(Long idImg, Long userId) {
+        String sql = """
+                SELECT i.id_img, a.username, i.description
+                FROM image i
+                JOIN account a ON i.id_user = a.id
+                WHERE i.id_img = ? AND i.id_user = ?
+                """;
+        List<GambarDTO> hasil = jdbcTemplate.query(sql,
+                (rs, rowNum) -> mapToDto(rs.getLong("id_img"), rs.getString("username"), rs.getString("description")),
+                idImg, userId);
+        return hasil.isEmpty() ? null : hasil.get(0);
+    }
+
+    // Simpan gambar baru beserta tag-nya
+    public void saveNewImage(Long userId, byte[] imageBytes, String description, List<String> tagNames) {
+        String insertSql = "INSERT INTO image (id_user, image, description) VALUES (?, ?, ?) RETURNING id_img";
+        Long newImgId = jdbcTemplate.queryForObject(insertSql, Long.class, userId, imageBytes, description);
+        if (newImgId != null) {
+            insertTagsForImage(newImgId, tagNames);
+        }
+    }
+
+    // Ganti gambar / deskripsi / tag hanya jika milik userId
+    public boolean updateImageByUser(Long idImg, Long userId, byte[] newImageBytes, String description, List<String> tagNames) {
+        int updated;
+        if (newImageBytes != null && newImageBytes.length > 0) {
+            String sql = "UPDATE image SET image = ?, description = ? WHERE id_img = ? AND id_user = ?";
+            updated = jdbcTemplate.update(sql, newImageBytes, description, idImg, userId);
+        } else {
+            String sql = "UPDATE image SET description = ? WHERE id_img = ? AND id_user = ?";
+            updated = jdbcTemplate.update(sql, description, idImg, userId);
+        }
+
+        if (updated > 0) {
+            jdbcTemplate.update("DELETE FROM image_tag WHERE id_img = ?", idImg);
+            insertTagsForImage(idImg, tagNames);
+            return true;
+        }
+        return false;
+    }
+
+    // Hapus gambar hanya jika milik userId (tag & komentar ikut terhapus karena ON DELETE CASCADE)
+    public boolean deleteImageByUser(Long idImg, Long userId) {
+        String sql = "DELETE FROM image WHERE id_img = ? AND id_user = ?";
+        return jdbcTemplate.update(sql, idImg, userId) > 0;
+    }
+
+    private void insertTagsForImage(Long idImg, List<String> tagNames) {
+        if (tagNames == null) {
+            return;
+        }
+        String findTagIdSql = "SELECT id_tag FROM tag WHERE name_tag = ?";
+        String insertImageTagSql = "INSERT INTO image_tag (id_img, id_tag) VALUES (?, ?)";
+        List<String> tagSudahDiproses = new ArrayList<>();
+
+        for (String tagName : tagNames) {
+            if (tagName == null || tagName.trim().isEmpty()) {
+                continue;
+            }
+            String bersih = tagName.trim();
+            if (tagSudahDiproses.contains(bersih)) {
+                continue;
+            }
+            tagSudahDiproses.add(bersih);
+
+            List<Long> tagIds = jdbcTemplate.queryForList(findTagIdSql, Long.class, bersih);
+            if (!tagIds.isEmpty()) {
+                jdbcTemplate.update(insertImageTagSql, idImg, tagIds.get(0));
+            }
+        }
+    }
 }
