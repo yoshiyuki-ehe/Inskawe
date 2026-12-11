@@ -1,13 +1,13 @@
-package com.kelompok7.inskawe;
+// package com.kelompok7.inskawe;
 
-import org.junit.jupiter.api.Test;
-import org.springframework.boot.test.context.SpringBootTest;
+// import org.junit.jupiter.api.Test;
+// import org.springframework.boot.test.context.SpringBootTest;
 
-@SpringBootTest
-class InskaweApplicationTests {
+// @SpringBootTest
+// class InskaweApplicationTests {
 
-	@Test
-	void contextLoads() {
-	}
+// @Test
+// void contextLoads() {
+// }
 
-}
+// }

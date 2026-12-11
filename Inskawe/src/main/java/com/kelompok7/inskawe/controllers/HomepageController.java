@@ -141,6 +141,8 @@ public class HomepageController {
         return "redirect:/detail-postingan?id=" + idImg;
     }
 
+
+    // ini bekas gw testing nanti kalo uda ada yang asli hapus aja
     @GetMapping("/login")
     public String simulasiLogin(HttpSession session) {
         session.setAttribute("username", "MacSherry");
