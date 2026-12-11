@@ -252,16 +252,11 @@ a {
 }
 
 .info-paginasi {
-  color: #9ca3af;
+  color: #aaaaaa;
   font-weight: normal;
   font-size: 14px;
   margin-top: -10px;
   margin-bottom: 18px;
-}
-
-.penghitung-komentar {
-  color: #9ca3af;
-  font-size: 12px;
 }
 
 .bagian-komentar {
@@ -269,7 +264,7 @@ a {
 }
 
 .daftar-komentar {
-  border-top: 1px solid #2b2f36;
+  border-top: 1px solid #464646;
   padding-top: 10px;
   margin-bottom: 10px;
   display: flex;
@@ -278,12 +273,12 @@ a {
 }
 
 .item-komentar {
-  font-size: 12.5px;
-  color: #d1d5db;
+  font-size: 13px;
+  color: #cccccc;
 }
 
 .penulis-komentar {
-  color: #f3f4f6;
+  color: white;
   margin-right: 6px;
 }
 
@@ -295,26 +290,26 @@ a {
 .input-komentar {
   flex: 1;
   background-color: #1e2126;
-  border: 1px solid #3f454f;
+  border: 1px solid #464646;
   border-radius: 5px;
   padding: 7px 10px;
-  color: #ffffff;
-  font-size: 12.5px;
+  color: white;
+  font-size: 13px;
 }
 
 .tombol-kirim-komentar {
-  background-color: #ffffff;
+  background-color: white;
   color: #202423;
-  border: none;
+  border-style: none;
   border-radius: 5px;
   padding: 7px 12px;
   font-weight: bold;
-  font-size: 12.5px;
+  font-size: 13px;
   cursor: pointer;
 }
 
 .tombol-kirim-komentar:hover {
-  background-color: #e5e7eb;
+  background-color: #dcdcdc;
 }
 
 .paginasi-galeri {
@@ -328,24 +323,24 @@ a {
 }
 
 .tombol-halaman {
-  background-color: #16191e;
-  color: #d1d5db;
-  border: 1px solid #3f454f;
+  background-color: #202423;
+  color: #cccccc;
+  border: 1px solid #464646;
   padding: 8px 14px;
-  border-radius: 6px;
+  border-radius: 5px;
   font-size: 14px;
-  font-weight: 600;
+  font-weight: bold;
   cursor: pointer;
 }
 
 .tombol-halaman:hover {
-  background-color: #252930;
-  color: #ffffff;
+  background-color: #2e3332;
+  color: white;
 }
 
 .tombol-halaman.aktif {
-  background-color: #ffffff;
-  border-color: #ffffff;
+  background-color: white;
+  border-color: white;
   color: #202423;
 }
 
@@ -357,20 +352,20 @@ a {
   text-decoration: none;
 }
 
-/* Form Unggah & Ganti Gambar */
 .kartu-form-gambar {
   background-color: #16191e;
-  border: 1px solid #2b2f36;
+  border: 1px solid #464646;
   border-radius: 10px;
-  padding: 24px;
+  padding: 20px;
+  width: 93%;
   max-width: 720px;
-  margin: 0 auto 48px auto;
+  margin-bottom: 40px;
 }
 
 .form-unggah {
   display: flex;
   flex-direction: column;
-  gap: 18px;
+  gap: 16px;
 }
 
 .grup-input {
@@ -381,19 +376,19 @@ a {
 
 .label-input {
   font-size: 14px;
-  font-weight: 600;
-  color: #f3f4f6;
+  font-weight: bold;
+  color: white;
 }
 
 .input-file,
 .input-textarea {
-  background-color: #111419;
-  border: 1px solid #3f454f;
-  border-radius: 6px;
-  padding: 10px 12px;
-  color: #ffffff;
+  background-color: #1e2126;
+  border: 1px solid #464646;
+  border-radius: 5px;
+  padding: 10px;
+  color: white;
   font-size: 14px;
-  font-family: inherit;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
 }
 
 .input-textarea {
@@ -401,64 +396,65 @@ a {
 }
 
 .catatan-kecil {
-  font-size: 12.5px;
-  color: #9ca3af;
+  font-size: 12px;
+  color: #787878;
 }
 
 .aksi-form {
   display: flex;
-  gap: 12px;
+  gap: 10px;
   margin-top: 6px;
 }
 
 .tombol-aksen {
-  background-color: #ffffff;
+  background-color: white;
   color: #202423;
-  border: none;
-  border-radius: 6px;
-  padding: 10px 18px;
+  border-style: none;
+  border-radius: 5px;
+  padding: 10px 16px;
   font-size: 14px;
   font-weight: bold;
   cursor: pointer;
-  text-decoration: none;
   display: inline-block;
 }
 
 .tombol-aksen:hover {
-  background-color: #e5e7eb;
+  background-color: #dcdcdc;
 }
 
 .form-keluar {
-  margin: 0;
+  margin: 0px;
 }
 
 .form-hapus {
-  margin: 0;
+  margin: 0px;
   flex: 1;
 }
 
 .pesan-error {
-  background-color: #3b1d1d;
-  border: 1px solid #7f1d1d;
-  color: #fecaca;
+  background-color: #3b1e1e;
+  border: 1px solid #8c3030;
+  color: #f5c2c2;
   padding: 10px 14px;
-  border-radius: 6px;
+  border-radius: 5px;
   font-size: 14px;
   margin-bottom: 16px;
+  width: 93%;
 }
 
 .pesan-sukses {
-  background-color: #1b3324;
-  border: 1px solid #14532d;
-  color: #bbf7d0;
+  background-color: #1d3525;
+  border: 1px solid #2d6b43;
+  color: #bfe8cc;
   padding: 10px 14px;
-  border-radius: 6px;
+  border-radius: 5px;
   font-size: 14px;
   margin-bottom: 16px;
+  width: 93%;
 }
 
-/* Galeri Saya: Tombol Ganti & Hapus */
 .baris-judul-galeri {
+  width: 93%;
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -475,32 +471,31 @@ a {
   flex: 1;
   text-align: center;
   padding: 8px 12px;
-  border-radius: 6px;
+  border-radius: 5px;
   font-size: 13px;
   font-weight: bold;
   cursor: pointer;
-  border: none;
-  text-decoration: none;
+  border-style: none;
 }
 
 .tombol-ganti {
-  background-color: #252930;
-  color: #f3f4f6;
-  border: 1px solid #3f454f;
+  background-color: #202423;
+  color: white;
+  border: 1px solid #464646;
 }
 
 .tombol-ganti:hover {
-  background-color: #323842;
+  background-color: #2e3332;
 }
 
 .tombol-hapus {
   width: 100%;
-  background-color: #7f1d1d;
-  color: #fecaca;
+  background-color: #7d2424;
+  color: white;
 }
 
 .tombol-hapus:hover {
-  background-color: #991b1b;
+  background-color: #962c2c;
 }
 
 .preview-gambar-lama {
@@ -510,8 +505,8 @@ a {
 .gambar-preview {
   max-width: 100%;
   max-height: 260px;
-  border-radius: 8px;
-  border: 1px solid #2b2f36;
+  border-radius: 6px;
+  border: 1px solid #464646;
   margin-top: 8px;
   display: block;
 }
