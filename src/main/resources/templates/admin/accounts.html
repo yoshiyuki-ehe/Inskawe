@@ -4,18 +4,12 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Account Management</title>
-    <link rel="stylesheet" href="/style.css">
+    <link rel="stylesheet" th:href="@{/css/admin.css}">   
     <script th:src="@{/js/account.js}" defer></script>
 </head>
 <body>
-    <header class="sidebar">
-        <a class="brand">INSKAWE ADMIN</a>
-        <nav class="navigation">
-            <a class="nav-link active" href="/admin/accounts" aria-current="page">Accounts</a>
-            <a class="nav-link" href="/admin/tags">Tags</a>
-        </nav>
-    </header>
-
+    <div th:replace="~{fragments/admin-sidebar :: sidebar}"></div>
+    
     <main class="page-content">
         <section class="page-heading">
             <h1>Account Management</h1>
@@ -62,7 +56,7 @@
                 <th class="role">Role</th>
                 <th class="email">Email</th>
             </tr>
-            <tr th:each="row : ${users}">   
+            <tr th:each="row : ${users}">
                 <td th:text="${row.id}"></td>
                 <td th:text="${row.username}"></td>
                 <td th:text="${row.full_name}"></td>

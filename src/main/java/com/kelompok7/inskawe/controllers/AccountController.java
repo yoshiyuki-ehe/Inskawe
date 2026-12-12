@@ -15,16 +15,13 @@ import com.kelompok7.inskawe.models.UserData;
 import com.kelompok7.inskawe.repositories.implementations.JdbcAccountRepository;
 
 @Controller
-@RequestMapping("/admin")
+@RequestMapping("/admin/account")
 public class AccountController {
     private static final int PAGE_SIZE = 10;
     
     @Autowired 
-    private final JdbcAccountRepository accountRepository;
+    private JdbcAccountRepository accountRepository;
 
-    public AccountController(JdbcAccountRepository accountRepository) {
-        this.accountRepository = accountRepository;
-    }
 
     @GetMapping("/accounts")
     public String accounts(
@@ -49,6 +46,13 @@ public class AccountController {
         model.addAttribute("currentPage", currentPage);
         model.addAttribute("totalPages", totalPages);
         return "admin_accounts";
+    }
+    @GetMapping
+    public String accounts(Model model) {
+        List<UserData> users = accountRepository.findAllUsers();
+        model.addAttribute("users", users);
+        model.addAttribute("account", "account");
+        return "admin/accounts";
     }
 
     @PostMapping("/accounts/delete")

@@ -1,0 +1,93 @@
+:root {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    --primary-dark: #050608;
+    --secondary-dark: #111317;
+    --primary-white: #fff;
+    --gray: #626262;
+    --button: #2563EB;
+    --sidebar-width: 20%;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    color: var(--primary-white);
+}
+
+body {
+    width: 100%;
+    min-height: 100vh;
+    margin: 0;
+    background-color: var(--primary-dark);
+}
+
+a{
+    text-decoration: none;
+}
+
+input{
+    color: var(--primary-dark);
+}
+
+input[type="button"], input[type="submit"], button{
+    cursor: pointer;
+}
+
+.flex{
+    display: flex;
+}
+
+header{
+    text-align: left;
+
+    h1{
+        font-size: 2rem;
+    }
+
+    span{
+        color: var(--gray);
+    }
+}
+
+.pie-chart-container{
+    margin: 1.5rem 0;
+    padding-bottom: 1.5rem;
+    display: flex;
+    justify-content: space-around;
+
+    .pie-chart-card{
+        padding: 1rem;
+        background-color: var(--secondary-dark);
+        border-radius: 8px;
+
+        h1{
+            text-align: center;
+        }
+
+        canvas{
+            margin: 1.5rem 0;
+        }
+
+        .pie-chart-legend{
+            row-gap: .5rem;
+            flex-direction: column;
+
+            .legend-item{
+                align-items: center;
+
+                .legend-color{
+                    display: inline-block;
+                    width: 18px;
+                    height: 18px;
+                    border-radius: 50%;
+                }
+
+                .legend-values{
+                    margin-left: .5rem;
+                    font-weight: semi-bold;
+                }
+            }
+        }
+    }
+}
