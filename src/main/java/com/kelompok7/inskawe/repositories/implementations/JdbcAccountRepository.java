@@ -127,4 +127,10 @@ public class JdbcAccountRepository implements AccountRepository{
         String sql = "select id, username, full_name, role, email from account where full_name ILIKE ?";
         return jdbcTemplate.query(sql, this::rowToUserDataMapper, fullName);
     }
+
+    //create user
+    public boolean createUser(UserData user) {
+        String sql = "insert into account (username, full_name, role, email, password) values (?, ?, ?, ?, ?)";
+        return jdbcTemplate.update(sql, user.getUsername(), user.getFull_name(), user.getRole(), user.getEmail(), user.getPassword()) > 0;
+    }
 }

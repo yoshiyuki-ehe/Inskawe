@@ -19,7 +19,7 @@
         <div th:if="${successMessage}" class="alert alert-success" role="alert" th:text="${successMessage}"></div>
         <div th:if="${errorMessage}" class="alert alert-error" role="alert" th:text="${errorMessage}"></div>
         <section class="page-actions">
-            <form action="/admin/accounts" method="get">
+            <form th:action="@{/admin/accounts}" method="get">
                 <label for="account-search">Cari akun</label>
                 <input
                     id="account-search"
@@ -76,16 +76,53 @@
                 Selanjutnya
             </a>
         </nav>
-        <form action="/admin/accounts/delete" method="post">
-            <label for="delete-account-id">Delete Account By</label>
-            <select id="account-search-by" name="deleteBy">
-                <option value="id" th:selected="${deleteBy == 'id'}">ID</option>
-                <option value="username" th:selected="${deleteBy == 'username'}">Username</option>
-                <option value="fullName" th:selected="${deleteBy == 'fullName'}">Full Name</option>
-            </select>
-            <input id="delete-account" name="account" type="text">
-            <button type="submit" id="delete-btn">Delete</button>
-        </form>
+        <section class="delete-account">
+            <h2>Delete Account</h2>
+            <form th:action="@{/admin/accounts/delete}" method="post">
+                <label for="delete-account-by">
+                    Delete by
+                    <select id="delete-account-by" name="deleteBy">
+                        <option value="id" th:selected="${deleteBy == 'id'}">ID</option>
+                        <option value="username" th:selected="${deleteBy == 'username'}">Username</option>
+                        <option value="fullName" th:selected="${deleteBy == 'fullName'}">Full Name</option>
+                    </select>
+                </label>
+                <label for="delete-account">
+                    Account
+                    <input id="delete-account" name="account" type="text" th:value="${account}" required>
+                </label>
+                <button type="submit" id="delete-btn">Delete</button>
+            </form>
+        </section>
+        <section class="create-account">
+            <h2>Create Account</h2>
+            <form th:action="@{/admin/accounts/create}" method="post">
+                <label for="create-account-username">
+                    Username
+                    <input id="create-account-username" name="username" type="text" th:value="${username}" required>
+                </label>
+                <label for="create-account-role">
+                    Role
+                    <select id="create-account-role" name="role" required>
+                        <option value="USER" th:selected="${role == 'USER'}">User</option>
+                        <option value="ADMIN" th:selected="${role == 'ADMIN'}">Admin</option>
+                    </select>
+                </label>
+                <label for="create-account-email">
+                    Email
+                    <input id="create-account-email" name="email" type="email" th:value="${email}" required>
+                </label>
+                <label for="create-account-full-name">
+                    Full name
+                    <input id="create-account-full-name" name="full_name" type="text" th:value="${full_name}" required>
+                </label>
+                <label for="create-account-password">
+                    Password
+                    <input id="create-account-password" name="password" type="password" th:value="${password}" autocomplete="new-password" required>
+                </label>
+                <button type="submit" id="create-btn">Create account</button>
+            </form>
+        </section>
     </main>
 </body>
 </html>

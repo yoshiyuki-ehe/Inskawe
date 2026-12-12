@@ -60,5 +60,28 @@ public class AccountController {
         }
         return "redirect:/admin/accounts";
     }
+
+    @PostMapping("/create")
+    public String createUser(
+        @RequestParam("username") String username,
+        @RequestParam("full_name") String fullName,
+        @RequestParam("role") String role,
+        @RequestParam("email") String email,
+        @RequestParam("password") String password,
+        RedirectAttributes redirectAttributes) {
+        UserData newUser = new UserData();
+        newUser.setUsername(username);
+        newUser.setFull_name(fullName);
+        newUser.setRole(role);
+        newUser.setEmail(email);
+        newUser.setPassword(password);
+
+        if (accountRepository.createUser(newUser)) {
+            redirectAttributes.addFlashAttribute("successMessage", "Akun berhasil dibuat: " + username);
+        } else {
+            redirectAttributes.addFlashAttribute("errorMessage", "Gagal membuat akun; mungkin username sudah ada.");
+        }
+        return "redirect:/admin/accounts";
+    }
 }
 
