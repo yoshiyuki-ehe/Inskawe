@@ -4,13 +4,14 @@ import jakarta.servlet.http.HttpSession;
 
 import java.util.List;
 
+import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestParam;
-
+import org.springframework.http.MediaType;
 import com.kelompok7.inskawe.models.GambarDTO;
 import com.kelompok7.inskawe.repositories.GaleriRepository;
 
@@ -109,14 +110,13 @@ public class HomepageController {
     }
 
     @GetMapping("/gambar/{id}")
-    public org.springframework.http.ResponseEntity<byte[]> tampilkanGambar(
-            @org.springframework.web.bind.annotation.PathVariable Long id) {
+    public ResponseEntity<byte[]> tampilkanGambar(@PathVariable Long id) {
         byte[] data = galeriRepository.findImageBytesById(id);
         if (data == null || data.length == 0) {
-            return org.springframework.http.ResponseEntity.notFound().build();
+            return ResponseEntity.notFound().build();
         }
-        return org.springframework.http.ResponseEntity.ok()
-                .contentType(org.springframework.http.MediaType.IMAGE_JPEG)
+        return ResponseEntity.ok()
+                .contentType(MediaType.IMAGE_JPEG)
                 .body(data);
     }
 
