@@ -90,7 +90,15 @@
                                 </div>
                             </th>
                             <th>
-                                Action
+                                <div class="flex">
+                                    Action
+                                    <a th:href="@{ /admin/tag(page=${currentPage}) }"
+                                        class="reset-button">
+                                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" height="18px" width="18px" fill="#FDF3D0">
+                                            <path d="M20.56,25.86v-2.5h7.22v2.5H20.56ZM23.61,35V32.81H20.56v-2.5h3.06V28.11h2.5V35h-2.5Zm4.17-2.19v-2.5H35v2.5H27.78Zm1.67-4.72V21.17h2.5v2.19H35v2.5H31.94v2.22h-2.5Zm5.29-10.86H31.86q-1-4.06-4.26-6.75T20,7.78q-5.11,0-8.66,3.56T7.78,20q0,3.25 1.52,5.93t4.03,4.32V25.56h2.78V35H6.67V32.22h4.67q-2.89-2.03-4.61-5.23T5,20q0-3.13 1.19-5.85T9.4,9.4t4.75-3.21T20,5q5.51,0 9.63,3.49t5.1,8.73Z"/>
+                                        </svg>
+                                    </a>
+                                </div>
                             </th>
                         </tr>
                     </thead>

@@ -1,5 +1,6 @@
 package com.kelompok7.inskawe.controllers;
 
+import java.util.ArrayList;
 import java.util.List;
 
 import org.springframework.beans.factory.annotation.Autowired;
@@ -34,16 +35,23 @@ public class TagController {
         @RequestParam(defaultValue = "1") int page,
         Model model) {
 
-        System.out.println("\n ============= tags() ============= ");
-        System.out.println("Keyword: " + keyword);
-        System.out.println("Name: " + name);
-        System.out.println("TotalLikes: " + totalLikes);
-        System.out.println("TotalUsed: " + totalUsed);
-        System.out.println("Current page: " + page);
+        int totalPages = tagService.getTotalPages();
         
+        if(keyword.trim().isBlank()) keyword = null;
+        if(name.trim().isBlank()) name = null;
+        if(totalLikes.trim().isBlank()) totalLikes = null;
+        if(totalUsed.trim().isBlank()) totalUsed = null;
+
+        if(page < 0 || page > totalPages) return "redirect:/error";
+
+        if(totalLikes != null && !(totalLikes.trim().equals("asc") || totalLikes.trim().equals("desc"))) 
+            return "redirect:/error";
+
+        if(totalUsed != null && !(totalUsed.trim().equals("asc") || totalUsed.trim().equals("desc"))) 
+            return "redirect:/error";
+
         List<Tag> tags = tagService.getTags(keyword, name, totalLikes, totalUsed, page);
         
-        int totalPages = tagService.getTotalPages();
         model.addAttribute("tags", tags);
         model.addAttribute("keyword", keyword);
         model.addAttribute("name", name);
@@ -64,21 +72,29 @@ public class TagController {
             model.addAttribute("isSuccess", isSuccess);
         }
 
-        System.out.println(isSuccess ? "Tag was created successfully" : "something went wrong with CREATION");
         return "redirect:/admin/tag";
     }
 
     @PostMapping("/edit") 
-    public String updateTag(long id, String nameTag){
+    public String updateTag(long id, String nameTag, Model model){
+        if(nameTag == null || nameTag.trim().isBlank())
+            return "redirect:/error";
+        
         boolean isSuccess = this.tagService.updateTag(id, nameTag.toLowerCase());
-        System.out.println(isSuccess ? "Tag: " + id + " was updated successfully" : "something went wrong with UPDATE");
+
+        if(!isSuccess) 
+            return "redirect:/error";
+
         return "redirect:/admin/tag";
     }
 
     @PostMapping("/delete")
     public String deleteTag(long id){
         boolean isSuccess = this.tagService.deleteTag(id);
-        System.out.println(isSuccess ? "Tag: " + id + " was deleted successfully" : "something went wrong with DELETEION");
+
+        if(!isSuccess)
+            return "redirect:/error";
+        
         return "redirect:/admin/tag";
     }
 }

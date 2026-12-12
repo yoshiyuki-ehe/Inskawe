@@ -4,6 +4,7 @@
 
 initSearchBar();
 initModal();
+initSubmitModalListener();
 initCreateListener();
 initUpdateDeleteListener();
 
@@ -45,6 +46,10 @@ function initModal(){
     const closeModal = document.getElementById("modal-close");
     closeModal.addEventListener("click", () => {
         modal.classList.add("hidden");
+        const form = document.querySelector("#tag-form");
+        form.reset();
+        const errorMsg = document.querySelector(".error-msg");
+        errorMsg.textContent = "";
     });
 }
 
@@ -53,7 +58,7 @@ function initModal(){
  */
 function initCreateListener(){
     const createBtn = document.querySelector(".create-button");
-    createBtn.addEventListener("click", setupModal("Create Tag", "Create", "/admin/tag/save", "", ""));
+    createBtn.addEventListener("click", () => setupModal("Create Tag", "Create", "/admin/tag/save", "", ""));
 }
 
 /**
@@ -76,12 +81,49 @@ function initUpdateDeleteListener(){
             const name = row.children[0].textContent;
             
             setupModal("Edit Tag", "Edit", "/admin/tag/edit", id, name);
-                
-            modal.classList.remove("hidden");
+
         } else if(button.matches(".delete-button")){
             if(confirm("Are you sure ?")) remove(id);
         }
     });
+}
+
+/**
+ * Init listener submit to form
+ */
+function initSubmitModalListener(){
+    const modal = document.querySelector("#tag-form");
+    modal.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const input = document.getElementById("modal-name-tag-input");
+
+        const row = document.querySelector("#tag-form .row");
+
+        if(!isEmptyFiled(input, "Name cant be empty", row)){
+            modal.submit();
+        }
+    });
+}
+
+/**
+ * Check if input field empty ?
+ * @param {HTMLInputElement} input 
+ * @param {String} msg 
+ * @param {HTMLElement} parent 
+ * @returns Boolean
+ */
+function isEmptyFiled(input, msg, parent){
+    if(!input.value.trim()) {
+        const span = document.createElement("span");
+        span.textContent = msg;
+        span.style.color = "#8B1A10";
+        span.classList.add("error-msg");
+
+        parent.after(span);
+        return true;
+    }
+
+    return false;
 }
 
 /**

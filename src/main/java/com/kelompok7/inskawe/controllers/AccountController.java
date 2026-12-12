@@ -16,11 +16,8 @@ import com.kelompok7.inskawe.repositories.implementations.JdbcAccountRepository;
 public class AccountController {
     
     @Autowired 
-    private final JdbcAccountRepository accountRepository;
+    private JdbcAccountRepository accountRepository;
 
-    public AccountController(JdbcAccountRepository accountRepository) {
-        this.accountRepository = accountRepository;
-    }
 
     @GetMapping
     public String accounts(Model model) {
