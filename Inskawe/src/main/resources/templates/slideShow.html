@@ -44,11 +44,6 @@
             </div>
 
 
-            <div class="indikator-dots" th:if="${total > 1}">
-                <label class="dot" th:each="gambar, iterStat : ${gambarSlideshow}"
-                    th:for="'slide-' + ${iterStat.index}"></label>
-            </div>
-
         </div>
 
         <div class="slideshow-wrapper" th:if="${#lists.isEmpty(gambarSlideshow)}">

@@ -13,7 +13,6 @@ a {
     text-decoration: none;
 }
 
-/* --- Navbar --- */
 .container-navbar-inner {
     padding: 14px 40px;
     display: flex;
@@ -43,12 +42,10 @@ a {
     opacity: 0.9;
 }
 
-/* --- Banner Slideshow --- */
 .container-banner {
     position: relative;
     width: 100%;
-    height: calc(100vh - 64px);
-    min-height: 520px;
+    height: 440px;
     overflow: hidden;
     background-color: #0a0c0f;
 }
@@ -56,24 +53,18 @@ a {
 .slideshow-wrapper {
     position: relative;
     width: 100%;
-    height: 440px;
+    height: 100%;
 }
 
-/* Sembunyikan radio button asli */
-.radio-slide {
-    display: none;
-}
 
 .slide-item {
     position: absolute;
     inset: 0;
-    opacity: 0;
-    transition: opacity 0.6s ease-in-out;
-    pointer-events: none;
+    display: none;
 }
 
 .slide-aktif-default {
-    opacity: 1;
+    display: block;
 }
 
 .slide-kosong {
@@ -85,8 +76,6 @@ a {
     height: 100%;
     object-fit: cover;
     display: block;
-    object-fit: cover;
-    display: block;
 }
 
 .overlay-gelap {
@@ -95,91 +84,15 @@ a {
     background: radial-gradient(circle at center, rgba(17, 20, 25, 0.55) 0%, rgba(10, 12, 15, 0.85) 100%);
 }
 
-
+/* Tampilkan slide aktif langsung tanpa animasi fade */
 #slide-0:checked~.slide-item:nth-of-type(1),
 #slide-1:checked~.slide-item:nth-of-type(2),
 #slide-2:checked~.slide-item:nth-of-type(3),
 #slide-3:checked~.slide-item:nth-of-type(4),
 #slide-4:checked~.slide-item:nth-of-type(5) {
-    opacity: 1;
-    pointer-events: auto;
-}
-
-/* --- Konten Hero Tengah --- */
-.konten-hero {
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-    text-align: center;
-    z-index: 3;
-    width: 90%;
-    max-width: 680px;
-}
-
-.judul-hero {
-    font-size: 44px;
-    font-weight: bold;
-    margin: 0 0 14px 0;
-    color: #ffffff;
-    text-shadow: 0 2px 12px rgba(0, 0, 0, 0.6);
-}
-
-.subjudul-hero {
-    font-size: 17px;
-    color: #d1d5db;
-    line-height: 1.6;
-    margin: 0 0 28px 0;
-}
-
-.tombol-utama-putih {
-    display: inline-block;
-    background-color: #ffffff;
-    color: #111419;
-    font-weight: bold;
-    font-size: 16px;
-    padding: 14px 32px;
-    border-radius: 10px;
-    transition: transform 0.15s ease, background-color 0.15s ease;
-}
-
-.tombol-utama-putih:hover {
-    transform: scale(1.03);
-    background-color: #f3f4f6;
-}
-
-/* --- Kredit Karya di Kiri Bawah --- */
-.info-karya-slide {
-    position: absolute;
-    bottom: 24px;
-    left: 32px;
-    z-index: 3;
-    max-width: 420px;
-    background-color: rgba(17, 20, 25, 0.65);
-    border: 1px solid rgba(255, 255, 255, 0.15);
-    backdrop-filter: blur(6px);
-    padding: 12px 16px;
-    border-radius: 10px;
-}
-
-.author-slide {
-    font-size: 13px;
-    font-weight: bold;
-    color: #ffffff;
     display: block;
-    margin-bottom: 4px;
 }
 
-.deskripsi-slide {
-    font-size: 12px;
-    color: #d1d5db;
-    margin: 0;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-}
-
-/* --- Tombol Panah Kiri / Kanan (<label>) --- */
 .tombol-nav-slide {
     position: absolute;
     top: 50%;
@@ -195,9 +108,6 @@ a {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    cursor: pointer;
-    user-select: none;
-    transition: background-color 0.15s ease;
 }
 
 .tombol-nav-slide:hover {
@@ -212,36 +122,7 @@ a {
     right: 24px;
 }
 
-/* --- Indikator Dots --- */
-.indikator-dots {
-    position: absolute;
-    bottom: 24px;
-    left: 50%;
-    transform: translateX(-50%);
-    z-index: 4;
-    display: flex;
-    gap: 10px;
-}
 
-.dot {
-    width: 10px;
-    height: 10px;
-    border-radius: 50%;
-    background-color: rgba(255, 255, 255, 0.35);
-    cursor: pointer;
-    transition: background-color 0.2s ease, transform 0.2s ease;
-}
-
-#slide-0:checked~.indikator-dots .dot:nth-child(1),
-#slide-1:checked~.indikator-dots .dot:nth-child(2),
-#slide-2:checked~.indikator-dots .dot:nth-child(3),
-#slide-3:checked~.indikator-dots .dot:nth-child(4),
-#slide-4:checked~.indikator-dots .dot:nth-child(5) {
-    background-color: #ffffff;
-    transform: scale(1.2);
-}
-
-/* --- Bagian About Us Minimalis --- */
 .container-about-us {
     background-color: #000000;
     color: #ffffff;
