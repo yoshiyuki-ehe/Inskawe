@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <title>Inskawe — Selamat Datang</title>
+    <link rel="stylesheet" th:href="@{/css/slideShow.css}">
+</head>
+
+<body>
+
+    <header class="main-navbar">
+        <div class="container-navbar-inner">
+            <a th:href="@{/}" class="logo">Inskawe</a>
+
+            <nav class="menu-navigasi">
+                <a th:href="@{/login}" class="tombol-putih">Login</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container-banner">
+
+        <div class="slideshow-wrapper" th:unless="${#lists.isEmpty(gambarSlideshow)}"
+            th:with="total=${#lists.size(gambarSlideshow)}">
+
+
+            <input type="radio" name="banner-slide" class="radio-slide" th:each="gambar, iterStat : ${gambarSlideshow}"
+                th:id="'slide-' + ${iterStat.index}" th:checked="${iterStat.index == 0}">
+
+
+            <div class="slide-item" th:each="gambar, iterStat : ${gambarSlideshow}"
+                th:with="prevIdx=${(iterStat.index - 1 + total) % total}, nextIdx=${(iterStat.index + 1) % total}">
+
+                <img th:src="@{/gambar/{id}(id=${gambar.idImg})}" alt="Karya Komunitas" class="gambar-slide">
+
+                <div class="overlay-gelap"></div>
+
+
+                <label th:if="${total > 1}" th:for="'slide-' + ${prevIdx}"
+                    class="tombol-nav-slide prev">&#10094;</label>
+
+                <label th:if="${total > 1}" th:for="'slide-' + ${nextIdx}"
+                    class="tombol-nav-slide next">&#10095;</label>
+            </div>
+
+
+            <div class="indikator-dots" th:if="${total > 1}">
+                <label class="dot" th:each="gambar, iterStat : ${gambarSlideshow}"
+                    th:for="'slide-' + ${iterStat.index}"></label>
+            </div>
+
+        </div>
+
+        <div class="slideshow-wrapper" th:if="${#lists.isEmpty(gambarSlideshow)}">
+            <div class="slide-item slide-aktif-default slide-kosong">
+                <div class="overlay-gelap"></div>
+            </div>
+        </div>
+
+    </main>
+
+
+    <footer class="container-about-us">
+        <div class="container-about-dalam">
+            <h2 class="judul-about-us">About us</h2>
+            <p class="deskripsi-about-us">Inskawe adalah Instagram tapi KW</p>
+            <p class="deskripsi-about-us anggota-tim">
+                Audrey Marcella - Eugenius Steven Leif - Kenneth Jonathan Harianto - Cavell Gunawan
+            </p>
+        </div>
+    </footer>
+
+</body>
+
+</html>

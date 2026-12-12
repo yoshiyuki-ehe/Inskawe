@@ -33,6 +33,14 @@ public class HomepageController {
             Model model) {
 
         String username = (String) session.getAttribute("username");
+        if (username == null) {
+            List<GambarDTO> semuaGambar = galeriRepository.findAllGambar();
+            // Ambil maksimal 5 gambar terbaru untuk slideshow
+            List<GambarDTO> gambarSlideshow = semuaGambar.stream().limit(5).toList();
+            model.addAttribute("gambarSlideshow", gambarSlideshow);
+            return "slideShow";
+        }
+
         List<GambarDTO> daftarGambar = galeriRepository.getFilteredGambar(keyword, tags, sort);
         List<String> daftarSemuaTag = galeriRepository.findAllTagNames();
 
@@ -140,7 +148,6 @@ public class HomepageController {
 
         return "redirect:/detail-postingan?id=" + idImg;
     }
-
 
     // ini bekas gw testing nanti kalo uda ada yang asli hapus aja
     @GetMapping("/login")
