@@ -15,7 +15,7 @@ import com.kelompok7.inskawe.models.UserData;
 import com.kelompok7.inskawe.repositories.implementations.JdbcAccountRepository;
 
 @Controller
-@RequestMapping("/admin/account")
+@RequestMapping("/admin/accounts")
 public class AccountController {
     private static final int PAGE_SIZE = 10;
     
@@ -23,7 +23,7 @@ public class AccountController {
     private JdbcAccountRepository accountRepository;
 
 
-    @GetMapping("/accounts")
+    @GetMapping
     public String accounts(
             @RequestParam(defaultValue = "id") String sort,
             @RequestParam(defaultValue = "asc") String direction,
@@ -45,17 +45,10 @@ public class AccountController {
         model.addAttribute("searchBy", searchBy);
         model.addAttribute("currentPage", currentPage);
         model.addAttribute("totalPages", totalPages);
-        return "admin_accounts";
-    }
-    @GetMapping
-    public String accounts(Model model) {
-        List<UserData> users = accountRepository.findAllUsers();
-        model.addAttribute("users", users);
-        model.addAttribute("account", "account");
         return "admin/accounts";
     }
 
-    @PostMapping("/accounts/delete")
+    @PostMapping("/delete")
     public String deleteUser(
         @RequestParam(defaultValue = "id") String deleteBy,
         @RequestParam("account") String account,
