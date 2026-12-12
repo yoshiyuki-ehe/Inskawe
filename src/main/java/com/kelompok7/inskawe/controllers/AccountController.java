@@ -3,6 +3,7 @@ package com.kelompok7.inskawe.controllers;
 import java.util.List;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -21,6 +22,9 @@ public class AccountController {
     
     @Autowired 
     private JdbcAccountRepository accountRepository;
+
+    @Autowired
+    private PasswordEncoder passwordEncoder;
 
 
     @GetMapping
@@ -45,6 +49,8 @@ public class AccountController {
         model.addAttribute("searchBy", searchBy);
         model.addAttribute("currentPage", currentPage);
         model.addAttribute("totalPages", totalPages);
+
+        model.addAttribute("account", "account");
         return "admin/accounts";
     }
 
@@ -74,7 +80,7 @@ public class AccountController {
         newUser.setFull_name(fullName);
         newUser.setRole(role);
         newUser.setEmail(email);
-        newUser.setPassword(password);
+        newUser.setPassword(passwordEncoder.encode(password));
 
         if (accountRepository.createUser(newUser)) {
             redirectAttributes.addFlashAttribute("successMessage", "Akun berhasil dibuat: " + username);
