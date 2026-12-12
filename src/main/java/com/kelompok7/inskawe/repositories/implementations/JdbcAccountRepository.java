@@ -29,7 +29,13 @@ public class JdbcAccountRepository {
     }
 
     //Get Method
-    public List<UserData> findUsers(String sort, String direction, String keyword, String searchBy){
+    public List<UserData> findUsers(
+            String sort,
+            String direction,
+            String keyword,
+            String searchBy,
+            int limit,
+            long offset) {
         String column = switch (sort.toLowerCase()) {
             case "id" -> "id";
             case "username" -> "username";
@@ -42,6 +48,28 @@ public class JdbcAccountRepository {
             default -> throw new IllegalArgumentException("Unsupported sort direction: " + direction);
         };
 
+        StringBuilder sql = new StringBuilder("select id, username, full_name, role, email from account");
+        List<Object> parameters = new ArrayList<>();
+        appendSearchFilter(sql, parameters, keyword, searchBy);
+        sql.append(" order by ").append(column).append(" ").append(order)
+                .append(", id ASC limit ? offset ?");
+        parameters.add(limit);
+        parameters.add(offset);
+        return jdbcTemplate.query(sql.toString(), this::rowToUserDataMapper, parameters.toArray());
+    }
+
+    public long countUsers(String keyword, String searchBy) {
+        StringBuilder sql = new StringBuilder("select count(*) from account");
+        List<Object> parameters = new ArrayList<>();
+        appendSearchFilter(sql, parameters, keyword, searchBy);
+        return jdbcTemplate.queryForObject(sql.toString(), Long.class, parameters.toArray());
+    }
+
+    private void appendSearchFilter(
+            StringBuilder sql,
+            List<Object> parameters,
+            String keyword,
+            String searchBy) {
         String condition = switch (searchBy) {
             case "all" -> "(username ILIKE ? OR full_name ILIKE ? OR CAST(id AS TEXT) ILIKE ?)";
             case "username" -> "username ILIKE ?";
@@ -50,8 +78,6 @@ public class JdbcAccountRepository {
             default -> throw new IllegalArgumentException("Unsupported account search field: " + searchBy);
         };
 
-        StringBuilder sql = new StringBuilder("select id, username, full_name, role, email from account");
-        List<Object> parameters = new ArrayList<>();
         String searchTerm = keyword.trim();
         if (!searchTerm.isEmpty()) {
             sql.append(" where ").append(condition);
@@ -62,7 +88,17 @@ public class JdbcAccountRepository {
                 default -> throw new IllegalArgumentException("Unsupported account search field: " + searchBy);
             }
         }
-        sql.append(" order by ").append(column).append(" ").append(order);
-        return jdbcTemplate.query(sql.toString(), this::rowToUserDataMapper, parameters.toArray());
+    }
+
+    //Delete Method
+    public boolean deleteUser(String account, String deleteBy) {
+        String condition = switch (deleteBy) {
+            case "username" -> "username = ?";
+            case "fullName" -> "full_name = ?";
+            case "id" -> "CAST(id AS TEXT) = ?";
+            default -> throw new IllegalArgumentException("Unsupported account search field: " + deleteBy);
+        };
+        String sql = "delete from account where " + condition;
+        return jdbcTemplate.update(sql, account) > 0;
     }
 }

@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Account Management</title>
     <link rel="stylesheet" href="/style.css">
+    <script th:src="@{/js/account.js}" defer></script>
 </head>
 <body>
     <header class="sidebar">
@@ -20,6 +21,8 @@
             <h1>Account Management</h1>
             <!-- <p class="muted">Account management is not available yet.</p> -->
         </section>
+        <div th:if="${successMessage}" class="alert alert-success" role="alert" th:text="${successMessage}"></div>
+        <div th:if="${errorMessage}" class="alert alert-error" role="alert" th:text="${errorMessage}"></div>
         <section class="page-actions">
             <form action="/admin/accounts" method="get">
                 <label for="account-search">Cari akun</label>
@@ -33,11 +36,10 @@
                 <label for="account-search-by">Cari berdasarkan</label>
                 <select id="account-search-by" name="searchBy">
                     <option value="all" th:selected="${searchBy == 'all'}">Semua</option>
+                    <option value="id" th:selected="${searchBy == 'id'}">ID</option>
                     <option value="username" th:selected="${searchBy == 'username'}">Username</option>
                     <option value="fullName" th:selected="${searchBy == 'fullName'}">Full Name</option>
-                    <option value="id" th:selected="${searchBy == 'id'}">ID</option>
                 </select>
-
                 <input type="hidden" name="sort" th:value="${sort}">
                 <input type="hidden" name="direction" th:value="${direction}">
                 <button type="submit">Cari</button>
@@ -45,20 +47,20 @@
         </section>
         <table>
             <tr>
-                <th>Account ID
+                <th class="account">Account ID
                     <a class="sort-arrow" th:href="@{/admin/accounts(sort='id',direction='asc',keyword=${keyword},searchBy=${searchBy})}">&#9650;</a>
                     <a class="sort-arrow" th:href="@{/admin/accounts(sort='id',direction='desc',keyword=${keyword},searchBy=${searchBy})}">&#9660;</a>
                 </th>
-                <th>Username
+                <th class="username">Username
                     <a class="sort-arrow" th:href="@{/admin/accounts(sort='username',direction='asc',keyword=${keyword},searchBy=${searchBy})}">&#9650;</a>
                     <a class="sort-arrow" th:href="@{/admin/accounts(sort='username',direction='desc',keyword=${keyword},searchBy=${searchBy})}">&#9660;</a>
                 </th>
-                <th>Full Name
+                <th class="fullname">Full Name
                     <a class="sort-arrow" th:href="@{/admin/accounts(sort='fullname',direction='asc',keyword=${keyword},searchBy=${searchBy})}">&#9650;</a>
                     <a class="sort-arrow" th:href="@{/admin/accounts(sort='fullname',direction='desc',keyword=${keyword},searchBy=${searchBy})}">&#9660;</a>
                 </th>
-                <th>Role</th>
-                <th>email</th>
+                <th class="role">Role</th>
+                <th class="email">Email</th>
             </tr>
             <tr th:each="row : ${users}">   
                 <td th:text="${row.id}"></td>
@@ -68,6 +70,27 @@
                 <td th:text="${row.email}"></td>
             </tr>
         </table>
+        <nav class="pagination" aria-label="Pagination" th:if="${totalPages > 1}">
+            <a th:if="${currentPage > 1}"
+               th:href="@{/admin/accounts(page=${currentPage - 1},sort=${sort},direction=${direction},keyword=${keyword},searchBy=${searchBy})}">
+                Sebelumnya
+            </a>
+            <span th:text="|Halaman ${currentPage} dari ${totalPages}|"></span>
+            <a th:if="${currentPage < totalPages}"
+               th:href="@{/admin/accounts(page=${currentPage + 1},sort=${sort},direction=${direction},keyword=${keyword},searchBy=${searchBy})}">
+                Selanjutnya
+            </a>
+        </nav>
+        <form action="/admin/accounts/delete" method="post">
+            <label for="delete-account-id">Delete Account By</label>
+            <select id="account-search-by" name="deleteBy">
+                <option value="id" th:selected="${deleteBy == 'id'}">ID</option>
+                <option value="username" th:selected="${deleteBy == 'username'}">Username</option>
+                <option value="fullName" th:selected="${deleteBy == 'fullName'}">Full Name</option>
+            </select>
+            <input id="delete-account" name="account" type="text">
+            <button type="submit" id="delete-btn">Delete</button>
+        </form>
     </main>
 </body>
 </html>
