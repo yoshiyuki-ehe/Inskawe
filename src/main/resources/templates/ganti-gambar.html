@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+  <title>Inskawe — Ganti Gambar</title>
+  <link rel="stylesheet" th:href="@{/homepage.css}">
+</head>
+
+<body>
+
+  <header class="main-navbar">
+    <div class="container-navbar-inner">
+      <a th:href="@{/}" class="logo">Inskawe</a>
+
+      <nav class="menu-navigasi">
+        <a th:href="@{/}" class="nav-link">Beranda</a>
+        <a th:href="@{/eksplorasi}" class="nav-link">Eksplorasi Galeri</a>
+        <a th:href="@{/gallery-saya}" class="nav-link aktif">Galeri Saya</a>
+        <a th:href="@{/unggah}" class="nav-link">+ Unggah Gambar</a>
+
+        <form th:action="@{/logout}" method="post" class="form-keluar">
+          <button type="submit" class="tombol-keluar" th:text="'Keluar (' + ${username} + ')'">
+            Keluar
+          </button>
+        </form>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container-main-content">
+    <div class="halaman-atas">
+      <h1 class="judul-halaman">Ganti Gambar</h1>
+    </div>
+
+    <section class="kartu-form-gambar">
+      <p th:if="${error}" class="pesan-error" th:text="${error}"></p>
+
+      <div class="preview-gambar-lama">
+        <p class="label-input">Gambar Saat Ini:</p>
+        <img th:src="@{/gambar/{id}(id=${gambar.idImg})}" alt="Preview Gambar" class="gambar-preview">
+      </div>
+
+      <form th:action="@{/gallery-saya/ganti/{id}(id=${gambar.idImg})}" method="post"
+        enctype="multipart/form-data" class="form-unggah">
+
+        <div class="grup-input">
+          <label for="fileGambar" class="label-input">Ganti File Gambar (Opsional)</label>
+          <input type="file" id="fileGambar" name="fileGambar" accept="image/*" class="input-file">
+          <small class="catatan-kecil">Biarkan kosong jika hanya ingin mengubah deskripsi atau tag.</small>
+        </div>
+
+        <div class="grup-input">
+          <label for="deskripsi" class="label-input">Deskripsi (Maksimal 120 karakter)</label>
+          <textarea id="deskripsi" name="deskripsi" maxlength="120" rows="3" class="input-textarea"
+            th:text="${gambar.deskripsi}" required></textarea>
+        </div>
+
+        <div class="grup-input">
+          <span class="label-input">Pilih Tag (Minimal 1)</span>
+          <div class="daftar-tag">
+            <label th:each="tag : ${daftarSemuaTag}" class="hashtag"
+              th:classappend="${#lists.contains(gambar.tags, tag)} ? 'aktif' : ''">
+              <input type="checkbox" name="tags" th:value="${tag}"
+                th:checked="${#lists.contains(gambar.tags, tag)}"
+                onchange="this.parentElement.classList.toggle('aktif', this.checked)" hidden>
+              <span th:text="'#' + ${tag}">#Alam</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="aksi-form">
+          <button type="submit" class="tombol-aksen">Simpan Perubahan</button>
+          <a th:href="@{/gallery-saya}" class="tombol-gelap tombol-reset-tautan">Batal</a>
+        </div>
+      </form>
+    </section>
+  </main>
+
+</body>
+
+</html>

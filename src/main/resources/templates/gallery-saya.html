@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+  <title>Inskawe — Galeri Saya</title>
+  <link rel="stylesheet" th:href="@{/homepage.css}">
+</head>
+
+<body>
+
+  <header class="main-navbar">
+    <div class="container-navbar-inner">
+      <a th:href="@{/}" class="logo">Inskawe</a>
+
+      <nav class="menu-navigasi">
+        <a th:href="@{/}" class="nav-link">Beranda</a>
+        <a th:href="@{/eksplorasi}" class="nav-link">Eksplorasi Galeri</a>
+        <a th:href="@{/gallery-saya}" class="nav-link aktif">Galeri Saya</a>
+        <a th:href="@{/unggah}" class="nav-link">+ Unggah Gambar</a>
+
+        <form th:action="@{/logout}" method="post" class="form-keluar">
+          <button type="submit" class="tombol-keluar" th:text="'Keluar (' + ${username} + ')'">
+            Keluar
+          </button>
+        </form>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container-main-content">
+    <div class="halaman-atas baris-judul-galeri">
+      <h1 class="judul-halaman">Galeri Saya</h1>
+      <a th:href="@{/unggah}" class="tombol-aksen">+ Unggah Baru</a>
+    </div>
+
+    <section class="kartu-filter">
+      <p th:if="${success}" class="pesan-sukses" th:text="${success}"></p>
+      <p th:if="${error}" class="pesan-error" th:text="${error}"></p>
+
+      <p th:if="${#lists.isEmpty(daftarGambar)}" class="pesan-kosong">
+        Belum ada gambar yang kamu unggah.
+      </p>
+
+      <section class="isi-galeri" th:unless="${#lists.isEmpty(daftarGambar)}">
+        <article class="kartu-galeri" th:each="gambar : ${daftarGambar}">
+          <a th:href="@{/detail-postingan(id=${gambar.idImg})}" class="link-kartu">
+            <div class="bingkai-karya">
+              <img th:src="@{/gambar/{id}(id=${gambar.idImg})}" alt="Gambar Karya" class="gambar-karya"
+                onerror="this.style.display='none'">
+            </div>
+
+            <div class="isi-kartu">
+              <div>
+                <div class="baris-kepala-kartu">
+                  <span class="penulis-kartu" th:text="'@' + ${gambar.username}">@penulis</span>
+                </div>
+                <p class="deskripsi-kartu" th:text="${gambar.deskripsi}">Deskripsi gambar</p>
+              </div>
+
+              <div class="tag-kartu">
+                <span class="postingan-tag-kartu" th:each="t : ${gambar.tags}" th:text="'#' + ${t}">#Tag</span>
+              </div>
+            </div>
+          </a>
+
+          <div class="aksi-kartu-saya">
+            <a th:href="@{/gallery-saya/ganti/{id}(id=${gambar.idImg})}" class="tombol-ganti">Ganti</a>
+
+            <form th:action="@{/gallery-saya/hapus/{id}(id=${gambar.idImg})}" method="post"
+              onsubmit="return confirm('Yakin ingin menghapus gambar ini?');" class="form-hapus">
+              <button type="submit" class="tombol-hapus">Hapus</button>
+            </form>
+          </div>
+        </article>
+      </section>
+    </section>
+  </main>
+
+</body>
+
+</html>

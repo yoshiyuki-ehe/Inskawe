@@ -122,16 +122,13 @@ a {
 .daftar-tag {
   margin-top: 15px;
   display: flex;
-<<<<<<<< HEAD:src/main/resources/static/homepage.css
   flex-wrap: wrap;
   gap: 10px;
-========
   column-gap: 10px;
   flex-wrap: wrap;
   gap: 10px;
   overflow-y: auto;
   max-height: 115px;
->>>>>>>> 349a8307e4dec222dc95fded738f92ff4a567899:Inskawe/src/main/resources/static/css/homepage.css
 }
 
 .daftar-tag>button {
@@ -259,18 +256,12 @@ a {
   align-items: center;
 }
 
-<<<<<<<< HEAD:src/main/resources/static/homepage.css
 .info-paginasi {
-  color: #9ca3af;
+  color: #aaaaaa;
   font-weight: normal;
   font-size: 14px;
   margin-top: -10px;
   margin-bottom: 18px;
-}
-
-.penghitung-komentar {
-  color: #9ca3af;
-  font-size: 12px;
 }
 
 .bagian-komentar {
@@ -278,7 +269,7 @@ a {
 }
 
 .daftar-komentar {
-  border-top: 1px solid #2b2f36;
+  border-top: 1px solid #464646;
   padding-top: 10px;
   margin-bottom: 10px;
   display: flex;
@@ -287,12 +278,12 @@ a {
 }
 
 .item-komentar {
-  font-size: 12.5px;
-  color: #d1d5db;
+  font-size: 13px;
+  color: #cccccc;
 }
 
 .penulis-komentar {
-  color: #f3f4f6;
+  color: white;
   margin-right: 6px;
 }
 
@@ -304,25 +295,28 @@ a {
 .input-komentar {
   flex: 1;
   background-color: #1e2126;
-  border: 1px solid #3f454f;
+  border: 1px solid #464646;
   border-radius: 5px;
   padding: 7px 10px;
-  color: #ffffff;
-  font-size: 12.5px;
+  color: white;
+  font-size: 13px;
 }
 
 .tombol-kirim-komentar {
-  background-color: #d97736;
-  color: #ffffff;
-  border: none;
+  background-color: white;
+  color: #202423;
+  border-style: none;
   border-radius: 5px;
   padding: 7px 12px;
   font-weight: bold;
-  font-size: 12.5px;
+  font-size: 13px;
   cursor: pointer;
 }
 
-/* Styling Navigasi Paginasi */
+.tombol-kirim-komentar:hover {
+  background-color: #dcdcdc;
+}
+
 .paginasi-galeri {
   width: 93%;
   display: flex;
@@ -334,37 +328,33 @@ a {
 }
 
 .tombol-halaman {
-  background-color: #16191e;
-  color: #d1d5db;
-  border: 1px solid #3f454f;
+  background-color: #202423;
+  color: #cccccc;
+  border: 1px solid #464646;
   padding: 8px 14px;
-  border-radius: 6px;
+  border-radius: 5px;
   font-size: 14px;
-  font-weight: 600;
+  font-weight: bold;
   cursor: pointer;
 }
 
 .tombol-halaman:hover {
-  background-color: #252930;
-  color: #ffffff;
+  background-color: #2e3332;
+  color: white;
 }
 
 .tombol-halaman.aktif {
-  background-color: #d97736;
-  border-color: #d97736;
-  color: #ffffff;
+  background-color: white;
+  border-color: white;
+  color: #202423;
 }
 
-========
->>>>>>>> 349a8307e4dec222dc95fded738f92ff4a567899:Inskawe/src/main/resources/static/css/homepage.css
 .link-kartu {
   display: flex;
   flex-direction: column;
   flex: 1;
   color: inherit;
   text-decoration: none;
-<<<<<<<< HEAD:src/main/resources/static/homepage.css
-========
 }
 
 .container-about-us {
@@ -393,5 +383,163 @@ a {
   font-size: 18px;
   color: #9ca3af;
   margin: 0;
->>>>>>>> 349a8307e4dec222dc95fded738f92ff4a567899:Inskawe/src/main/resources/static/css/homepage.css
+}
+
+.kartu-form-gambar {
+  background-color: #16191e;
+  border: 1px solid #464646;
+  border-radius: 10px;
+  padding: 20px;
+  width: 93%;
+  max-width: 720px;
+  margin-bottom: 40px;
+}
+
+.form-unggah {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.grup-input {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.label-input {
+  font-size: 14px;
+  font-weight: bold;
+  color: white;
+}
+
+.input-file,
+.input-textarea {
+  background-color: #1e2126;
+  border: 1px solid #464646;
+  border-radius: 5px;
+  padding: 10px;
+  color: white;
+  font-size: 14px;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.input-textarea {
+  resize: vertical;
+}
+
+.catatan-kecil {
+  font-size: 12px;
+  color: #787878;
+}
+
+.aksi-form {
+  display: flex;
+  gap: 10px;
+  margin-top: 6px;
+}
+
+.tombol-aksen {
+  background-color: white;
+  color: #202423;
+  border-style: none;
+  border-radius: 5px;
+  padding: 10px 16px;
+  font-size: 14px;
+  font-weight: bold;
+  cursor: pointer;
+  display: inline-block;
+}
+
+.tombol-aksen:hover {
+  background-color: #dcdcdc;
+}
+
+.form-keluar {
+  margin: 0px;
+}
+
+.form-hapus {
+  margin: 0px;
+  flex: 1;
+}
+
+.pesan-error {
+  background-color: #3b1e1e;
+  border: 1px solid #8c3030;
+  color: #f5c2c2;
+  padding: 10px 14px;
+  border-radius: 5px;
+  font-size: 14px;
+  margin-bottom: 16px;
+  width: 93%;
+}
+
+.pesan-sukses {
+  background-color: #1d3525;
+  border: 1px solid #2d6b43;
+  color: #bfe8cc;
+  padding: 10px 14px;
+  border-radius: 5px;
+  font-size: 14px;
+  margin-bottom: 16px;
+  width: 93%;
+}
+
+.baris-judul-galeri {
+  width: 93%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.aksi-kartu-saya {
+  display: flex;
+  gap: 8px;
+  padding: 0 16px 16px 16px;
+}
+
+.tombol-ganti,
+.tombol-hapus {
+  flex: 1;
+  text-align: center;
+  padding: 8px 12px;
+  border-radius: 5px;
+  font-size: 13px;
+  font-weight: bold;
+  cursor: pointer;
+  border-style: none;
+}
+
+.tombol-ganti {
+  background-color: #202423;
+  color: white;
+  border: 1px solid #464646;
+}
+
+.tombol-ganti:hover {
+  background-color: #2e3332;
+}
+
+.tombol-hapus {
+  width: 100%;
+  background-color: #7d2424;
+  color: white;
+}
+
+.tombol-hapus:hover {
+  background-color: #962c2c;
+}
+
+.preview-gambar-lama {
+  margin-bottom: 18px;
+}
+
+.gambar-preview {
+  max-width: 100%;
+  max-height: 260px;
+  border-radius: 6px;
+  border: 1px solid #464646;
+  margin-top: 8px;
+  display: block;
 }

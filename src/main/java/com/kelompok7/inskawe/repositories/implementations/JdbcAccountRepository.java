@@ -3,10 +3,10 @@ package com.kelompok7.inskawe.repositories.implementations;
 import com.kelompok7.inskawe.models.Account;
 import com.kelompok7.inskawe.models.UserData;
 import com.kelompok7.inskawe.repositories.AccountRepository;
-import java.sql.ResultSet;
-import java.sql.SQLException;
 import java.util.List;
 import java.util.Optional;
+import java.sql.ResultSet;
+import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.Collections;
 
@@ -39,7 +39,17 @@ public class JdbcAccountRepository implements AccountRepository{
     @Override
     public Optional<Account> findByUsername(String username) {
         String sql = "SELECT id, username, role, email, full_name, password FROM account WHERE LOWER(username) = LOWER(?)";
-        List<Account> results = jdbcTemplate.query(sql, this::rowToAccountMapper, username.trim());
+        List<Account> results = jdbcTemplate.query(sql, (rs, rowNum) -> {
+            Account account = new Account();
+            account.setId(rs.getLong("id"));
+            account.setUsername(rs.getString("username"));
+            account.setRole(rs.getString("role"));
+            account.setEmail(rs.getString("email"));
+            account.setFullName(rs.getString("full_name"));
+            account.setPassword(rs.getString("password"));
+            return account;
+        }, username.trim());
+
         if (results.isEmpty()) {
             return Optional.empty();
         }
@@ -64,17 +74,6 @@ public class JdbcAccountRepository implements AccountRepository{
     public void saveNewAccount(String username, String email, String fullName, String hashedPassword) {
         String sql = "INSERT INTO account (username, role, email, full_name, password) VALUES (?, 'USER', ?, ?, ?)";
         jdbcTemplate.update(sql, username.trim(), email.trim(), fullName.trim(), hashedPassword);
-    }
-
-    private Account rowToAccountMapper(ResultSet rs, int rowNum) throws SQLException {
-        Account account = new Account();
-        account.setId(rs.getLong("id"));
-        account.setUsername(rs.getString("username"));
-        account.setRole(rs.getString("role"));
-        account.setEmail(rs.getString("email"));
-        account.setFullName(rs.getString("full_name"));
-        account.setPassword(rs.getString("password"));
-        return account;
     }
 
     //Get Method
