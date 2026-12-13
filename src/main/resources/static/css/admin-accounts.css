@@ -1,0 +1,176 @@
+:root {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    --primary-dark: #050608;
+    --secondary-dark: #111317;
+    --primary-white: #fff;
+    --gray-text: #626262;
+    --button: #2563EB;
+    --sidebar-width: 20%;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    color: var(--primary-white);
+}
+
+body {
+    width: 100%;
+    min-height: 100vh;
+    margin: 0;
+    background-color: var(--primary-dark);
+}
+
+main{
+    margin-left: var(--sidebar-width);
+    min-height: 100vh;
+    padding: 2rem;
+}
+
+.page-heading {
+    margin-bottom: 1.5rem;
+}
+
+.page-heading h1 {
+    font-size: 1.75rem;
+}
+
+.create-account,
+.delete-account {
+    margin-top: 1.5rem;
+    padding: 1rem;
+    background-color: var(--secondary-dark);
+    border-radius: 8px;
+}
+
+.create-account h2,
+.delete-account h2 {
+    margin-bottom: 1rem;
+    font-size: 1.2rem;
+}
+
+.create-account form,
+.delete-account form {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    align-items: end;
+    gap: 0.75rem;
+}
+
+.create-account label,
+.delete-account label {
+    display: grid;
+    gap: 0.4rem;
+}
+
+.create-account button,
+.delete-account button {
+    grid-column: 1 / -1;
+    justify-self: start;
+}
+
+.page-actions,
+.page-content > form {
+    margin-bottom: 1.25rem;
+    padding: 1rem;
+    background-color: var(--secondary-dark);
+    border-radius: 8px;
+}
+
+.page-actions form,
+.page-content > form {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+}
+
+.page-content input,
+.page-content select {
+    min-height: 2.4rem;
+    padding: 0.5rem 0.75rem;
+    color: var(--primary-white);
+    background-color: #1b1d22;
+    border: 1px solid #3a3d45;
+    border-radius: 5px;
+}
+
+.page-content input[type="search"] {
+    min-width: 220px;
+    flex: 1;
+}
+
+.page-content button {
+    min-height: 2.4rem;
+    padding: 0.5rem 1rem;
+    color: var(--primary-white);
+    background-color: var(--button);
+    border: 0;
+    border-radius: 5px;
+}
+
+.page-content button:hover {
+    background-color: #1d4ed8;
+}
+
+.page-content table {
+    width: 100%;
+    margin-bottom: 1rem;
+    border-collapse: collapse;
+    background-color: var(--secondary-dark);
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.page-content th,
+.page-content td {
+    padding: 0.85rem 1rem;
+    text-align: left;
+    border-bottom: 1px solid #292c33;
+}
+
+.page-content th {
+    background-color: #1b1d22;
+}
+
+.page-content tbody tr:hover,
+.page-content table tr:hover {
+    background-color: #191c22;
+}
+
+.sort-arrow {
+    margin-left: 0.35rem;
+    color: #aebeff;
+}
+
+.sort-arrow:hover,
+.pagination a:hover {
+    color: #7da2ff;
+}
+
+.pagination {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+    margin: 1rem 0 1.5rem;
+}
+
+.pagination a {
+    color: #aebeff;
+}
+
+.alert {
+    margin-bottom: 1rem;
+    padding: 0.75rem 1rem;
+    border-radius: 5px;
+}
+
+.alert-success {
+    background-color: #123b2b;
+}
+
+.alert-error {
+    background-color: #4a2024;
+}

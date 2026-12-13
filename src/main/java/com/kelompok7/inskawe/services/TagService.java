@@ -9,25 +9,74 @@ import org.springframework.stereotype.Service;
 import com.kelompok7.inskawe.models.Tag;
 import com.kelompok7.inskawe.repositories.TagRepository;
 
+/**
+ * @author @esevel18
+ * TagService
+ */
+
 @Service 
 public class TagService {
     @Autowired 
     private TagRepository tagRepository;
 
+    private final int PAGE_SIZE = 8;
+
     /**
-     * 
+     * Get tag with some filters
      * @param keyword
      * @param name
      * @param totalLikes
      * @param totalUsed
      * @return list of tag
      */
-    public List<Tag> getTags(String keyword, String name, String totalLikes, String totalUsed){
-        return this.tagRepository.findAll(keyword, name, totalLikes, totalUsed);
+    public List<Tag> getTags(String keyword, String name, String totalLikes, String totalUsed, int currentPage){
+        int offset = (currentPage - 1) * PAGE_SIZE;
+        return this.tagRepository.findAll(keyword, name, totalLikes, totalUsed, offset, PAGE_SIZE);
     }
 
     /**
-     * 
+     * Get top 5 most liked tags
+     * @return list of tags
+     */
+    public List<Tag> getTop5MostLikedTags(){
+        List<Tag> tags = this.tagRepository.findAll(
+            null, 
+            null, 
+            "desc", 
+            null, 
+            0, 
+            5
+        );
+        return tags;
+    }
+
+    /**
+     * Get top 5 most used tags
+     * @return
+     */
+    public List<Tag> getTop5MostUsedTags(){
+        List<Tag> tags = this.tagRepository.findAll(
+            null, 
+            null, 
+            null, 
+            "desc", 
+            0, 
+            5
+        );
+        return tags;
+    }
+
+    /**
+     * Get the total page that would be produced
+     * @return num of pages
+     */
+    public int getTotalPages(){
+        int totalTag = tagRepository.countAll();
+        return (int) Math.ceil(totalTag * 1.0 / PAGE_SIZE);
+    }
+
+    /**
+     * Create tag
      * @param nameTag
      * @return boolean
      */
@@ -44,7 +93,7 @@ public class TagService {
     }
 
     /**
-     * 
+     * Update tag name
      * @param id
      * @param nameTag
      * @return boolean
@@ -54,7 +103,7 @@ public class TagService {
     }
 
     /**
-     * 
+     * Delete tag
      * @param id
      * @return boolean
      */
