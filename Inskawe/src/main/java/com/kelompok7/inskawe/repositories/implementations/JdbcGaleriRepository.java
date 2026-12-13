@@ -163,6 +163,7 @@ public class JdbcGaleriRepository implements GaleriRepository {
         dto.setUsername(rs.getString("username"));
         dto.setDeskripsi(rs.getString("deskripsi"));
         dto.setTags(findTagsByImageId(idImg));
+        // dto.setDaftarKomentar(findCommentsByImageId(idImg)); kata yujin gausa
         return dto;
     }
 
