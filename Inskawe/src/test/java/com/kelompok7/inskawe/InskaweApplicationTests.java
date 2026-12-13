@@ -6,8 +6,8 @@
 // @SpringBootTest
 // class InskaweApplicationTests {
 
-// @Test
-// void contextLoads() {
-// }
+// 	@Test
+// 	void contextLoads() {
+// 	}
 
 // }

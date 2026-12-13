@@ -13,4 +13,5 @@ public class UserData {
     private String full_name;
     private String role;
     private String email;
+    private String password;
 }

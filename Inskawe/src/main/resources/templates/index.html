@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<<<<<<< HEAD
+<html>
+
+<head>
+  <title>Inskawe — Galeri Komunitas</title>
+  <link rel="stylesheet" th:href="@{/css/homepage.css}"/>
+=======
+<html lang="id" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inskawe — Galeri Gambar</title>
+    <link rel="stylesheet" th:href="@{/auth-landing.css}">
+    <script th:src="@{/auth-landing.js}" defer></script>
+>>>>>>> f98e70cceadfa7c3e9a43e8ba8ae5f05518c1166
+</head>
+
+<body>
+<<<<<<< HEAD
+  <div class="utility-bar">
+    <!-- <div class="container utility-inner">
+      <div class="role-status">
+        Mode Tampilan Saat Ini: <strong>USER</strong>
+      </div> -->
+
+    <!-- <div class="role-switcher">
+        <span class="role-switcher-label">Pindah Cepat:</span>
+        <button type="button" class="role-btn">Guest</button>
+        <button type="button" class="role-btn is-active">Pengguna</button>
+        <button type="button" class="role-btn">Admin</button> -->
+    <!-- </div> -->
+  </div>
+  </div>
+
+
+  <header class="main-navbar">
+    <div class="container navbar-inner">
+      <a href="#eksplorasi" class="brand-logo">Inskawe</a>
+
+      <nav class="nav-menu" aria-label="Navigasi Utama">
+        <a href="#beranda" class="nav-link">Beranda</a>
+        <a href="#eksplorasi" class="nav-link is-active">Eksplorasi Galeri</a>
+        <a href="#galeri-saya" class="nav-link">Galeri Saya</a>
+        <a href="#unggah" class="nav-link">+ Unggah Gambar</a>
+        <button type="button" class="logout-btn">
+          Keluar (cavell_g)
+        </button>
+      </nav>
+    </div>
+  </header>
+
+
+  <main class="container main-content">
+
+    <div class="page-header">
+      <div>
+        <h1 class="page-title">Galeri Komunitas</h1>
+        <!-- <p class="page-subtitle">
+          Jelajahi seluruh gambar pengguna, cari deskripsi, atau saring berdasarkan kombinasi tag.
+        </p> -->
+      </div>
+
+      <!-- <div class="header-actions">
+        <button type="button" class="btn btn-dark">Galeri Saya</button>
+        <button type="button" class="btn btn-white">+ Unggah Gambar Baru</button>
+      </div> -->
+    </div>
+
+
+    <section class="filter-card" aria-label="Pencarian dan Filter Galeri">
+      <form class="search-form">
+        <div class="search-input-wrap">
+          <input type="text" class="search-input" placeholder="Cari gambar berdasarkan kata kunci deskripsi..."
+            aria-label="Cari gambar berdasarkan kata kunci deskripsi" />
+          <!-- <span class="search-icon" aria-hidden="true">&#128269;</span> -->
+        </div>
+
+        <div class="search-actions">
+          <button type="submit" class="btn btn-white">Cari &amp; Terapkan Filter</button>
+          <button type="reset" class="btn btn-dark">Reset</button>
+        </div>
+      </form>
+
+      <div class="tag-filter-section">
+        <!-- <p class="tag-filter-label">
+          Filter Berdasarkan Tag (Bisa pilih lebih dari satu, misal #sunset dan #vacation):
+        </p> -->
+
+        <div class="tag-list">
+          <button type="button" class="tag-pill is-active">
+            <span class="tag-hash-prefix">#</span>
+            <span>#sunset</span>
+          </button>
+          <button type="button" class="tag-pill">
+            <span class="tag-dot"></span>
+            <span>#vacation</span>
+          </button>
+          <button type="button" class="tag-pill">
+            <span class="tag-dot"></span>
+            <span>#nature</span>
+          </button>
+          <button type="button" class="tag-pill">
+            <span class="tag-dot"></span>
+            <span>#cityscape</span>
+          </button>
+          <button type="button" class="tag-pill">
+            <span class="tag-dot"></span>
+            <span>#campus</span>
+          </button>
+          <button type="button" class="tag-pill">
+            <span class="tag-dot"></span>
+            <span>#culinary</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <section class="gallery-grid" aria-label="Daftar Gambar Komunitas">
+
+      <article class="gallery-card">
+        <div class="artwork-frame">
+
+        </div>
+        <div class="card-body">
+          <div>
+            <div class="card-header-row">
+              <h2 class="card-title">Senja Tenang di Teluk Pegunungan</h2>
+              <span class="card-author">@cavell_g</span>
+            </div>
+            <p class="card-desc">
+              Matahari terbenam di atas permukaan air yang tenang di antara dua siluet bukit gelap dengan pantulan
+              cahaya horizontal.
+            </p>
+          </div>
+          <div class="card-tags">
+            <span class="card-tag-badge">#sunset</span>
+            <span class="card-tag-badge">#vacation</span>
+            <span class="card-tag-badge">#nature</span>
+          </div>
+        </div>
+      </article>
+
+
+      <article class="gallery-card">
+        <div class="artwork-frame">
+
+        </div>
+        <div class="card-body">
+          <div>
+            <div class="card-header-row">
+              <h2 class="card-title">Puncak Kembar Bersalju</h2>
+              <span class="card-author">@nadia_k</span>
+            </div>
+            <p class="card-desc">
+              Dua puncak gunung segitiga gelap berselimut salju putih di bawah sinar matahari cerah di langit
+              pegunungan.
+            </p>
+          </div>
+          <div class="card-tags">
+            <span class="card-tag-badge">#nature</span>
+            <span class="card-tag-badge">#vacation</span>
+            <span class="card-tag-badge">#sunset</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="gallery-card">
+        <div class="artwork-frame">
+
+        </div>
+        <div class="card-body">
+          <div>
+            <div class="card-header-row">
+              <h2 class="card-title">Siluet Kota Malam &amp; Bulan Sabit</h2>
+              <span class="card-author">@reza_pratama</span>
+            </div>
+            <p class="card-desc">
+              Pemandangan siluet gedung pencakar langit di malam hari dengan kisi jendela bercahaya dan bulan sabit di
+              langit.
+            </p>
+          </div>
+          <div class="card-tags">
+            <span class="card-tag-badge">#cityscape</span>
+            <span class="card-tag-badge">#campus</span>
+            <span class="card-tag-badge">#culinary</span>
+            <span class="card-tag-badge">#sunset</span>
+          </div>
+        </div>
+      </article>
+    </section>
+  </main>
+
+</body>
+
+</html>
+=======
+
+    <header class="landing-navbar">
+        <a th:href="@{/}" class="landing-logo">Inskawe</a>
+
+        <nav class="landing-nav-links">
+            <a href="#slideshow" class="menu-item">Beranda</a>
+            <a href="#informasi" class="menu-item">Informasi</a>
+            <a href="#about-us" class="menu-item">About Us</a>
+            <a th:if="${username == null}" th:href="@{/login}" class="btn-utama">Login</a>
+            <a th:if="${username != null}" th:href="@{/}" class="btn-utama">Buka Galeri</a>
+        </nav>
+    </header>
+
+    <main class="landing-container">
+        <section id="slideshow">
+            <div class="slideshow-wrapper">
+                <div class="slide-item">
+                    <img th:src="@{/images/slide-sunset.svg}" alt="Senja di Pantai">
+                    <div class="slide-overlay">
+                        <h2>Galeri Berbagi Gambar Inskawe</h2>
+                        <p>Unggah foto beserta deskripsi singkat dan lihat koleksi gambar dari pengguna lain.</p>
+                    </div>
+                </div>
+
+                <div class="slide-item hidden">
+                    <img th:src="@{/images/slide-mountain.svg}" alt="Pemandangan Pegunungan">
+                    <div class="slide-overlay">
+                        <h2>Pencarian Kata Kunci dan Tag</h2>
+                        <p>Cari gambar berdasarkan deskripsi atau pilih satu maupun beberapa tag sekaligus.</p>
+                    </div>
+                </div>
+
+                <div class="slide-item hidden">
+                    <img th:src="@{/images/slide-city.svg}" alt="Sudut Kota Malam">
+                    <div class="slide-overlay">
+                        <h2>Kelola Galeri Pribadi</h2>
+                        <p>Masuk ke akun kamu untuk mengunggah, mengganti, atau menghapus gambar milik sendiri.</p>
+                    </div>
+                </div>
+
+                <button type="button" id="prevSlideBtn" class="slide-btn slide-prev" title="Sebelumnya">&lt;</button>
+                <button type="button" id="nextSlideBtn" class="slide-btn slide-next" title="Berikutnya">&gt;</button>
+            </div>
+
+            <div class="slide-dots">
+                <button type="button" class="dot-btn active-dot" data-index="0"></button>
+                <button type="button" class="dot-btn" data-index="1"></button>
+                <button type="button" class="dot-btn" data-index="2"></button>
+            </div>
+        </section>
+
+        <section id="informasi" class="landing-section">
+            <div class="section-heading">
+                <h2>Tentang Fitur Inskawe</h2>
+                <p>Aplikasi web berbagi gambar untuk pengguna terdaftar.</p>
+            </div>
+
+            <div class="info-grid">
+                <article class="info-card">
+                    <h3>Unggah Gambar dan Tag</h3>
+                    <p>Pengguna dapat mengunggah gambar dengan deskripsi maksimal 120 karakter dan memilih satu atau lebih tag.</p>
+                </article>
+
+                <article class="info-card">
+                    <h3>Galeri dengan Paginasi</h3>
+                    <p>Gambar di halaman utama dibagi per halaman agar lebih rapi saat jumlah foto semakin banyak.</p>
+                </article>
+
+                <article class="info-card">
+                    <h3>Komentar dan Galeri Pribadi</h3>
+                    <p>Setiap pengguna bisa memberi komentar pada postingan serta mengganti atau menghapus gambar miliknya sendiri.</p>
+                </article>
+            </div>
+        </section>
+
+        <section id="about-us" class="landing-section">
+            <div class="about-panel">
+                <div class="about-text">
+                    <h2>About Us — Kelompok 7</h2>
+                    <p>
+                        Inskawe adalah aplikasi web berbagi gambar yang dibuat oleh Kelompok 7 untuk Tugas Besar
+                        mata kuliah Pemrograman Berbasis Web di Program Studi Informatika, Universitas Katolik Parahyangan.
+                    </p>
+                </div>
+
+                <div class="about-cta-box">
+                    <h3 class="about-cta-title">Masuk ke Galeri</h3>
+                    <p class="about-cta-desc">
+                        Login dengan akun kamu atau daftar terlebih dahulu jika belum memiliki akun.
+                    </p>
+                    <a th:href="@{/login}" class="btn-utama btn-full">Login</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="landing-footer">
+        <p>Inskawe — Kelompok 7 PBW UNPAR</p>
+    </footer>
+
+</body>
+</html>
+>>>>>>> f98e70cceadfa7c3e9a43e8ba8ae5f05518c1166

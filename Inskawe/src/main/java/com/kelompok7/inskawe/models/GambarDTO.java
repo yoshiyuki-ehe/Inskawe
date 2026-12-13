@@ -13,5 +13,4 @@ public class GambarDTO {
     private String username;
     private String deskripsi;
     private List<String> tags;
-    private List<KomentarDTO> daftarKomentar;
 }

@@ -15,24 +15,17 @@
 
       <nav class="menu-navigasi">
         <a th:href="@{/}" class="nav-link aktif">Beranda</a>
-        <a th:href="@{/eksplorasi}" class="nav-link">Eksplorasi Galeri</a>
         <a th:href="@{/gallery-saya}" class="nav-link">Galeri Saya</a>
         <a th:href="@{/unggah}" class="nav-link">+ Unggah Gambar</a>
 
-        <a th:if="${username == null}" th:href="@{/login}" class="tombol-keluar">
-          Login
-        </a>
+        <a th:if="${username == null}" th:href="@{/login}" class="tombol-keluar">Login</a>
 
         <form th:if="${username != null}" th:action="@{/logout}" method="post" style="margin: 0;">
-          <button type="submit" class="tombol-keluar" th:text="'Keluar (' + ${username} + ')'">
-            Keluar(user)
-          </button>
+          <button type="submit" class="tombol-keluar"
+            th:text="'Keluar (' + ${username} + ')'">Keluar(${username})</button>
         </form>
-
       </nav>
-
     </div>
-
   </header>
 
   <main class="container-main-content">
@@ -107,17 +100,23 @@
       </div>
 
     </section>
-
   </main>
 
-  <footer class="container-about-us">
-    <div class="container-about-dalam">
-      <h2 class="judul-about-us">About us</h2>
-      <p class="deskripsi-about-us">Inskawe adalah Instagram tapi KW</p>
-      <p class="deskripsi-about-us">Audrey Marcella - Eugenius Steven Leif - Kenneth Jonathan Harianto - Cavell Gunawan
-      </p>
-    </div>
-  </footer>
+  <!-- Navigasi Paginasi Galeri  ini yg cavel-->
+  <nav th:if="${totalPages > 1}" class="paginasi-galeri" aria-label="Paginasi Galeri">
+    <a th:if="${currentPage > 1}"
+      th:href="@{/(page=${currentPage - 1}, keyword=${keyword}, tags=${selectedTags}, sort=${sort})}"
+      class="tombol-halaman">&laquo; Sebelumnya</a>
+
+    <a th:each="pageNum : ${#numbers.sequence(1, totalPages)}"
+      th:href="@{/(page=${pageNum}, keyword=${keyword}, tags=${selectedTags}, sort=${sort})}" th:text="${pageNum}"
+      th:classappend="${pageNum == currentPage} ? 'aktif' : ''" class="tombol-halaman">1</a>
+
+    <a th:if="${currentPage < totalPages}"
+      th:href="@{/(page=${currentPage + 1}, keyword=${keyword}, tags=${selectedTags}, sort=${sort})}"
+      class="tombol-halaman">Berikutnya &raquo;</a>
+  </nav>
+
 </body>
 
 </html>

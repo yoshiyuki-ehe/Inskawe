@@ -1,0 +1,246 @@
+* {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: #111419;
+    margin: 0px;
+}
+
+a {
+    text-decoration: none;
+    color: black;
+}
+
+.logo {
+    color: white;
+    font-weight: bold;
+    font-size: 25px;
+    margin-left: 40px;
+}
+
+.container-navbar-inner {
+    padding: 10px;
+    display: flex;
+    justify-content: space-between;
+    background: #000000;
+    align-items: center;
+}
+
+.menu-navigasi {
+    margin-right: 30px;
+    display: flex;
+    column-gap: 20px;
+    align-items: center;
+}
+
+.menu-navigasi>a {
+    color: #787878;
+}
+
+.nav-link.aktif {
+    color: white;
+    background-color: #202423;
+    padding: 10px;
+    border-radius: 6px;
+    border-bottom: 2px solid white;
+}
+
+.form-keluar {
+    margin: 0px;
+}
+
+.tombol-keluar {
+    background-color: #202423;
+    color: white;
+    border: 1px solid #464646;
+    padding: 10px;
+    border-radius: 10px;
+    width: 150px;
+    text-align: center;
+    justify-content: center;
+}
+
+.container-main-content {
+    margin-left: 60px;
+}
+
+.halaman-atas {
+    color: white;
+    font-weight: bold;
+}
+
+.baris-judul-galeri {
+    width: 93%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.tombol-aksen {
+    background-color: white;
+    color: #202423;
+    border-style: none;
+    border-radius: 5px;
+    padding: 10px 16px;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+    display: inline-block;
+}
+
+.tombol-aksen:hover {
+    background-color: #dcdcdc;
+}
+
+.pesan-sukses {
+    background-color: #1d3525;
+    border: 1px solid #2d6b43;
+    color: #bfe8cc;
+    padding: 10px 14px;
+    border-radius: 5px;
+    font-size: 14px;
+    margin-bottom: 16px;
+    width: 93%;
+}
+
+.pesan-error {
+    background-color: #3b1e1e;
+    border: 1px solid #8c3030;
+    color: #f5c2c2;
+    padding: 10px 14px;
+    border-radius: 5px;
+    font-size: 14px;
+    margin-bottom: 16px;
+    width: 93%;
+}
+
+.pesan-kosong {
+    color: #9ca3af;
+    margin-top: 24px;
+}
+
+.isi-galeri {
+    margin-top: 24px;
+    width: 93%;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.kartu-galeri {
+    background-color: #16191e;
+    border: 1px solid #2b2f36;
+    border-radius: 12px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+}
+
+.link-kartu {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    color: inherit;
+    text-decoration: none;
+}
+
+.bingkai-karya {
+    background-color: #252930;
+    width: 100%;
+    height: 200px;
+}
+
+.gambar-karya {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.isi-kartu {
+    padding: 18px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    flex: 1;
+    gap: 16px;
+}
+
+.baris-kepala-kartu {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 10px;
+}
+
+.penulis-kartu {
+    color: #787878;
+    font-size: 13px;
+    white-space: nowrap;
+}
+
+.deskripsi-kartu {
+    color: #9ca3af;
+    font-size: 13px;
+    line-height: 1.5;
+    margin: 8px 0 0 0;
+}
+
+.tag-kartu {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.postingan-tag-kartu {
+    background-color: #1e2126;
+    color: #9ca3af;
+    border: 1px solid #323741;
+    border-radius: 6px;
+    padding: 4px 10px;
+    font-size: 12px;
+}
+
+.aksi-kartu-saya {
+    display: flex;
+    gap: 8px;
+    padding: 0 16px 16px 16px;
+}
+
+.form-hapus {
+    margin: 0px;
+    flex: 1;
+}
+
+.tombol-ganti,
+.tombol-hapus {
+    flex: 1;
+    text-align: center;
+    padding: 8px 12px;
+    border-radius: 5px;
+    font-size: 13px;
+    font-weight: bold;
+    cursor: pointer;
+    border-style: none;
+}
+
+.tombol-ganti {
+    background-color: #202423;
+    color: white;
+    border: 1px solid #464646;
+}
+
+.tombol-ganti:hover {
+    background-color: #2e3332;
+}
+
+.tombol-hapus {
+    width: 100%;
+    background-color: #7d2424;
+    color: white;
+}
+
+.tombol-hapus:hover {
+    background-color: #962c2c;
+}

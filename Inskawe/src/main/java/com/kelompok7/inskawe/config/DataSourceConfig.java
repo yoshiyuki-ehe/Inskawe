@@ -9,22 +9,22 @@ import org.springframework.jdbc.datasource.DriverManagerDataSource;
 
 /**
  * @author @esevel18
- *         DataSourceConfig
+ * DataSourceConfig
  */
-@Configuration
+@Configuration 
 public class DataSourceConfig {
-
-    @Value("${spring.datasource.url}")
+    
+    @Value ("${spring.datasource.url}")
     private String url;
 
-    @Value("${spring.datasource.username}")
+    @Value ("${spring.datasource.username}")
     private String username;
 
-    @Value("${spring.datasource.password}")
+    @Value ("${spring.datasource.password}")
     private String password;
 
-    @Bean
-    public DataSource dataSource() {
+    @Bean 
+    public DataSource dataSource(){
         DriverManagerDataSource dataSource = new DriverManagerDataSource(url, username, password);
         return dataSource;
     }

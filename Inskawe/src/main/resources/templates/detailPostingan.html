@@ -39,29 +39,6 @@
                     </div>
                 </div>
 
-
-                <div class="daftar-komentar">
-                    <p th:if="${#lists.isEmpty(gambar.daftarKomentar)}" class="komentar-kosong">
-                        Belum ada komentar.
-                    </p>
-
-                    <div class="item-komentar" th:each="komen : ${gambar.daftarKomentar}">
-                        <strong th:text="'@' + ${komen.username}">@user</strong>
-                        <span th:text="${komen.isiComment}">Isi komentar</span>
-                    </div>
-
-                </div>
-
-
-                <form th:if="${username != null}" th:action="@{/detail-postingan/{id}/komentar(id=${gambar.idImg})}"
-                    method="post" class="form-komentar">
-                    <input type="text" name="isiComment" placeholder="Tulis komentar..." required>
-                    <button type="submit">Kirim</button>
-                </form>
-
-                <p th:if="${username == null}" class="info-login">
-                    <a th:href="@{/login}">Login</a> untuk menambahkan komentar.
-                </p>
             </div>
         </div>
     </div>

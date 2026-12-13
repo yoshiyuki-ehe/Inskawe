@@ -111,6 +111,11 @@ header{
 
             th .flex{
                 column-gap: .5rem;
+                align-items: center;
+            }
+
+            .reset-button{
+                margin-left: auto;
             }
         }
         

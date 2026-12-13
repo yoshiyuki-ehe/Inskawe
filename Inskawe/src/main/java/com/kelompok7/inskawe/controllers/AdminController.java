@@ -11,16 +11,18 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import com.kelompok7.inskawe.models.Tag;
 import com.kelompok7.inskawe.services.TagService;
 
+
 /**
  * @author @esevel18
- *         AdminController
+ * AdminController
  */
+
 
 @Controller
 @RequestMapping("/admin")
 public class AdminController {
-
-    @Autowired
+    
+    @Autowired 
     private TagService tagService;
 
     @GetMapping("/dashboard")
@@ -43,5 +45,5 @@ public class AdminController {
         model.addAttribute("email", "bambang@gmail.com");
         return "admin/profile";
     }
-
+    
 }

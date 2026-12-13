@@ -72,3 +72,6 @@ INSERT INTO tag (name_tag) VALUES
 ('Kesehatan'),
 ('Musik'),
 ('Hiburan');
+
+UPDATE tag
+SET name_tag = LOWER(TRIM(name_tag));

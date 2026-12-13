@@ -10,13 +10,10 @@ import org.springframework.security.web.SecurityFilterChain;
 
 /**
  * @author @esevel18
- *         SecurityConfig
+ * SecurityConfig
  */
-@Configuration
+@Configuration 
 public class SecurityConfig {
-
-    // Disable springboot security default page and authentication to end point
-    // referensi: https://www.baeldung.com/spring-security-deactivate
     @Bean
     public SecurityFilterChain filterChain(HttpSecurity http) throws Exception {
         http
