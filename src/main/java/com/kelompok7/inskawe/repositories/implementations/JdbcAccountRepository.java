@@ -25,6 +25,17 @@ public class JdbcAccountRepository implements AccountRepository{
         this.jdbcTemplate = jdbcTemplate;
     }
 
+    //Mapper for UserData
+    private UserData rowToUserDataMapper(ResultSet rs, int rowNum) throws SQLException{
+        UserData userData = new UserData();
+        userData.setId(rs.getInt("id"));
+        userData.setUsername(rs.getString("username"));
+        userData.setFull_name(rs.getString("full_name"));
+        userData.setRole(rs.getString("role"));
+        userData.setEmail(rs.getString("email"));
+        return userData;
+    }
+
     @Override
     public Optional<Account> findByUsername(String username) {
         String sql = "SELECT id, username, role, email, full_name, password FROM account WHERE LOWER(username) = LOWER(?)";
@@ -126,11 +137,9 @@ public class JdbcAccountRepository implements AccountRepository{
                 default -> throw new IllegalArgumentException("Unsupported account search field: " + searchBy);
             }
         }
-        sql.append(" order by ").append(column).append(" ").append(order);
-        return jdbcTemplate.query(sql.toString(), this::rowToUserDataMapper, parameters.toArray());
     }
 
-    //Delete Method
+   //Delete Method
     public boolean deleteUser(String account, String deleteBy) {
         String condition = switch (deleteBy) {
             case "username" -> "username = ?";
@@ -141,6 +150,7 @@ public class JdbcAccountRepository implements AccountRepository{
         String sql = "delete from account where " + condition;
         return jdbcTemplate.update(sql, account) > 0;
     }
+
     /**    
      * Find user by its id
      * @see com.kelompok7.inskawe.repositories.AccountRepository#findByUserId(long)
