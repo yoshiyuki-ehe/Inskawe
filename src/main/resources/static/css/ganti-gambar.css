@@ -1,0 +1,208 @@
+* {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: #111419;
+    margin: 0px;
+}
+
+a {
+    text-decoration: none;
+    color: black;
+}
+
+.logo {
+    color: white;
+    font-weight: bold;
+    font-size: 25px;
+    margin-left: 40px;
+}
+
+.container-navbar-inner {
+    padding: 10px;
+    display: flex;
+    justify-content: space-between;
+    background: #000000;
+    align-items: center;
+}
+
+.menu-navigasi {
+    margin-right: 30px;
+    display: flex;
+    column-gap: 20px;
+    align-items: center;
+}
+
+.menu-navigasi>a {
+    color: #787878;
+}
+
+.nav-link.aktif {
+    color: white;
+    background-color: #202423;
+    padding: 10px;
+    border-radius: 6px;
+    border-bottom: 2px solid white;
+}
+
+.form-keluar {
+    margin: 0px;
+}
+
+.tombol-keluar {
+    background-color: #202423;
+    color: white;
+    border: 1px solid #464646;
+    padding: 10px;
+    border-radius: 10px;
+    width: 150px;
+    text-align: center;
+    justify-content: center;
+}
+
+.container-main-content {
+    margin-left: 60px;
+}
+
+.halaman-atas {
+    color: white;
+    font-weight: bold;
+}
+
+.kartu-form-gambar {
+    background-color: #16191e;
+    border: 1px solid #464646;
+    border-radius: 10px;
+    padding: 20px;
+    width: 93%;
+    max-width: 720px;
+    margin-bottom: 40px;
+}
+
+.pesan-error {
+    background-color: #3b1e1e;
+    border: 1px solid #8c3030;
+    color: #f5c2c2;
+    padding: 10px 14px;
+    border-radius: 5px;
+    font-size: 14px;
+    margin-bottom: 16px;
+    width: 93%;
+}
+
+.preview-gambar-lama {
+    margin-bottom: 18px;
+}
+
+.gambar-preview {
+    max-width: 100%;
+    max-height: 260px;
+    border-radius: 6px;
+    border: 1px solid #464646;
+    margin-top: 8px;
+    display: block;
+}
+
+.form-unggah {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.grup-input {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.label-input {
+    font-size: 14px;
+    font-weight: bold;
+    color: white;
+}
+
+.input-file,
+.input-textarea {
+    background-color: #1e2126;
+    border: 1px solid #464646;
+    border-radius: 5px;
+    padding: 10px;
+    color: white;
+    font-size: 14px;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.input-textarea {
+    resize: vertical;
+}
+
+.catatan-kecil {
+    font-size: 12px;
+    color: #787878;
+}
+
+.daftar-tag {
+    margin-top: 15px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.hashtag {
+    color: white;
+    background-color: #1d2025;
+    border: 1px solid #464646;
+    min-width: 90px;
+    height: 30px;
+    padding: 0 12px;
+    border-radius: 5px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    user-select: none;
+    font-size: 13px;
+}
+
+.hashtag.aktif {
+    background-color: #3f4549;
+    border: 1px solid #787777;
+}
+
+.aksi-form {
+    display: flex;
+    gap: 10px;
+    margin-top: 6px;
+}
+
+.tombol-aksen {
+    background-color: white;
+    color: #202423;
+    border-style: none;
+    border-radius: 5px;
+    padding: 10px 16px;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+    display: inline-block;
+}
+
+.tombol-aksen:hover {
+    background-color: #dcdcdc;
+}
+
+.tombol-gelap {
+    background-color: #202423;
+    color: white;
+    border: 1px solid #464646;
+    width: 80px;
+    border-radius: 5px;
+}
+
+.tombol-gelap.tombol-reset-tautan {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}

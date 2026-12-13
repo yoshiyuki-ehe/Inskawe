@@ -87,58 +87,6 @@ p {
     color: white;
 }
 
-.daftar-komentar {
-    flex: 1;
-    overflow-y: auto;
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-    margin: 10px 0;
-    color: white;
-}
-
-.item-komentar {
-    font-size: 14px;
-    line-height: 1.4;
-    color: white;
-}
-
-.komentar-kosong,
-.info-login {
-    font-size: 13px;
-    color: white;
-}
-
-.form-komentar {
-    display: flex;
-    gap: 8px;
-    padding-top: 10px;
-    border-top: 1px solid #464646;
-}
-
-.form-komentar input {
-    flex: 1;
-    padding: 8px;
-    border: 1px solid #464646;
-    border-radius: 6px;
-    background-color: #1e2126;
-    color: white;
-}
-
-.form-komentar input::placeholder {
-    color: #9ca3af;
-}
-
-.form-komentar button {
-    padding: 8px 14px;
-    border: none;
-    border-radius: 6px;
-    background-color: white;
-    color: #111419;
-    font-weight: bold;
-    cursor: pointer;
-}
-
 .form-like-overlay {
     position: absolute;
     bottom: 14px;

@@ -1,4 +1,4 @@
--- Dummy data for image_tag and comment
+-- Dummy data for image_tag
 BEGIN;
 
 -- 90 image-tag relationships (3 tags per image)
@@ -92,67 +92,5 @@ INSERT INTO image_tag (id_img, id_tag) VALUES (29, 2);
 INSERT INTO image_tag (id_img, id_tag) VALUES (30, 36);
 INSERT INTO image_tag (id_img, id_tag) VALUES (30, 29);
 INSERT INTO image_tag (id_img, id_tag) VALUES (30, 44);
-
--- 60 comments (2 comments per image)
-INSERT INTO comment (id_img, id_user, content, created_at) VALUES (1, 1, 'Warna dan komposisinya bagus sekali!', TIMESTAMP '2026-07-25 05:41:11');
-INSERT INTO comment (id_img, id_user, content, created_at) VALUES (1, 8, 'Hasil fotonya keren, terutama pencahayaannya.', TIMESTAMP '2026-07-25 08:41:11');
-INSERT INTO comment (id_img, id_user, content, created_at) VALUES (2, 2, 'Pemandangannya terlihat indah.', TIMESTAMP '2026-02-05 05:43:11');
-INSERT INTO comment (id_img, id_user, content, created_at) VALUES (2, 15, 'Menarik sekali untuk dijadikan inspirasi.', TIMESTAMP '2026-02-05 08:43:11');
-INSERT INTO comment (id_img, id_user, content, created_at) VALUES (3, 3, 'Detail fotonya menarik.', TIMESTAMP '2026-08-07 05:45:11');
-INSERT INTO comment (id_img, id_user, content, created_at) VALUES (3, 2, 'Objek fotonya terlihat jelas dan estetik.', TIMESTAMP '2026-08-07 08:45:11');
-INSERT INTO comment (id_img, id_user, content, created_at) VALUES (4, 4, 'Suka dengan sudut pengambilan gambarnya.', TIMESTAMP '2025-12-18 05:47:11');
-INSERT INTO comment (id_img, id_user, content, created_at) VALUES (4, 9, 'Saya suka nuansa yang ditampilkan foto ini.', TIMESTAMP '2025-12-18 08:47:11');
-INSERT INTO comment (id_img, id_user, content, created_at) VALUES (5, 5, 'Foto ini punya suasana yang unik.', TIMESTAMP '2026-04-07 05:49:11');
-INSERT INTO comment (id_img, id_user, content, created_at) VALUES (5, 16, 'Pengambilan gambarnya bagus!', TIMESTAMP '2026-04-07 08:49:11');
-INSERT INTO comment (id_img, id_user, content, created_at) VALUES (6, 6, 'Hasil fotonya keren, terutama pencahayaannya.', TIMESTAMP '2026-10-20 05:51:11');
-INSERT INTO comment (id_img, id_user, content, created_at) VALUES (6, 3, 'Terlihat sangat menarik.', TIMESTAMP '2026-10-20 08:51:11');
-INSERT INTO comment (id_img, id_user, content, created_at) VALUES (7, 7, 'Menarik sekali untuk dijadikan inspirasi.', TIMESTAMP '2026-07-15 05:53:11');
-INSERT INTO comment (id_img, id_user, content, created_at) VALUES (7, 10, 'Sederhana tetapi punya daya tarik tersendiri.', TIMESTAMP '2026-07-15 08:53:11');
-INSERT INTO comment (id_img, id_user, content, created_at) VALUES (8, 8, 'Objek fotonya terlihat jelas dan estetik.', TIMESTAMP '2025-12-16 05:55:11');
-INSERT INTO comment (id_img, id_user, content, created_at) VALUES (8, 17, 'Warna dan komposisinya bagus sekali!', TIMESTAMP '2025-12-16 08:55:11');
-INSERT INTO comment (id_img, id_user, content, created_at) VALUES (9, 9, 'Saya suka nuansa yang ditampilkan foto ini.', TIMESTAMP '2026-06-18 05:57:11');
-INSERT INTO comment (id_img, id_user, content, created_at) VALUES (9, 4, 'Pemandangannya terlihat indah.', TIMESTAMP '2026-06-18 08:57:11');
-INSERT INTO comment (id_img, id_user, content, created_at) VALUES (10, 10, 'Pengambilan gambarnya bagus!', TIMESTAMP '2026-11-05 05:59:11');
-INSERT INTO comment (id_img, id_user, content, created_at) VALUES (10, 11, 'Detail fotonya menarik.', TIMESTAMP '2026-11-05 08:59:11');
-INSERT INTO comment (id_img, id_user, content, created_at) VALUES (11, 11, 'Terlihat sangat menarik.', TIMESTAMP '2026-09-13 06:01:11');
-INSERT INTO comment (id_img, id_user, content, created_at) VALUES (11, 18, 'Suka dengan sudut pengambilan gambarnya.', TIMESTAMP '2026-09-13 09:01:11');
-INSERT INTO comment (id_img, id_user, content, created_at) VALUES (12, 12, 'Sederhana tetapi punya daya tarik tersendiri.', TIMESTAMP '2026-06-03 06:03:11');
-INSERT INTO comment (id_img, id_user, content, created_at) VALUES (12, 5, 'Foto ini punya suasana yang unik.', TIMESTAMP '2026-06-03 09:03:11');
-INSERT INTO comment (id_img, id_user, content, created_at) VALUES (13, 13, 'Warna dan komposisinya bagus sekali!', TIMESTAMP '2026-09-27 06:05:11');
-INSERT INTO comment (id_img, id_user, content, created_at) VALUES (13, 12, 'Hasil fotonya keren, terutama pencahayaannya.', TIMESTAMP '2026-09-27 09:05:11');
-INSERT INTO comment (id_img, id_user, content, created_at) VALUES (14, 14, 'Pemandangannya terlihat indah.', TIMESTAMP '2026-10-16 06:07:11');
-INSERT INTO comment (id_img, id_user, content, created_at) VALUES (14, 19, 'Menarik sekali untuk dijadikan inspirasi.', TIMESTAMP '2026-10-16 09:07:11');
-INSERT INTO comment (id_img, id_user, content, created_at) VALUES (15, 15, 'Detail fotonya menarik.', TIMESTAMP '2026-10-03 06:09:11');
-INSERT INTO comment (id_img, id_user, content, created_at) VALUES (15, 6, 'Objek fotonya terlihat jelas dan estetik.', TIMESTAMP '2026-10-03 09:09:11');
-INSERT INTO comment (id_img, id_user, content, created_at) VALUES (16, 16, 'Suka dengan sudut pengambilan gambarnya.', TIMESTAMP '2026-02-16 06:11:11');
-INSERT INTO comment (id_img, id_user, content, created_at) VALUES (16, 13, 'Saya suka nuansa yang ditampilkan foto ini.', TIMESTAMP '2026-02-16 09:11:11');
-INSERT INTO comment (id_img, id_user, content, created_at) VALUES (17, 17, 'Foto ini punya suasana yang unik.', TIMESTAMP '2026-06-28 06:13:11');
-INSERT INTO comment (id_img, id_user, content, created_at) VALUES (17, 20, 'Pengambilan gambarnya bagus!', TIMESTAMP '2026-06-28 09:13:11');
-INSERT INTO comment (id_img, id_user, content, created_at) VALUES (18, 18, 'Hasil fotonya keren, terutama pencahayaannya.', TIMESTAMP '2026-11-08 06:15:11');
-INSERT INTO comment (id_img, id_user, content, created_at) VALUES (18, 7, 'Terlihat sangat menarik.', TIMESTAMP '2026-11-08 09:15:11');
-INSERT INTO comment (id_img, id_user, content, created_at) VALUES (19, 19, 'Menarik sekali untuk dijadikan inspirasi.', TIMESTAMP '2026-07-27 06:17:11');
-INSERT INTO comment (id_img, id_user, content, created_at) VALUES (19, 14, 'Sederhana tetapi punya daya tarik tersendiri.', TIMESTAMP '2026-07-27 09:17:11');
-INSERT INTO comment (id_img, id_user, content, created_at) VALUES (20, 20, 'Objek fotonya terlihat jelas dan estetik.', TIMESTAMP '2026-03-01 06:19:11');
-INSERT INTO comment (id_img, id_user, content, created_at) VALUES (20, 1, 'Warna dan komposisinya bagus sekali!', TIMESTAMP '2026-03-01 09:19:11');
-INSERT INTO comment (id_img, id_user, content, created_at) VALUES (21, 1, 'Saya suka nuansa yang ditampilkan foto ini.', TIMESTAMP '2026-10-01 06:21:11');
-INSERT INTO comment (id_img, id_user, content, created_at) VALUES (21, 8, 'Pemandangannya terlihat indah.', TIMESTAMP '2026-10-01 09:21:11');
-INSERT INTO comment (id_img, id_user, content, created_at) VALUES (22, 2, 'Pengambilan gambarnya bagus!', TIMESTAMP '2026-08-20 06:23:11');
-INSERT INTO comment (id_img, id_user, content, created_at) VALUES (22, 15, 'Detail fotonya menarik.', TIMESTAMP '2026-08-20 09:23:11');
-INSERT INTO comment (id_img, id_user, content, created_at) VALUES (23, 3, 'Terlihat sangat menarik.', TIMESTAMP '2026-07-25 06:25:11');
-INSERT INTO comment (id_img, id_user, content, created_at) VALUES (23, 2, 'Suka dengan sudut pengambilan gambarnya.', TIMESTAMP '2026-07-25 09:25:11');
-INSERT INTO comment (id_img, id_user, content, created_at) VALUES (24, 4, 'Sederhana tetapi punya daya tarik tersendiri.', TIMESTAMP '2025-12-09 06:27:11');
-INSERT INTO comment (id_img, id_user, content, created_at) VALUES (24, 9, 'Foto ini punya suasana yang unik.', TIMESTAMP '2025-12-09 09:27:11');
-INSERT INTO comment (id_img, id_user, content, created_at) VALUES (25, 5, 'Warna dan komposisinya bagus sekali!', TIMESTAMP '2026-04-14 06:29:11');
-INSERT INTO comment (id_img, id_user, content, created_at) VALUES (25, 16, 'Hasil fotonya keren, terutama pencahayaannya.', TIMESTAMP '2026-04-14 09:29:11');
-INSERT INTO comment (id_img, id_user, content, created_at) VALUES (26, 6, 'Pemandangannya terlihat indah.', TIMESTAMP '2026-11-22 06:31:11');
-INSERT INTO comment (id_img, id_user, content, created_at) VALUES (26, 3, 'Menarik sekali untuk dijadikan inspirasi.', TIMESTAMP '2026-11-22 09:31:11');
-INSERT INTO comment (id_img, id_user, content, created_at) VALUES (27, 7, 'Detail fotonya menarik.', TIMESTAMP '2026-04-28 06:33:11');
-INSERT INTO comment (id_img, id_user, content, created_at) VALUES (27, 10, 'Objek fotonya terlihat jelas dan estetik.', TIMESTAMP '2026-04-28 09:33:11');
-INSERT INTO comment (id_img, id_user, content, created_at) VALUES (28, 8, 'Suka dengan sudut pengambilan gambarnya.', TIMESTAMP '2026-06-02 06:35:11');
-INSERT INTO comment (id_img, id_user, content, created_at) VALUES (28, 17, 'Saya suka nuansa yang ditampilkan foto ini.', TIMESTAMP '2026-06-02 09:35:11');
-INSERT INTO comment (id_img, id_user, content, created_at) VALUES (29, 9, 'Foto ini punya suasana yang unik.', TIMESTAMP '2026-06-05 06:37:11');
-INSERT INTO comment (id_img, id_user, content, created_at) VALUES (29, 4, 'Pengambilan gambarnya bagus!', TIMESTAMP '2026-06-05 09:37:11');
-INSERT INTO comment (id_img, id_user, content, created_at) VALUES (30, 10, 'Hasil fotonya keren, terutama pencahayaannya.', TIMESTAMP '2026-10-03 06:39:11');
-INSERT INTO comment (id_img, id_user, content, created_at) VALUES (30, 11, 'Terlihat sangat menarik.', TIMESTAMP '2026-10-03 09:39:11');
 
 COMMIT;

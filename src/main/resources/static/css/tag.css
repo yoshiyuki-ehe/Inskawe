@@ -61,7 +61,7 @@ header{
             width: 90%;
             background-color: transparent;
             border-radius: 5px;
-            border: 1px solid var(--primary-white);
+            border: 1px solid #292c33;
             padding: .5rem 1rem;
             color: var(--primary-white);
         }
@@ -104,7 +104,7 @@ header{
         }
 
         thead tr{
-            background-color: var(--secondary-dark);
+            background-color: #1b1d22;
             color: var(--primary-white);
             text-align: left;
             font-weight: bold;
@@ -120,15 +120,12 @@ header{
         }
         
         tbody tr{
-            border-bottom: 1px solid var(--gray);
+            background-color: var(--secondary-dark);
+            border-bottom: 1px solid #292c33;
 
             td:last-of-type{
                 column-gap: .8rem;
             }
-        }
-
-        tbody tr:last-of-type{
-            border-bottom: 2px solid #414040;
         }
 
         .asc-desc-filter{

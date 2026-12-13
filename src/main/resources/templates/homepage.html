@@ -4,7 +4,6 @@
 <head>
   <title>Inskawe — Galeri Komunitas</title>
   <link rel="stylesheet" th:href="@{/homepage.css}">
-  <script th:src="@{/homepage.js}" defer></script>
 </head>
 
 <body>
@@ -16,24 +15,17 @@
 
       <nav class="menu-navigasi">
         <a th:href="@{/}" class="nav-link aktif">Beranda</a>
-        <a th:href="@{/eksplorasi}" class="nav-link">Eksplorasi Galeri</a>
         <a th:href="@{/gallery-saya}" class="nav-link">Galeri Saya</a>
         <a th:href="@{/unggah}" class="nav-link">+ Unggah Gambar</a>
 
-        <a th:if="${username == null}" th:href="@{/login}" class="tombol-keluar">
-          Login
-        </a>
+        <a th:if="${username == null}" th:href="@{/login}" class="tombol-keluar">Login</a>
 
         <form th:if="${username != null}" th:action="@{/logout}" method="post" style="margin: 0;">
-          <button type="submit" class="tombol-keluar" th:text="'Keluar (' + ${username} + ')'">
-            Keluar(user)
-          </button>
+          <button type="submit" class="tombol-keluar"
+            th:text="'Keluar (' + ${username} + ')'">Keluar(${username})</button>
         </form>
-
       </nav>
-
     </div>
-
   </header>
 
   <main class="container-main-content">
@@ -106,23 +98,6 @@
                 </div>
               </div>
             </a>
-
-            <div class="bagian-komentar">
-              <div class="daftar-komentar" th:unless="${#lists.isEmpty(gambar.daftarKomentar)}">
-                <div class="item-komentar" th:each="komen : ${gambar.daftarKomentar}">
-                  <strong class="penulis-komentar" th:text="'@' + ${komen.username}">@user</strong>
-                  <span class="teks-komentar" th:text="${komen.isiComment}">Isi komentar</span>
-                </div>
-              </div>
-
-              <form th:if="${username != null}" class="formulir-komentar"
-                th:action="@{/gambar/{id}/komentar(id=${gambar.idImg})}"
-                method="post">
-                <input type="text" name="isiComment" class="input-komentar" placeholder="Tulis komentar..."
-                  maxlength="255" required>
-                <button type="submit" class="tombol-kirim-komentar">Kirim</button>
-              </form>
-            </div>
           </article>
 
         </section>
@@ -147,8 +122,23 @@
       </nav>
 
     </section>
-
   </main>
+
+  <!-- Navigasi Paginasi Galeri  ini yg cavel-->
+  <nav th:if="${totalPages > 1}" class="paginasi-galeri" aria-label="Paginasi Galeri">
+    <a th:if="${currentPage > 1}"
+      th:href="@{/(page=${currentPage - 1}, keyword=${keyword}, tags=${selectedTags}, sort=${sort})}"
+      class="tombol-halaman">&laquo; Sebelumnya</a>
+
+    <a th:each="pageNum : ${#numbers.sequence(1, totalPages)}"
+      th:href="@{/(page=${pageNum}, keyword=${keyword}, tags=${selectedTags}, sort=${sort})}" th:text="${pageNum}"
+      th:classappend="${pageNum == currentPage} ? 'aktif' : ''" class="tombol-halaman">1</a>
+
+    <a th:if="${currentPage < totalPages}"
+      th:href="@{/(page=${currentPage + 1}, keyword=${keyword}, tags=${selectedTags}, sort=${sort})}"
+      class="tombol-halaman">Berikutnya &raquo;</a>
+  </nav>
+
 </body>
 
 </html>

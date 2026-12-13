@@ -50,20 +50,3 @@ CREATE TABLE image_tag (
         REFERENCES tag (id_tag)
         ON DELETE CASCADE
 );
-
--- Entity
-CREATE TABLE comment (
-    id_comment BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
-    id_img BIGINT NOT NULL,
-    id_user BIGINT NOT NULL,
-    content VARCHAR(255) NOT NULL,
-    created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
-
-    CONSTRAINT fk_comment_image FOREIGN KEY (id_img)
-        REFERENCES image (id_img)
-        ON DELETE CASCADE,
-    CONSTRAINT fk_comment_id_user FOREIGN KEY (id_user)
-        REFERENCES account (id)
-        ON DELETE CASCADE,
-    CONSTRAINT chk_content_not_blank CHECK (length(trim(content)) > 0)
-);

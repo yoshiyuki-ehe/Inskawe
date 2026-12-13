@@ -43,12 +43,12 @@
                                         <a th:href=" @{ /admin/tag(page=${currentPage}, name='asc') } "
                                             class="filter-button"
                                             th:classappend=" ${name == 'asc'} ? 'active-filter' : '' ">
-                                            &#8593;
+                                            &#9650;
                                         </a>
                                         <a th:href=" @{ /admin/tag(page=${currentPage}, name='desc') } "
                                             class="filter-button"
                                             th:classappend=" ${name == 'desc'} ? 'active-filter' : '' ">
-                                            &#8595;
+                                            &#9660;
                                         </a>
                                     </div>
                                 </div>
@@ -60,13 +60,13 @@
                                         <a th:href=" @{ /admin/tag(page=${currentPage}, totalUsed='asc') } "
                                             class="filter-button"
                                             th:classappend=" ${totalUsed == 'asc'} ? 'active-filter' : '' ">
-                                            &#8593;
+                                            &#9650;
                                         </a>
 
                                         <a th:href=" @{ /admin/tag(page=${currentPage}, totalUsed='desc') } "
                                             class="filter-button"
                                             th:classappend=" ${totalUsed == 'desc'} ? 'active-filter' : '' ">
-                                            &#8595;
+                                            &#9660;
                                         </a>
                                     </div>
                                 </div>
@@ -78,13 +78,13 @@
                                         <a th:href=" @{ /admin/tag(page=${currentPage}, totalLikes='asc') } "
                                             class="filter-button"
                                             th:classappend=" ${totalLikes == 'asc'} ? 'active-filter' : '' ">
-                                            &#8593;
+                                            &#9650;
                                         </a>
 
                                         <a th:href=" @{ /admin/tag(page=${currentPage}, totalLikes='desc') } "
                                             class="filter-button"
                                             th:classappend=" ${totalLikes == 'desc'} ? 'active-filter' : '' ">
-                                            &#8595;
+                                            &#9660;
                                         </a>
                                     </div>
                                 </div>
