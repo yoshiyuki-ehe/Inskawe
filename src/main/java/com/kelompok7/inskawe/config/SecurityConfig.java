@@ -8,15 +8,11 @@ import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.web.SecurityFilterChain;
 
-<<<<<<< HEAD
-@Configuration
-=======
 /**
  * @author @esevel18
  * SecurityConfig
  */
 @Configuration 
->>>>>>> cfe32f47d54e5da2e55bb8231a2ec0462cf10ecc
 public class SecurityConfig {
     @Bean
     public SecurityFilterChain filterChain(HttpSecurity http) throws Exception {

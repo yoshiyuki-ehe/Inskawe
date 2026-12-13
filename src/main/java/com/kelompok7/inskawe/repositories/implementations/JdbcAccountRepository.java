@@ -1,47 +1,30 @@
 package com.kelompok7.inskawe.repositories.implementations;
 
 import com.kelompok7.inskawe.models.Account;
+import com.kelompok7.inskawe.models.UserData;
 import com.kelompok7.inskawe.repositories.AccountRepository;
 import java.sql.ResultSet;
 import java.sql.SQLException;
-<<<<<<< HEAD
 import java.util.List;
 import java.util.Optional;
-=======
 import java.util.ArrayList;
 import java.util.Collections;
-import java.util.List;
-import java.util.Optional;
 
 import org.springframework.beans.factory.annotation.Autowired;
-<<<<<<< HEAD
->>>>>>> kenjo
-import org.springframework.jdbc.core.JdbcTemplate;
-import org.springframework.stereotype.Repository;
-
-@Repository
-public class JdbcAccountRepository implements AccountRepository {
-
-    private final JdbcTemplate jdbcTemplate;
-=======
 import org.springframework.dao.DataAccessException;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Repository;
 
-import com.kelompok7.inskawe.models.UserData;
-import com.kelompok7.inskawe.repositories.AccountRepository;
 
 @Repository 
 public class JdbcAccountRepository implements AccountRepository{
     @Autowired 
     private JdbcTemplate jdbcTemplate;
->>>>>>> cfe32f47d54e5da2e55bb8231a2ec0462cf10ecc
 
     public JdbcAccountRepository(JdbcTemplate jdbcTemplate) {
         this.jdbcTemplate = jdbcTemplate;
     }
 
-<<<<<<< HEAD
     @Override
     public Optional<Account> findByUsername(String username) {
         String sql = "SELECT id, username, role, email, full_name, password FROM account WHERE LOWER(username) = LOWER(?)";
@@ -81,7 +64,8 @@ public class JdbcAccountRepository implements AccountRepository{
         account.setFullName(rs.getString("full_name"));
         account.setPassword(rs.getString("password"));
         return account;
-=======
+    }
+
     //Get Method
     public List<UserData> findUsers(
             String sort,
@@ -142,11 +126,8 @@ public class JdbcAccountRepository implements AccountRepository{
                 default -> throw new IllegalArgumentException("Unsupported account search field: " + searchBy);
             }
         }
-<<<<<<< HEAD
         sql.append(" order by ").append(column).append(" ").append(order);
         return jdbcTemplate.query(sql.toString(), this::rowToUserDataMapper, parameters.toArray());
->>>>>>> kenjo
-=======
     }
 
     //Delete Method
@@ -188,6 +169,5 @@ public class JdbcAccountRepository implements AccountRepository{
     public boolean createUser(UserData user) {
         String sql = "insert into account (username, full_name, role, email, password) values (?, ?, ?, ?, ?)";
         return jdbcTemplate.update(sql, user.getUsername(), user.getFull_name(), user.getRole(), user.getEmail(), user.getPassword()) > 0;
->>>>>>> cfe32f47d54e5da2e55bb8231a2ec0462cf10ecc
     }
 }

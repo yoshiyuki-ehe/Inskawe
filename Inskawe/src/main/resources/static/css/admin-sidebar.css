@@ -1,0 +1,110 @@
+:root {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    --primary-dark: #050608;
+    --secondary-dark: #111317;
+    --primary-white: #fff;
+    --gray: #626262;
+    --button: #2563EB;
+    --sidebar-width: 20%;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    color: var(--primary-white);
+}
+
+body {
+    width: 100%;
+    min-height: 100vh;
+    margin: 0;
+    background-color: var(--primary-dark);
+}
+
+a{
+    text-decoration: none;
+}
+
+input{
+    color: var(--primary-dark);
+}
+
+input[type="button"], input[type="submit"], button{
+    cursor: pointer;
+}
+
+.flex{
+    display: flex;
+}
+
+.sidebar{
+    width: var(--sidebar-width);
+    height: 100vh;
+    background-color: var(--secondary-dark);
+    position: fixed;
+    top: 0;
+    left: 0;
+    padding-left: .5rem;
+    padding-right: .5rem;
+    
+    display: flex;
+    flex-direction: column;
+    
+    .brand{
+        display: inline-block;
+        font-size: 2rem;
+        font-weight: bold;
+
+        margin-top: 1rem;
+    }
+
+    nav{
+        margin-top: 3rem;
+        display: flex;
+        flex-direction: column;
+        row-gap: 1rem;
+        align-items: center;
+
+        .nav-link{
+            display: inline-block;
+            width: 100%;
+            padding: 0.25rem 0.5rem;
+            height: 2rem;
+            border-radius: 10px;
+
+            &.active-sidebar{
+                background-color: var(--primary-dark);
+            }
+
+            &:hover{
+                background-color: #161a21;
+            }
+        }
+    }
+
+    .profile{
+        margin-top: auto;
+        padding: .25rem 0;
+        border-radius: 10px;
+        a{
+            column-gap: .5rem;
+            align-items: center;
+            height: 3rem;
+        }
+
+        &.active-sidebar{
+            background-color: var(--primary-dark);
+        }
+
+        &:hover{
+            background-color: #161a21;
+        }
+    }
+}
+
+main{
+    margin-left: var(--sidebar-width);
+    padding: 1rem;
+    height: 100vh;
+}

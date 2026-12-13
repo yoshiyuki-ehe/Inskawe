@@ -122,8 +122,16 @@ a {
 .daftar-tag {
   margin-top: 15px;
   display: flex;
+<<<<<<<< HEAD:src/main/resources/static/homepage.css
   flex-wrap: wrap;
   gap: 10px;
+========
+  column-gap: 10px;
+  flex-wrap: wrap;
+  gap: 10px;
+  overflow-y: auto;
+  max-height: 115px;
+>>>>>>>> 349a8307e4dec222dc95fded738f92ff4a567899:Inskawe/src/main/resources/static/css/homepage.css
 }
 
 .daftar-tag>button {
@@ -251,6 +259,7 @@ a {
   align-items: center;
 }
 
+<<<<<<<< HEAD:src/main/resources/static/homepage.css
 .info-paginasi {
   color: #9ca3af;
   font-weight: normal;
@@ -346,10 +355,43 @@ a {
   color: #ffffff;
 }
 
+========
+>>>>>>>> 349a8307e4dec222dc95fded738f92ff4a567899:Inskawe/src/main/resources/static/css/homepage.css
 .link-kartu {
   display: flex;
   flex-direction: column;
   flex: 1;
   color: inherit;
   text-decoration: none;
+<<<<<<<< HEAD:src/main/resources/static/homepage.css
+========
+}
+
+.container-about-us {
+  background-color: #000000;
+  color: #ffffff;
+  margin-top: 60px;
+  padding: 60px 20px;
+  border-top: 1px solid #2b2f36;
+  text-align: center;
+}
+
+.container-about-dalam {
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.judul-about-us {
+  font-size: 36px;
+  font-weight: bold;
+  margin: 0 0 12px 0;
+  color: #ffffff;
+  letter-spacing: 0.5px;
+}
+
+.deskripsi-about-us {
+  font-size: 18px;
+  color: #9ca3af;
+  margin: 0;
+>>>>>>>> 349a8307e4dec222dc95fded738f92ff4a567899:Inskawe/src/main/resources/static/css/homepage.css
 }

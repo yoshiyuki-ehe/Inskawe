@@ -1,0 +1,156 @@
+* {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: #111419;
+    color: white;
+    margin: 0;
+}
+
+a {
+    text-decoration: none;
+}
+
+.container-navbar-inner {
+    padding: 14px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #000000;
+    border-bottom: 1px solid #2b2f36;
+}
+
+.logo {
+    color: white;
+    font-weight: bold;
+    font-size: 25px;
+}
+
+.tombol-putih {
+    background-color: white;
+    color: #111419;
+    font-weight: bold;
+    padding: 9px 22px;
+    border-radius: 8px;
+    font-size: 14px;
+    transition: opacity 0.15s ease;
+}
+
+.tombol-putih:hover {
+    opacity: 0.9;
+}
+
+.container-banner {
+    position: relative;
+    width: 100%;
+    height: 440px;
+    overflow: hidden;
+    background-color: #0a0c0f;
+}
+
+.slideshow-wrapper {
+    position: relative;
+    width: 100%;
+    height: 100%;
+}
+
+
+.slide-item {
+    position: absolute;
+    inset: 0;
+    display: none;
+}
+
+.slide-aktif-default {
+    display: block;
+}
+
+.slide-kosong {
+    background: linear-gradient(135deg, #16191e 0%, #0a0c0f 100%);
+}
+
+.gambar-slide {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.overlay-gelap {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at center, rgba(17, 20, 25, 0.55) 0%, rgba(10, 12, 15, 0.85) 100%);
+}
+
+/* Tampilkan slide aktif langsung tanpa animasi fade */
+#slide-0:checked~.slide-item:nth-of-type(1),
+#slide-1:checked~.slide-item:nth-of-type(2),
+#slide-2:checked~.slide-item:nth-of-type(3),
+#slide-3:checked~.slide-item:nth-of-type(4),
+#slide-4:checked~.slide-item:nth-of-type(5) {
+    display: block;
+}
+
+.tombol-nav-slide {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 4;
+    background-color: rgba(17, 20, 25, 0.6);
+    color: white;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    font-size: 18px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.tombol-nav-slide:hover {
+    background-color: rgba(17, 20, 25, 0.9);
+}
+
+.tombol-nav-slide.prev {
+    left: 24px;
+}
+
+.tombol-nav-slide.next {
+    right: 24px;
+}
+
+
+.container-about-us {
+    background-color: #000000;
+    color: #ffffff;
+    padding: 60px 20px;
+    border-top: 1px solid #2b2f36;
+    text-align: center;
+}
+
+.container-about-dalam {
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.judul-about-us {
+    font-size: 36px;
+    font-weight: bold;
+    margin: 0 0 12px 0;
+    color: #ffffff;
+}
+
+.deskripsi-about-us {
+    font-size: 18px;
+    color: #9ca3af;
+    margin: 0;
+}
+
+.deskripsi-about-us.anggota-tim {
+    font-size: 14px;
+    color: #787878;
+    margin-top: 12px;
+}

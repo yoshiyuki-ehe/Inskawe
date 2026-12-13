@@ -26,12 +26,7 @@ public class AccountController {
     @Autowired
     private PasswordEncoder passwordEncoder;
 
-<<<<<<< HEAD
-    @GetMapping("/accounts")
-=======
-
     @GetMapping
->>>>>>> cfe32f47d54e5da2e55bb8231a2ec0462cf10ecc
     public String accounts(
             @RequestParam(defaultValue = "id") String sort,
             @RequestParam(defaultValue = "asc") String direction,
@@ -51,9 +46,6 @@ public class AccountController {
         model.addAttribute("direction", direction);
         model.addAttribute("keyword", keyword);
         model.addAttribute("searchBy", searchBy);
-<<<<<<< HEAD
-        return "admin_accounts";
-=======
         model.addAttribute("currentPage", currentPage);
         model.addAttribute("totalPages", totalPages);
 
@@ -95,7 +87,6 @@ public class AccountController {
             redirectAttributes.addFlashAttribute("errorMessage", "Gagal membuat akun; mungkin username sudah ada.");
         }
         return "redirect:/admin/accounts";
->>>>>>> cfe32f47d54e5da2e55bb8231a2ec0462cf10ecc
     }
 }
 
